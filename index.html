@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>风信子☨ · EndsOculus</title><link rel="stylesheet" href="style.css"></head>
+<title>风信子☨ · EndsOculus</title><link rel="stylesheet" href="style.css?v=2"><script src="theme.js"></script></head>
 <body><div class="picture"></div>
 <main><nav><a href="#me">署名</a><a href="#check">验签</a><a href="#keys">公开资料</a><a href="https://github.com/EndsOculus/digital-identity">GitHub ↗</a></nav>
 <section id="me">
@@ -23,5 +23,5 @@
 <div class="record">身份声明<div><a href="Identity.pdf">PDF ↗</a>　<a href="Identity.txt" download>原文 ↓</a>　<a href="Identity.txt.asc" download>签名 ↓</a></div></div>
 <div class="record">SHA-256 清单<div><a href="SHA256SUMS.txt" download>清单 ↓</a>　<a href="SHA256SUMS.txt.asc" download>签名 ↓</a></div></div>
 <div id="certs"></div></section>
-<footer><span>密钥生成于 2026 年 12 月 18 日</span><a href="Identity.pdf">身份声明 ↗</a></footer>
-</main><script src="openpgp.min.js"></script><script src="records.js"></script><script src="site.js"></script></body></html>
+<footer><select id="theme" aria-label="显示模式"><option value="auto">跟随系统</option><option value="dark">深色</option><option value="light">浅色</option></select><a href="Identity.pdf">身份声明 ↗</a></footer>
+</main><script src="openpgp.min.js"></script><script src="records.js"></script><script src="site.js?v=2"></script></body></html>

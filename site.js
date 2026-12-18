@@ -27,7 +27,7 @@ function reset(){run++;res.textContent='';for(const el of document.querySelector
 for(const el of document.querySelectorAll('input')){el.dataset.empty=el.nextElementSibling.textContent;el.onchange=reset}
 $('#reset').onclick=()=>{for(const el of document.querySelectorAll('input'))el.value='';reset()};
 async function verify(demo){
- const id=++run;res.style.color='#355740';res.textContent='正在核对公钥和签名…';
+ const id=++run;res.style.color='var(--ok,#355740)';res.textContent='正在核对公钥和签名…';
  try{
  let data,sig;
  if(demo){data=new TextEncoder().encode(identity[3]);sig=identity[1]}
@@ -38,7 +38,7 @@ async function verify(demo){
  const {signatures}=await openpgp.verify({message:await openpgp.createMessage({binary:data}),signature,verificationKeys:key});
  await signatures[0].verified;if(signatures[0].keyID.toHex()!=='54b69557fcc7fa4d')throw Error('签名子密钥不匹配。');
  if(id===run)res.textContent=(demo?'示例 Identity.txt':'所选文件')+' 验签通过 · 风信子☨ · 54B69557FCC7FA4D';
- }catch(e){if(id===run){res.style.color='#9d252f';res.textContent='未通过 · '+(/[\u4e00-\u9fa5]/.test(e.message)?e.message:'请核对文件、签名和系统时间。')}}}
+ }catch(e){if(id===run){res.style.color='var(--wine)';res.textContent='未通过 · '+(/[\u4e00-\u9fa5]/.test(e.message)?e.message:'请核对文件、签名和系统时间。')}}}
 $('#go').onclick=()=>verify(false);$('#demo').onclick=()=>{$('#reset').click();verify(true)};
 ['Document','CodeSigning','CA'].forEach((a,i)=>{let item=document.createElement('div');item.className='record';item.innerHTML='<div>'+['文档签名 · P-384','程序签名 · RSA 4096','私人代码签名 CA'][i]+'<br><code>'+identity[3].match(/[A-F0-9]{64}/g)[i]+'</code></div><a download href="EndsOculus-'+a+(i===2?'.pem':'.cer')+'">证书 ↓</a>';$('#certs').append(item)})
 $('#bars').addEventListener('touchmove',e=>{
