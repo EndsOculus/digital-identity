@@ -186,3 +186,34 @@ main:has(#about:not([hidden])){gap:30px}
 #check h2{margin:12px 0 18px}
 #check p{margin:0 0 22px;line-height:1.9;text-wrap:pretty}
 @media(max-width:480px){#check p{font-size:14px}#check .picker{padding:14px 11px;gap:8px;font-size:14px}#check .fine{font-size:11.5px}#check #result{font-size:14px}}
+
+#check h2{margin:8px 0 14px;letter-spacing:.055em}
+#check .guide{margin:0 0 16px;line-height:1.7}
+#check .types{font-size:14px;line-height:1.8;display:block;color:var(--muted)}
+#check .types b{font-weight:500;color:var(--ink)}
+#check .guide>span:first-of-type{margin-top:6px}
+#check .actions{margin:16px 0 0}
+#check .picker em{unicode-bidi:isolate}
+#check #result{min-height:0;margin:16px 0 0;display:block;overflow-wrap:anywhere}
+#check #result:empty{margin:0}
+#result .verified{display:flex;gap:9px;align-items:center;font-weight:600}
+#result .verified::before{content:'';display:inline-block;flex:none;width:11px;height:6px;transform:translateY(-2px) rotate(-45deg);border:solid currentColor;border-width:0 0 2px 2px}
+#result .coverage,#result .when{display:block;font-size:13px;color:var(--muted);margin:3px 0;line-height:1.7}
+#result .stamp{font-size:14px;display:inline-block;margin-right:9px}
+#result .when{display:inline;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#result .proof{margin-top:5px}
+#result .proof summary{font-size:13px;color:var(--wine);padding:4px 0}
+#check .try{display:flex;flex-wrap:wrap;align-items:center;column-gap:20px;font-size:13px;margin:21px 0 0;border-top:1px solid var(--rule);padding-top:9px;color:var(--muted)}
+#check .try button{color:var(--wine);font-size:14px;margin:0;padding:8px 0;display:inline-flex;align-items:center;gap:6px}
+#check .try svg{width:15px;height:15px}
+#check .try button:hover{text-decoration:underline;text-underline-offset:4px}
+main:has(#check:not([hidden])){gap:clamp(24px,4vh,46px)}
+#check .fine{margin-bottom:9px}
+@media(max-width:480px){
+ #check .types{font-size:13px}
+ #check .try{column-gap:16px}
+ #check .try button{font-size:13px}
+ #check .guide{font-size:14px}
+ #result .when{display:block}
+}
+@media(max-width:355px){#check .try{column-gap:10px}#check .try>span{width:100%}}
