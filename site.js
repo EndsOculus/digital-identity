@@ -1,8 +1,8 @@
 const $=s=>document.querySelector(s), F='98A1FD328BFFCD3B8F4E33A9F5D1E1C5B60F842B';
 function route(){
- const id=['check','keys'].includes(location.hash.slice(1))?location.hash.slice(1):'me';
+ const id=['check','keys','about'].includes(location.hash.slice(1))?location.hash.slice(1):'me';
  document.querySelectorAll('section').forEach(el=>el.hidden=el.id!==id);
- document.querySelectorAll('nav a').forEach(el=>el.toggleAttribute('aria-current',el.hash==='#'+id));
+ document.querySelectorAll('nav a').forEach(el=>el.toggleAttribute('aria-current',el.hash==='#'+(id==='about'?'me':id)));
  window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
@@ -102,8 +102,8 @@ async function oneFile(file) {
   const message = await openpgp.readCleartextMessage({cleartextMessage:armored, config:strict});
   return {message, clear:true};
 }
-async function twoFiles(file, sig, demo) {
-  const data = demo ? new TextEncoder().encode(identity[3]) : new Uint8Array(await file.arrayBuffer());
+async function twoFiles(file, sig, demo, text) {
+  const data = demo ? (text ?? new TextEncoder().encode(identity[3])) : new Uint8Array(await file.arrayBuffer());
   if (!demo && sig.size > 1024 * 1024) throw new Note('请选择单份分离签名（上限 1 MiB）。');
   const buf = demo ? null : new Uint8Array(await sig.arrayBuffer());
   const params = demo ? {armoredSignature:identity[1]} :
@@ -169,6 +169,7 @@ document.addEventListener('drop', e => {
   e.preventDefault();
   const files = [...e.dataTransfer.files];
   if (!files.length) return;
+  if(location.hash==='#about'){example(files);return}
   location.hash = 'check';
   $('#reset').click();
   if (files.length > 2) return fail('请一次拖入一个签名包，或同一组原件和分离签名。');
@@ -189,3 +190,95 @@ document.addEventListener('drop', e => {
   reset();
   verify(false);
 });
+
+async function checkExcerpt(key,text){
+ const {message,signature}=await twoFiles(null,null,true,text);
+ const result=await openpgp.verify({message,signature,verificationKeys:key,format:'binary',config:strict});
+ const checks=await Promise.allSettled(result.signatures.map(s=>s.verified));
+ if(checks.length!==1||result.signatures[0].keyID.toHex()!==SIGN_FPR.slice(-16))throw Error();
+ return checks[0].status==='fulfilled' && checks[0].value===true;
+}
+
+const utf8=new TextEncoder(),sampleBytes=utf8.encode(identity[3]);
+$('#example').href=URL.createObjectURL(new Blob([sampleBytes],{type:'text/plain;charset=utf-8'}));
+let attempt=0;
+function showDifference(before,after){
+ const box=$('#difference');
+ const a=Array.from(before),b=Array.from(after);
+ let i=0;
+ while(i<a.length&&a[i]===b[i])i++;
+ for(const [caption,line] of [['原文',a],['修改后',b]]){
+  const row=document.createElement('div'),label=document.createElement('b'),mark=document.createElement('mark');
+  label.textContent=caption;
+  mark.textContent=({'\n':'换行',' ':'空格','\t':'制表符'})[line[i]]??line[i]??'文末';
+  row.append(label,line.slice(Math.max(0,i-5),i).join('').split('\n').pop(),mark,line.slice(i+1,i+6).join('').split('\n')[0].replace(/，.*$/,''));
+  box.append(row);
+ }
+ box.hidden=false;
+}
+async function example(files,changed=false){
+ const runId=++attempt,note=$('#outcome'),box=$('#difference');
+ box.hidden=true;box.replaceChildren();note.dataset.state='';
+ if(files && (files.length!==1||!/[.]txt$/i.test(files[0].name)||files[0].size>1024*1024)){
+  note.textContent='请只选择一份示例 TXT，大小不超过 1 MiB。';return;
+ }
+ note.textContent='正在核对声明全文…';
+ try{
+  const key=await publicKey(),source=identity[3];
+  if(!await checkExcerpt(key,sampleBytes))throw Error();
+  const bytes=files?new Uint8Array(await files[0].arrayBuffer()):changed?
+   utf8.encode(source.replace('我以「风信子☨」署名','我以「风信籽☨」署名')):sampleBytes;
+  const same=bytes.length===sampleBytes.length && bytes.every((v,i)=>v===sampleBytes[i]);
+  const valid=await checkExcerpt(key,bytes);
+  if(runId!==attempt)return;
+  if(valid!==same)throw Error();
+  const prefix=files?files[0].name+' · ':'';
+  note.dataset.state=valid?'pass':'fail';
+  note.textContent=prefix+(valid?'验签通过。全文与签名时一致。':'验签未通过。文件与签过的原文不同。');
+  if(!valid){
+   let text;
+   try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes).replace(/\r\n?/g,'\n')}
+   catch{note.textContent+='请用 UTF-8 保存后再试。';return}
+   const original=source.replace(/\r\n?/g,'\n');
+   if(text===original)note.textContent+='可见文字相同，换行或编码标记发生了变化。';
+   else showDifference(original,text);
+  }
+ }catch{
+  if(runId===attempt){note.dataset.state='';note.textContent='未能完成演示，请刷新页面后重试。'}
+ }
+}
+$('#local').onchange=e=>{
+ const files=Array.from(e.target.files);
+ e.target.value='';
+ if(files.length)example(files);
+};
+
+let flipped=false;
+async function flip(next){
+ const btn=$('#flip'),paper=$('#paper');
+ if(btn.disabled)return;
+ btn.disabled=true;
+ const state=(kind,icon,label,caption)=>{
+  paper.dataset.state=kind;
+  $('#tick').setAttribute('d',icon);
+  $('#verdictText').textContent=label;
+  $('#caption').textContent=caption;
+ };
+ state('wait','M11 16h10','验签中','正在核对声明全文…');
+ try{
+  const key=await publicKey(),quote='我以「风信子☨」署名';
+  if(!identity[3].includes(quote)||!await checkExcerpt(key,sampleBytes))throw Error();
+  if(next && await checkExcerpt(key,utf8.encode(identity[3].replace(quote,'我以「风信籽☨」署名'))))throw Error();
+  flipped=next;
+  $('#glyph').textContent=next?'籽':'子';
+  $('#version').textContent=next?'改后全文':'原文';
+  btn.textContent=next?'还原原文':'改一个字';
+  if(next)state('fail','M11 11l10 10M21 11 11 21','不匹配','「子」换成了「籽」，原签名就对不上了。');
+  else state('pass','M9 16l5 5 9-10','匹配','验签通过。声明全文和我签名时一致。');
+ }catch{state('wait','M11 16h10','未完成','暂时无法验证示例，请刷新后重试。')}
+ finally{btn.disabled=false}
+}
+$('#flip').onclick=()=>flip(!flipped);
+function initDemo(){if(!$('#about').hidden&&!$('#paper').dataset.state)flip(false)}
+window.addEventListener('hashchange',initDemo);
+initDemo();

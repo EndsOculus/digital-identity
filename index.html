@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>风信子☨ · EndsOculus</title><link rel="icon" href="seal.svg"><link rel="stylesheet" href="style.css?v=4"><script src="theme.js?v=4"></script></head>
+<title>风信子☨ · EndsOculus</title><link rel="icon" href="seal.svg"><link rel="stylesheet" href="style.css?v=6"><script src="theme.js?v=4"></script></head>
 <body><div class="picture" aria-hidden="true"></div>
 <main>
 <header><nav><a href="#me">署名</a><a href="#check">验签</a><a href="#keys">公开资料</a></nav>
@@ -9,11 +9,39 @@
 <section id="me">
 <div class="pen">EndsOculus</div>
 <h1>风信子<img src="seal.svg" alt="☨"></h1>
-<a class="mail" href="mailto:EndsOculus@icloud.com">EndsOculus@icloud.com</a>
+<div class="byline"><a class="mail" href="mailto:EndsOculus@icloud.com">EndsOculus@icloud.com</a><a href="#about" class="learn">这是什么？<span aria-hidden="true">→</span></a></div>
 <div class="finger">
 <div class="row"><span>OpenPGP 主密钥指纹</span><button id="motion" aria-label="暂停摆动"></button><button id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H3V3H15V5"/></svg><span>复制</span></button></div>
 <div id="bars" aria-label="主密钥指纹"></div></div>
 <div class="actions"><a class="primary download" href="EndsOculus-PublicKey.asc" download>下载公钥 <svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a><a href="#check">验证文件签名 <span>→</span></a></div>
+</section>
+<section id="about" hidden>
+<a class="back" href="#me">← 回到署名页</a>
+<h2>这是我的数字名片<img src="seal.svg" alt=""></h2>
+<p>你好，我是风信子☨。收到我签过的文件，怎么知道它在路上有没有被改过？点一下「改一个字」试试。</p>
+<div id="paper">
+<div class="inst"><span>身份声明 · 节选</span><button id="flip">改一个字</button></div>
+<div class="quote">我以「风信<mark id="glyph">子</mark>☨」署名</div>
+<div class="logic" aria-hidden="true">
+<span><svg viewBox="0 0 32 32"><path d="M6 3h13l7 7v19H6zM19 3v8h7M11 16h10m-10 5h7"/></svg><i id="version">原文</i></span>
+<svg viewBox="0 0 52 16"><path d="M1 8H17M21 8H31M26 3v10M35 8H51"/></svg>
+<span><svg viewBox="0 0 32 32"><path d="M5 24 10 14 23 3l6 6-12 12-12 3 10-10m-5 0 7 7M4 29c9-6 10 4 16-2s3 3 8-1"/></svg><i>原签名</i></span>
+<svg viewBox="0 0 52 16"><path d="M1 8H50m-6-5 6 5-6 5"/></svg>
+<span id="verdict"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path id="tick" d="M11 16h10"/></svg><i id="verdictText">待验证</i></span>
+</div>
+<div id="caption" role="status">正在核对声明全文…</div>
+</div>
+<div class="experiment">
+<h3>亲手试一次</h3>
+<p>下载我签过的 TXT，先选原文件验一次。再用记事本改一个字，保存后重新选择同一个文件。</p>
+<div class="choices"><a id="example" download="Identity.txt" href="Identity.txt">下载已签原文 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a><label>选择文件验签<input id="local" type="file" accept=".txt,text/plain"></label></div>
+<div id="outcome" role="status">选取或拖入 TXT，立即在本机验签。</div>
+<div id="difference" hidden></div>
+<div class="fineprint">网页会自动配对原签名。<a href="Identity.txt.asc" download>单独下载签名 .asc</a></div>
+</div>
+<details><summary>签名是怎么对上的？</summary><p>我用自己保管的私钥给整份文件签名。你用我公开的公钥，就能核对这份签名和文件是否匹配。即使只改了一个标点，原签名也会对不上。</p></details>
+<details><summary>怎样确认公钥是你的？</summary><p>首页十枚单摆下方的字符连起来，就是公钥的指纹。每组字符也决定了对应单摆的长度和起始位置。第一次使用时，可以在另一个你熟悉的渠道联系我，核对完整的 40 位指纹。</p><a class="learn" href="#me">回首页看指纹 →</a></details>
+<a class="learn" href="#check">验证手里的 OpenPGP 文件 <span aria-hidden="true">→</span></a>
 </section>
 <section id="check" hidden><div class="pen">OpenPGP</div><h2>验证签名</h2>
 <p>拖入一个 .gpg 签名包或明文签名 .asc。分离签名请和原件一起拖入。</p>
@@ -22,10 +50,10 @@
 <div class="actions"><button id="go" class="primary">开始验签</button><button id="reset">清空</button></div>
 <output role="status" id="result"></output><button id="demo">用我的身份声明试一次 →</button></section>
 <section id="keys" hidden><div class="pen">EndsOculus</div><h2>公开资料</h2>
-<div class="record">身份声明<div><a href="Identity.pdf">PDF ↗</a>　<a href="Identity.txt" download>原文 ↓</a>　<a href="Identity.txt.asc" download>签名 ↓</a></div></div>
+<div class="record">身份声明<div><a href="Identity.pdf">PDF <svg class="ext" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a>　<a href="Identity.txt" download>原文 ↓</a>　<a href="Identity.txt.asc" download>签名 ↓</a></div></div>
 <div class="record">SHA-256 清单<div><a href="SHA256SUMS.txt" download>清单 ↓</a>　<a href="SHA256SUMS.txt.asc" download>签名 ↓</a></div></div>
 <div class="record">OpenPGP 公钥<div><a href="EndsOculus-PublicKey.asc" download>下载 .asc ↓</a></div></div>
 <div id="certs"></div>
-<a id="archive" href="history/first/Identity.txt">查看初版声明 ↗</a></section>
-<footer><a href="Identity.pdf">身份声明 ↗</a><a href="https://github.com/EndsOculus/digital-identity">GitHub ↗</a></footer>
-</main><script src="openpgp.min.js"></script><script src="records.js?v=4"></script><script src="site.js?v=4"></script></body></html>
+<a id="archive" href="history/first/Identity.txt">查看初版声明 <svg class="ext" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a></section>
+<footer><a href="Identity.pdf">身份声明 <svg class="ext" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a href="https://github.com/EndsOculus/digital-identity">GitHub <svg class="ext" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a></footer>
+</main><script src="openpgp.min.js"></script><script src="records.js?v=4"></script><script src="site.js?v=6"></script></body></html>
