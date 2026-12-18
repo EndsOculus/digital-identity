@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>风信子☨ · EndsOculus</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="picture"></div>
+<main><nav><a href="#me">署名</a><a href="#check">验签</a><a href="#keys">公开资料</a><a href="https://github.com/EndsOculus/digital-identity">GitHub ↗</a></nav>
+<section id="me">
+<h1>风信子<svg viewBox="0 0 24 34" aria-label="☨"><path d="M12 1V33M5 9H19M1 18H23" stroke="currentColor" stroke-width="2.6"/></svg></h1>
+<div class="pen">EndsOculus</div>
+<a class="mail" href="mailto:EndsOculus@icloud.com">EndsOculus@icloud.com</a>
+<div class="finger"><div class="row"><span>OpenPGP 指纹</span><button id="copy">复制指纹</button></div>
+<div id="bars"></div>
+<div id="hint" aria-live="polite"></div>
+</div>
+<a class="download" href="EndsOculus-PublicKey.asc" download>下载公钥 ↓</a>
+</section>
+<section id="check" hidden><h2>验证签名</h2>
+<label>原文件<input type="file" id="data"><em>选择文件</em></label>
+<label>分离签名<input type="file" id="sig" accept=".asc,.sig"><em>选择 .asc 或 .sig</em></label>
+<div class="actions"><button id="go">验签</button><button id="reset">清空</button><button id="demo">试用我的身份声明</button></div>
+<output role="status" id="result"></output></section>
+<section id="keys" hidden><h2>公开资料</h2>
+<div class="record">身份声明<div><a href="Identity.pdf">PDF ↗</a>　<a href="Identity.txt" download>原文 ↓</a>　<a href="Identity.txt.asc" download>签名 ↓</a></div></div>
+<div class="record">SHA-256 清单<div><a href="SHA256SUMS.txt" download>清单 ↓</a>　<a href="SHA256SUMS.txt.asc" download>签名 ↓</a></div></div>
+<div id="certs"></div></section>
+<footer><span>密钥生成于 2026 年 12 月 18 日</span><a href="Identity.pdf">身份声明 ↗</a></footer>
+</main><script src="openpgp.min.js"></script><script src="records.js"></script><script src="site.js"></script></body></html>
