@@ -165,3 +165,24 @@ main:has(#about:not([hidden])){gap:30px}
 #about details .learn{margin-bottom:9px}
 @media(max-width:400px){#caption{font-size:13px}.logic{gap:2%}}
 .fineprint,.fineprint a{color:var(--muted);font-size:13px}.fineprint a{color:var(--wine)}
+
+/* Verification */
+#check .picker{gap:10px;align-items:center;justify-content:flex-start;border:1px dashed color-mix(in srgb,var(--wine) 52%,transparent);background:color-mix(in srgb,var(--wine) 5%,transparent);border-radius:9px;padding:17px 16px;cursor:pointer}
+#check .picker:hover{border-color:var(--wine)}
+#check input{height:100%;cursor:pointer}
+#check .picker svg,#check .fine svg{flex:none;color:var(--wine)}
+#check em{margin-left:auto;min-width:0;direction:ltr}
+#check .picker span{flex:none}
+#check .fine{display:flex;align-items:center;font-size:12px;line-height:1.7;color:var(--muted);margin:10px 0 15px;gap:5px;flex-wrap:wrap}
+#check .fine svg{height:14px;width:14px;color:inherit}
+#check .fine span{margin-left:auto}
+#pair summary{font-size:14px;list-style:none;display:inline-flex;align-items:center;gap:8px;padding:5px 0}
+#pair summary::-webkit-details-marker{display:none}
+#pair summary:before{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin:0 3px}
+#pair[open] summary:before{transform:rotate(45deg)}
+#pair summary:hover{color:var(--wine)}
+#check .actions{margin:20px 0 14px}
+#check #result{min-height:1.8em;font-size:15px;line-height:1.7}
+#check h2{margin:12px 0 18px}
+#check p{margin:0 0 22px;line-height:1.9;text-wrap:pretty}
+@media(max-width:480px){#check p{font-size:14px}#check .picker{padding:14px 11px;gap:8px;font-size:14px}#check .fine{font-size:11.5px}#check #result{font-size:14px}}

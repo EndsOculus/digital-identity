@@ -51,14 +51,127 @@ const res = $('#result');
 const MAX_FILE = 64 * 1024 * 1024;
 const SIGN_FPR = '72847ca0bfbc0bc5c8a0c3db54b69557fcc7fa4d';
 const strict = {maxDecompressedMessageSize: MAX_FILE, ignoreUnsupportedPackets: false};
+const details=$('#pair'), dataInput=$('#data'), sigInput=$('#sig');
+let cancelMedia,engineLoad,hadMain=false;
+details.addEventListener('toggle',()=>{
+  if(!details.open&&sigInput.files.length){
+    sigInput.value='';
+    reset();
+  }
+});
+function selectFile(){
+  if(this===dataInput && hadMain){
+    sigInput.value='';
+    details.open=false;
+  }
+  reset();
+}
+function explainPair(){
+  if(sigInput.files.length) details.open=true;
+  hadMain=!!dataInput.files.length;
+  const likelyMedia=hadMain && /\.(jpe?g|png|mp4)$/i.test(dataInput.files[0].name);
+  $('#go').textContent=likelyMedia&&!sigInput.files.length?'验证内嵌签名':'开始验签';
+  $('#pairTitle').textContent=sigInput.files.length?'使用分离签名，收起可移除':likelyMedia?'改用 OpenPGP 分离签名':'另有 .asc 或 .sig 签名文件？';
+  $('#dataName').textContent=sigInput.files.length?'原文件':'选择文件';
+}
+function mediaEngine(){
+  if(window.EOMedia)return Promise.resolve(window.EOMedia);
+  if(!engineLoad)engineLoad=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    const timeout=setTimeout(bad,45000);
+    function bad(){
+      clearTimeout(timeout); script.remove(); engineLoad=null;
+      reject(new Note('媒体验签组件加载失败。请刷新网页后重试，或用离线版验签。'));
+    }
+    script.src='media-v7.js';
+    script.integrity='sha384-kF0Ll7dHpkPbNLkE3KilnsLALDjRdRlg9x7isFR0+Pd8gtVQMalHyNuBhf8ZxTfr';
+    script.onload=()=>{clearTimeout(timeout);if(window.EOMedia)resolve(window.EOMedia);else bad()};
+    script.onerror=bad;
+    document.head.append(script);
+  });
+  return engineLoad;
+}
+function mediaMime(head){
+  if(head[0]===255 && head[1]===216 && head[2]===255)return 'image/jpeg';
+  if([137,80,78,71,13,10,26,10].every((n,i)=>head[i]===n))return 'image/png';
+  if(String.fromCharCode(...head.slice(4,8))==='ftyp'){
+    if(/^(heic|mif1|heix|avif|avis|hevc|msf1|qt  )$/i.test(String.fromCharCode(...head.slice(8,12))))
+      throw new Note('此格式暂不支持。请直接选择签名后的 JPG、PNG 或 MP4，转存会改变文件。');
+    return 'video/mp4';
+  }
+  return '';
+}
+function checkMedia(file,mime,engine){
+  return new Promise(resolve=>{
+    const url=URL.createObjectURL(new Blob([engine.worker],{type:'text/javascript'}));
+    let worker,done=false,timer;
+    function end(code){
+      if(done)return;
+      done=true;clearTimeout(timer);worker?.terminate();
+      URL.revokeObjectURL(url);cancelMedia=null;
+      resolve(code);
+    }
+    try{
+      worker=new Worker(url);
+      cancelMedia=()=>end('cancelled');
+      timer=setTimeout(()=>end('timeout'),60000);
+      worker.onmessage=e=>end(e.data);
+      worker.onerror=()=>end('engine');
+      worker.onmessageerror=()=>end('engine');
+      if(location.protocol==='file:'){
+        file.arrayBuffer().then(bytes=>{
+          if(!done)worker.postMessage({bytes,mime,pack:engine.pack},[bytes]);
+        }).catch(()=>end('broken'));
+      }else worker.postMessage({file,mime,pack:engine.pack});
+    }catch{end('engine')}
+  });
+}
+async function checkSingle(file,id){
+  const head=new Uint8Array(await file.slice(0,64).arrayBuffer());
+  if(id!==run)return true;
+  const mime=mediaMime(head);
+  if(!mime){
+    if(!file.size)throw new Note('这是空文件，请重新选择。');
+    if(/\.(jpg|jpeg|png|mp4)$/i.test(file.name))throw new Note('文件内容与媒体格式不符。请检查下载是否完整。');
+    if(/\.(pdf|exe|msi|dll|docx?|xlsx?|pptx?)$/i.test(file.name)||String.fromCharCode(...head.slice(0,5))==='%PDF-')
+      throw new Note('请用 EndsOculus Sign 桌面版验证这种文件的内嵌签名。');
+    if(/\.sig$/i.test(file.name))throw new Note('你选了单独的签名文件。请先选原件，再展开下方选项添加签名。');
+    return false;
+  }
+  if(typeof Worker==='undefined'||typeof WebAssembly==='undefined'||typeof DecompressionStream==='undefined')
+    throw new Note('此浏览器无法运行媒体验签。请用新版 Safari、Edge 或 Chrome 打开。');
+  res.textContent=window.EOMedia?'正在检查内嵌签名…':'正在载入媒体验签组件，文件留在本机…';
+  const engine=await mediaEngine();
+  if(run!==id)return true;
+  res.textContent='正在核对 C2PA 签名和文件内容…';
+  const code=await checkMedia(file,mime,engine);
+  if(run!==id)return true;
+  const problems={
+    other:'内容与签名相符，但签名证书与风信子☨ 公布的媒体证书不匹配。',
+    empty:'未找到内嵌的 C2PA 签名。请选签名后的原文件，截图、压缩和转码可能移除签名。',
+    remote:'文件只引用了外部凭证。本页仅核验内嵌签名，不会联网获取凭证。',
+    changed:'验签未通过 · 文件内容与签名记录不一致。请核对收到的原文件。',
+    invalid:'验签未通过 · 签名或内容凭证未通过完整性检查。',
+    broken:'无法读取媒体文件或内嵌凭证。请检查文件是否完整。',
+    engine:'媒体组件无法启动。请用新版 Safari、Edge 或 Chrome 打开，或用桌面版验签。',
+    timeout:'验签超时。请用桌面版检查这个文件。'
+  };
+  if(code!=='match')throw new Note(problems[code]||'未能完成媒体验签。');
+  res.style.color='var(--ok)';
+  res.textContent='C2PA 验签通过 · 内容完整，已核对风信子☨ 的媒体证书。';
+  return true;
+}
+
 let run = 0, downloadUrl;
 function clearResult() {
   ++run;
+  cancelMedia?.();
   if (downloadUrl) URL.revokeObjectURL(downloadUrl);
   downloadUrl = null;
   res.textContent = '';
 }
 function reset() {
+  explainPair();
   clearResult();
   for (const el of document.querySelectorAll('#check input')) {
     el.nextElementSibling.textContent = el.files[0]?.name || el.dataset.empty;
@@ -66,10 +179,11 @@ function reset() {
 }
 for (const el of document.querySelectorAll('#check input')) {
   el.dataset.empty = el.nextElementSibling.textContent;
-  el.onchange = reset;
+  el.onchange = selectFile;
 }
 $('#reset').onclick = () => {
   $('#data').value = $('#sig').value = '';
+  details.open=false;
   reset();
 };
 class Note extends Error {}
@@ -88,7 +202,7 @@ function readUtf8(bytes) {
   return new TextDecoder('utf-8', {fatal:true}).decode(bytes);
 }
 async function oneFile(file) {
-  if (!/\.(asc|pgp|gpg)$/i.test(file.name)) throw new Note('请再选对应的分离签名。');
+  if (!/\.(asc|pgp|gpg)$/i.test(file.name)) throw new Note('未识别到支持的内嵌签名。可选择 JPG、PNG、MP4、.gpg、.pgp 或明文签名 .asc。');
   const bytes = new Uint8Array(await file.arrayBuffer());
   if (!/\.asc$/i.test(file.name))
     return {message: await openpgp.readMessage({binaryMessage: bytes, config:strict}), clear:false};
@@ -117,13 +231,14 @@ async function verify(demo) {
   clearResult();
   const id = run;
   const file = $('#data').files[0], sig = $('#sig').files[0];
-  if (!demo && !file) return fail('请选择原文件或签名包。');
+  if (!demo && !file) return fail(sig?'请在上方选择与签名配对的原文件。':'请先选择文件。');
   if (!demo && file.size > MAX_FILE) return fail('文件超过 64 MiB，请使用桌面版验签。');
-  res.style.color = 'var(--ok,#355740)';
+  res.style.color = 'var(--muted)';
   res.textContent = '正在验签…';
   try {
-    const key = await publicKey();
     const single = !demo && !sig;
+    if (single && await checkSingle(file,id))return;
+    const key = await publicKey();
     const {message,signature,clear} = single ? await oneFile(file) : await twoFiles(file,sig,demo);
     if (run !== id) return;
     const result = await openpgp.verify({message, ...(signature ? {signature} : {}),
@@ -134,6 +249,7 @@ async function verify(demo) {
     const packet = (await result.signatures[0].signature).packets[0];
     if (packet.signatureType !== (clear ? 1 : 0)) throw new Note('签名类型和文件格式不符。');
     if (id !== run) return;
+    res.style.color='var(--ok)';
     res.textContent = (demo ? '身份声明' : clear ? '签署正文' : single ? '签名包内文件' : '原文件') +
         '验签通过 · 风信子☨';
     if (single) {
@@ -169,10 +285,12 @@ document.addEventListener('drop', e => {
   e.preventDefault();
   const files = [...e.dataTransfer.files];
   if (!files.length) return;
-  if(location.hash==='#about'){example(files);return}
+  if(location.hash==='#about' && files.length===1 && /[.]txt$/i.test(files[0].name)){example(files);return}
   location.hash = 'check';
   $('#reset').click();
-  if (files.length > 2) return fail('请一次拖入一个签名包，或同一组原件和分离签名。');
+  if (files.length > 2) return fail('请一次拖入一个文件，或一组原件和分离签名。');
+  if(files.length===2 && !files.some(f=>/\.(asc|sig)$/i.test(f.name)))
+    return fail('照片和视频请每次只选一个文件。');
   if (files.length === 2 &&
       (files[0].name.startsWith(files[1].name + '.') ||
        (/\.(sig|asc)$/i.test(files[0].name) && !/\.(sig|asc)$/i.test(files[1].name))))
