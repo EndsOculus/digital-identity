@@ -1,27 +1,31 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>风信子☨ · EndsOculus</title><link rel="stylesheet" href="style.css?v=2"><script src="theme.js"></script></head>
-<body><div class="picture"></div>
-<main><nav><a href="#me">署名</a><a href="#check">验签</a><a href="#keys">公开资料</a><a href="https://github.com/EndsOculus/digital-identity">GitHub ↗</a></nav>
+<title>风信子☨ · EndsOculus</title><link rel="icon" href="seal.svg"><link rel="stylesheet" href="style.css?v=4"><script src="theme.js?v=4"></script></head>
+<body><div class="picture" aria-hidden="true"></div>
+<main>
+<header><nav><a href="#me">署名</a><a href="#check">验签</a><a href="#keys">公开资料</a></nav>
+<div class="modes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/></svg><select id="theme" aria-label="显示模式"><option value="auto">跟随系统</option><option value="dark">深色</option><option value="light">浅色</option></select></div></header>
 <section id="me">
-<h1>风信子<svg viewBox="0 0 24 34" aria-label="☨"><path d="M12 1V33M5 9H19M1 18H23" stroke="currentColor" stroke-width="2.6"/></svg></h1>
 <div class="pen">EndsOculus</div>
+<h1>风信子<img src="seal.svg" alt="☨"></h1>
 <a class="mail" href="mailto:EndsOculus@icloud.com">EndsOculus@icloud.com</a>
-<div class="finger"><div class="row"><span>OpenPGP 指纹</span><button id="copy">复制指纹</button></div>
-<div id="bars"></div>
-<div id="hint" aria-live="polite"></div>
-</div>
-<a class="download" href="EndsOculus-PublicKey.asc" download>下载公钥 ↓</a>
+<div class="finger">
+<div class="row"><span>OpenPGP 主密钥指纹</span><button id="motion" aria-label="暂停摆动"></button><button id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H3V3H15V5"/></svg><span>复制</span></button></div>
+<div id="bars" aria-label="主密钥指纹"></div></div>
+<div class="actions"><a class="primary download" href="EndsOculus-PublicKey.asc" download>下载公钥 <svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a><a href="#check">验证文件签名 <span>→</span></a></div>
 </section>
-<section id="check" hidden><h2>验证签名</h2>
-<label>原文件<input type="file" id="data"><em>选择文件</em></label>
-<label>分离签名<input type="file" id="sig" accept=".asc,.sig"><em>选择 .asc 或 .sig</em></label>
-<div class="actions"><button id="go">验签</button><button id="reset">清空</button><button id="demo">试用我的身份声明</button></div>
-<output role="status" id="result"></output></section>
-<section id="keys" hidden><h2>公开资料</h2>
+<section id="check" hidden><div class="pen">OpenPGP</div><h2>验证签名</h2>
+<p>拖入一个 .gpg 签名包或明文签名 .asc。分离签名请和原件一起拖入。</p>
+<label>原件或签名包<input type="file" id="data"><em>选择文件</em></label>
+<label>分离签名<input type="file" id="sig" accept=".asc,.sig"><em>可选 · .asc 或 .sig</em></label>
+<div class="actions"><button id="go" class="primary">开始验签</button><button id="reset">清空</button></div>
+<output role="status" id="result"></output><button id="demo">用我的身份声明试一次 →</button></section>
+<section id="keys" hidden><div class="pen">EndsOculus</div><h2>公开资料</h2>
 <div class="record">身份声明<div><a href="Identity.pdf">PDF ↗</a>　<a href="Identity.txt" download>原文 ↓</a>　<a href="Identity.txt.asc" download>签名 ↓</a></div></div>
 <div class="record">SHA-256 清单<div><a href="SHA256SUMS.txt" download>清单 ↓</a>　<a href="SHA256SUMS.txt.asc" download>签名 ↓</a></div></div>
-<div id="certs"></div></section>
-<footer><select id="theme" aria-label="显示模式"><option value="auto">跟随系统</option><option value="dark">深色</option><option value="light">浅色</option></select><a href="Identity.pdf">身份声明 ↗</a></footer>
-</main><script src="openpgp.min.js"></script><script src="records.js"></script><script src="site.js?v=2"></script></body></html>
+<div class="record">OpenPGP 公钥<div><a href="EndsOculus-PublicKey.asc" download>下载 .asc ↓</a></div></div>
+<div id="certs"></div>
+<a id="archive" href="history/first/Identity.txt">查看初版声明 ↗</a></section>
+<footer><a href="Identity.pdf">身份声明 ↗</a><a href="https://github.com/EndsOculus/digital-identity">GitHub ↗</a></footer>
+</main><script src="openpgp.min.js"></script><script src="records.js?v=4"></script><script src="site.js?v=4"></script></body></html>

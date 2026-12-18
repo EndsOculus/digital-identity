@@ -7,45 +7,185 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 route();
-F.match(/..../g).forEach((group,n)=>{
- const pair=document.createElement('div');pair.className='pair';
- group.match(/../g).forEach((hex,j)=>{
-  const k=n*2+j,v=parseInt(hex,16), b=document.createElement('button');
-  const label=String(k+1).padStart(2,'0')+'　·　0x'+hex+' = '+v;
-  b.setAttribute('aria-label',label);
-  b.style.setProperty('--height',v/255*58+'px');b.style.setProperty('--delay',k*38+'ms');
-  b.innerHTML='<i></i>'+hex;
-  const show=()=>{document.querySelector('.pair .on')?.classList.remove('on');b.classList.add('on');$('#hint').textContent=label};
-  b.onmouseenter=b.onfocus=b.onclick=show;
-  pair.append(b);
- });
- $('#bars').append(pair);
+const field=$('#bars'),ns='http://www.w3.org/2000/svg';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=reduced.matches,elapsed=0,previous=0;
+function node(tag,attr,parent){
+ const el=document.createElementNS(ns,tag);
+ for(const [k,v] of Object.entries(attr))el.setAttribute(k,v);
+ parent.append(el);return el;
+}
+const swings=F.match(/..../g).map((group,n)=>{
+ const pair=document.createElement('div');pair.className='pair';field.append(pair);
+ const num=document.createElement('i');num.textContent=group;pair.append(num);
+ const svg=node('svg',{viewBox:'0 0 52 99','aria-hidden':true},pair);
+ const L=54+parseInt(group.slice(0,2),16)*.13,phase=parseInt(group.slice(2),16)/256*Math.PI*2;
+ const limit=.24,dx=L*Math.sin(limit),bottom=5+L*Math.cos(limit);
+ node('path',{d:`M${26-dx} ${bottom} A${L} ${L} 0 0 0 ${26+dx} ${bottom}`,class:'track'},svg);
+ node('circle',{cx:26,cy:5,r:1.65,class:'pin'},svg);
+ const pend=node('g',{},svg);
+ node('path',{d:'M26 5 V'+(5+L),class:'wire'},pend);
+ node('circle',{cx:26,cy:5+L,r:5.2,class:'bob'},pend);
+ node('circle',{cx:24.4,cy:3.4+L,r:1.25,class:'glint'},pend);
+ // Small-angle equation with ten SVG units per decimetre.
+ const omega=Math.sqrt(9.81/(L/100));
+ return t=>pend.setAttribute('transform','rotate('+(limit*180/Math.PI*Math.cos(omega*t+phase))+' 26 5)');
 });
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(F);$('#copy').textContent='已复制'}catch{prompt('复制指纹',F)}};
-const res=$('#result');let run=0;
-function reset(){run++;res.textContent='';for(const el of document.querySelectorAll('input'))el.nextElementSibling.textContent=el.files[0]?.name||el.dataset.empty}
-for(const el of document.querySelectorAll('input')){el.dataset.empty=el.nextElementSibling.textContent;el.onchange=reset}
-$('#reset').onclick=()=>{for(const el of document.querySelectorAll('input'))el.value='';reset()};
-async function verify(demo){
- const id=++run;res.style.color='var(--ok,#355740)';res.textContent='正在核对公钥和签名…';
- try{
- let data,sig;
- if(demo){data=new TextEncoder().encode(identity[3]);sig=identity[1]}
- else{let a=$('#data').files[0],b=$('#sig').files[0];if(!a||!b)throw Error('请选择两个文件。');if(Math.max(a.size,b.size)>67108864)throw Error('单个文件超过 64 MiB，请用 GnuPG 验签。');data=new Uint8Array(await a.arrayBuffer());sig=new Uint8Array(await b.arrayBuffer());if(sig[0]===45)sig=new TextDecoder().decode(sig)}
- const key=await openpgp.readKey({armoredKey:identity[0]});if(key.getFingerprint().toUpperCase()!==F||key.isPrivate())throw Error('公钥不匹配。');
- const signature=await openpgp.readSignature(typeof sig==='string'?{armoredSignature:sig}:{binarySignature:sig});
- if(signature.packets.length!==1||signature.packets[0].signatureType!==0)throw Error('仅支持一份二进制文档分离签名。');
- const {signatures}=await openpgp.verify({message:await openpgp.createMessage({binary:data}),signature,verificationKeys:key});
- await signatures[0].verified;if(signatures[0].keyID.toHex()!=='54b69557fcc7fa4d')throw Error('签名子密钥不匹配。');
- if(id===run)res.textContent=(demo?'示例 Identity.txt':'所选文件')+' 验签通过 · 风信子☨ · 54B69557FCC7FA4D';
- }catch(e){if(id===run){res.style.color='var(--wine)';res.textContent='未通过 · '+(/[\u4e00-\u9fa5]/.test(e.message)?e.message:'请核对文件、签名和系统时间。')}}}
-$('#go').onclick=()=>verify(false);$('#demo').onclick=()=>{$('#reset').click();verify(true)};
-['Document','CodeSigning','CA'].forEach((a,i)=>{let item=document.createElement('div');item.className='record';item.innerHTML='<div>'+['文档签名 · P-384','程序签名 · RSA 4096','私人代码签名 CA'][i]+'<br><code>'+identity[3].match(/[A-F0-9]{64}/g)[i]+'</code></div><a download href="EndsOculus-'+a+(i===2?'.pem':'.cer')+'">证书 ↓</a>';$('#certs').append(item)})
-$('#bars').addEventListener('touchmove',e=>{
- const t=e.touches[0], b=document.elementFromPoint(t.clientX,t.clientY)?.closest('.pair button');
- if(b)b.click();
-},{passive:true});
+let frame;
+function tick(now){
+ if(previous)elapsed+=Math.min(now-previous,60)/1000;
+ previous=now;
+ swings.forEach(draw=>draw(elapsed));
+ if(!paused && !$('#me').hidden && !document.hidden)frame=requestAnimationFrame(tick);
+}
+function sync(){
+ cancelAnimationFrame(frame);previous=0;tick(performance.now());
+ const b=$('#motion');b.title=paused?'继续摆动':'暂停摆动';b.setAttribute('aria-label',b.title);
+ b.innerHTML=paused?'<svg viewBox="0 0 24 24"><path d="M6 3L20 12L6 21Z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>';
+}
+$('#motion').onclick=()=>{paused=!paused;sync()};
+reduced.addEventListener('change',()=>{paused=reduced.matches;sync()});
+window.addEventListener('hashchange',sync);document.addEventListener('visibilitychange',sync);sync();
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(F);$('#copy span').textContent='已复制';setTimeout(()=>$('#copy span').textContent='复制',1800)}catch{prompt('复制指纹',F)}};
+const res = $('#result');
+const MAX_FILE = 64 * 1024 * 1024;
+const SIGN_FPR = '72847ca0bfbc0bc5c8a0c3db54b69557fcc7fa4d';
+const strict = {maxDecompressedMessageSize: MAX_FILE, ignoreUnsupportedPackets: false};
+let run = 0, downloadUrl;
+function clearResult() {
+  ++run;
+  if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+  downloadUrl = null;
+  res.textContent = '';
+}
+function reset() {
+  clearResult();
+  for (const el of document.querySelectorAll('#check input')) {
+    el.nextElementSibling.textContent = el.files[0]?.name || el.dataset.empty;
+  }
+}
+for (const el of document.querySelectorAll('#check input')) {
+  el.dataset.empty = el.nextElementSibling.textContent;
+  el.onchange = reset;
+}
+$('#reset').onclick = () => {
+  $('#data').value = $('#sig').value = '';
+  reset();
+};
+class Note extends Error {}
+function fail(text) {
+  res.style.color = 'var(--wine)';
+  res.textContent = text;
+}
+async function publicKey() {
+  const key = await openpgp.readKey({armoredKey: identity[0]});
+  if (key.isPrivate() || key.getFingerprint().toUpperCase() !== F ||
+      !key.getSubkeys().some(k => k.getFingerprint() === SIGN_FPR))
+    throw new Note('公钥与登记的指纹不符。');
+  return key;
+}
+function readUtf8(bytes) {
+  return new TextDecoder('utf-8', {fatal:true}).decode(bytes);
+}
+async function oneFile(file) {
+  if (!/\.(asc|pgp|gpg)$/i.test(file.name)) throw new Note('请再选对应的分离签名。');
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  if (!/\.asc$/i.test(file.name))
+    return {message: await openpgp.readMessage({binaryMessage: bytes, config:strict}), clear:false};
+  const armored = readUtf8(bytes);
+  if (armored.startsWith('-----BEGIN PGP SIGNATURE-----'))
+    throw new Note('这是分离签名，请将它和原件一起拖入，或分别选择原件和签名。');
+  if (!armored.startsWith('-----BEGIN PGP SIGNED MESSAGE-----') ||
+      !/\n-----END PGP SIGNATURE-----(?:\r?\n)?$/.test(armored) ||
+      armored.split('\n-----END PGP SIGNATURE-----').length !== 2)
+    throw new Note('请选择完整的 OpenPGP 明文签名文件。');
+  const message = await openpgp.readCleartextMessage({cleartextMessage:armored, config:strict});
+  return {message, clear:true};
+}
+async function twoFiles(file, sig, demo) {
+  const data = demo ? new TextEncoder().encode(identity[3]) : new Uint8Array(await file.arrayBuffer());
+  if (!demo && sig.size > 1024 * 1024) throw new Note('请选择单份分离签名（上限 1 MiB）。');
+  const buf = demo ? null : new Uint8Array(await sig.arrayBuffer());
+  const params = demo ? {armoredSignature:identity[1]} :
+                 buf[0] === 45 ? {armoredSignature:readUtf8(buf)} : {binarySignature:buf};
+  const signature = await openpgp.readSignature({...params,config:strict});
+  if (signature.packets.length !== 1 || signature.packets[0].signatureType !== 0)
+    throw new Note('请选择单份二进制文档的签名。');
+  return {message:await openpgp.createMessage({binary:data}), signature, clear:false};
+}
+async function verify(demo) {
+  clearResult();
+  const id = run;
+  const file = $('#data').files[0], sig = $('#sig').files[0];
+  if (!demo && !file) return fail('请选择原文件或签名包。');
+  if (!demo && file.size > MAX_FILE) return fail('文件超过 64 MiB，请使用桌面版验签。');
+  res.style.color = 'var(--ok,#355740)';
+  res.textContent = '正在验签…';
+  try {
+    const key = await publicKey();
+    const single = !demo && !sig;
+    const {message,signature,clear} = single ? await oneFile(file) : await twoFiles(file,sig,demo);
+    if (run !== id) return;
+    const result = await openpgp.verify({message, ...(signature ? {signature} : {}),
+      verificationKeys:key, ...(clear ? {} : {format:'binary'}), config:strict});
+    await Promise.all(result.signatures.map(row => row.verified));
+    if (result.signatures.length !== 1 || result.signatures[0].keyID.toHex() !== SIGN_FPR.slice(-16))
+      throw new Note('需要风信子☨ 的单份签名。');
+    const packet = (await result.signatures[0].signature).packets[0];
+    if (packet.signatureType !== (clear ? 1 : 0)) throw new Note('签名类型和文件格式不符。');
+    if (id !== run) return;
+    res.textContent = (demo ? '身份声明' : clear ? '签署正文' : single ? '签名包内文件' : '原文件') +
+        '验签通过 · 风信子☨';
+    if (single) {
+      const link = document.createElement('a');
+      link.textContent = clear ? '保存已签正文 ↓' : '提取已签文件 ↓';
+      // The outer name and literal data filename are not authenticated.
+      link.download = clear ? 'verified.txt' : 'content.verified';
+      downloadUrl = URL.createObjectURL(new Blob([result.data], {type:'application/octet-stream'}));
+      link.href = downloadUrl;
+      res.append(document.createElement('br'), link);
+    }
+  } catch (e) {
+    if (id === run) fail(e instanceof Note ? e.message : '未通过 · 请核对签名、文件内容和系统时间。');
+  }
+}
+$('#go').onclick = () => verify(false);
+$('#demo').onclick = () => { $('#reset').click(); verify(true); };
+for(const [name,file,fp,exp] of window.certs){
+ const row=document.createElement('div');row.className='record';
+ const title=document.createElement('span');title.textContent=name;
+ const link=document.createElement('a');link.download=file;link.href=file;link.textContent='证书 ↓';
+ const more=document.createElement('details'),caption=document.createElement('summary'),code=document.createElement('code');
+ caption.textContent='有效至 '+exp+' UTC  ·  SHA-256';
+ code.textContent=fp.match(/.{4}/g).join(' ');
+ more.append(caption,code);row.append(title,link,more);$('#certs').append(row);
+}
 if(location.protocol==='file:'){
  const link=$('.download');link.download='EndsOculus-PublicKey.asc';
- link.href='data:application/octet-stream;base64,'+'LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tDQoNCm1ETUVheVZQdGhZSkt3WUJCQUhhUnc4QkFRZEE1bnJqMkM0cHdOK1VXZEJpMHgvR3J0SVpRekZxTlNhcit2UW8NCjBLbkZvMCswSk9tamp1Uy9vZVd0a09LWXFDQThSVzVrYzA5amRXeDFjMEJwWTJ4dmRXUXVZMjl0UG9pMUJCTVcNCkNnQmRGaUVFbUtIOU1vdi96VHVQVGpPcDlkSGh4YllQaENzRkFtc2xUN1liRklBQUFBQUFCQUFPYldGdWRUSXMNCk1pNDFLekV1TVRJc01pd3hBaHNCQlFrSlpnR0FCUXNKQ0FjQ0FpSUNCaFVLQ1FnTEFnUVdBZ01CQWg0SEFoZUENCkFBb0pFUFhSNGNXMkQ0UXJTbm9CQUlaYi9CbzFtS2U2TEdtU2lFR2lQRHR5OC95dUx6MWh6RjJ5NnZPYmpvcG8NCkFQNHVZS0FDRWJvejlrcWpnZldlVXVVeGYrNDFYWEcwdkhUOVJTL3dSbUZXRExnekJHc2xVUTRXQ1NzR0FRUUINCjJrY1BBUUVIUU5kRTQzMlFqZkQxMDlUdlFzYmxwTDVIYXZsWHJRcVl2cG5Yem1zVjNKNWJpUUVSQkJnV0NnQkMNCkZpRUVtS0g5TW92L3pUdVBUak9wOWRIaHhiWVBoQ3NGQW1zbFVRNGJGSUFBQUFBQUJBQU9iV0Z1ZFRJc01pNDENCkt6RXVNVElzTWl3eEFoc0NCUWtEd21jQUFJRUpFUFhSNGNXMkQ0UXJkaUFFR1JZS0FCMFdJUVJ5aEh5Z3Y3d0wNCnhjaWd3OXRVdHBWWC9NZjZUUVVDYXlWUkRnQUtDUkJVdHBWWC9NZjZUYXRTQVA0NUYxcCtTVHJxakN3akovTm0NCnBYcnhDYW54amV3SHpiZk5xeTV1QVQ2V3d3RDlHY1k2enprZzRrS1B5VFVwckVXa0pEWDVvYXZ4TUp2L3RNSUUNClFuazVKZ1YyalFEL1JQSFVrZ1lTN2hLYnVpeW52Vm1pbjZETlZBdEZheFBvSW5US3JHUnQ3QUFBLzNFQ1dDZXUNCisvY1FqMXFXbVZtMm9GMEhCdFE5U1c4THlqSXZxYTlsMzFrQnVEZ0VheVZSSHhJS0t3WUJCQUdYVlFFRkFRRUgNClFGckJtUEdKNFRjRUh6VHlPek0yZXU4TWhWTlpRRndVNGFZdGs5dGY4YnNMQXdFSUI0aWFCQmdXQ2dCQ0ZpRUUNCm1LSDlNb3YvelR1UFRqT3A5ZEhoeGJZUGhDc0ZBbXNsVVI4YkZJQUFBQUFBQkFBT2JXRnVkVElzTWk0MUt6RXUNCk1USXNNaXd4QWhzTUJRa0R3bWNBQUFvSkVQWFI0Y1cyRDRRcnRJVUJBT3hYOGVmeEZHbDdScHFUZHcrUzg5bGENCkJpTEQ4ajk2MXNHTGFTTmVncU42QVA5R0pTY24vSnN0alQySHFxemVOL21uYXNuM3pSSU5zRGFDSkwxVVBLU1YNCkFyZ3pCR3NsVVRzV0NTc0dBUVFCMmtjUEFRRUhRRE5JSzRpL2RNaUtvVXN3dUNYU0trWUdCa2hUWEdGNXhUU0cNCkNVMFluZ0VoaUpvRUdCWUtBRUlXSVFTWW9mMHlpLy9OTzQ5T002bjEwZUhGdGcrRUt3VUNheVZST3hzVWdBQUENCkFBQUVBQTV0WVc1MU1pd3lMalVyTVM0eE1pd3lMREVDR3lBRkNRUENad0FBQ2drUTlkSGh4YllQaEN1MHF3RUENCnJhNExYQ200N3BsSjJVWmdqV25LVG92djkxVi9tT2poL2k1Z3JRRE5ycGtBK3dYM0VTalc1Tyttb05BTDJxMG4NCmxWOXdHNGZTZloxWVk5dUpONlJSR3NRTA0KPTJmRlcNCi0tLS0tRU5EIFBHUCBQVUJMSUMgS0VZIEJMT0NLLS0tLS0NCg==';
+ link.href='data:application/octet-stream;base64,'+btoa(identity[0]);
 }
+document.addEventListener('dragover', e => e.preventDefault());
+document.addEventListener('drop', e => {
+  e.preventDefault();
+  const files = [...e.dataTransfer.files];
+  if (!files.length) return;
+  location.hash = 'check';
+  $('#reset').click();
+  if (files.length > 2) return fail('请一次拖入一个签名包，或同一组原件和分离签名。');
+  if (files.length === 2 &&
+      (files[0].name.startsWith(files[1].name + '.') ||
+       (/\.(sig|asc)$/i.test(files[0].name) && !/\.(sig|asc)$/i.test(files[1].name))))
+    files.reverse();
+  try {
+    files.forEach((file, i) => {
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      $(i ? '#sig' : '#data').files = dt.files;
+    });
+  } catch {
+    $('#reset').click();
+    return fail('请点击选择文件。');
+  }
+  reset();
+  verify(false);
+});

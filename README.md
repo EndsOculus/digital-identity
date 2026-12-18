@@ -27,7 +27,11 @@ Get-Content SHA256SUMS.txt | ForEach-Object {
 }
 ```
 
+[数字身份网站](https://id.ends0culus.com/) · [初版资料](history/first/)
+
 ## 证书 / Certificates
+
+- [照片与视频 · C2PA](Media-chain.pem)
 
 - [文档签名 · Document · ECDSA P-384](EndsOculus-Document.cer)
 - [程序签名 · Code signing · RSA 4096](EndsOculus-CodeSigning.cer)
