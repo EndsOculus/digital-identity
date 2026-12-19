@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<title>风信子☨ · EndsOculus</title><link rel="icon" href="seal.svg"><link rel="stylesheet" href="style.css?v=10"><script src="theme.js?v=4"></script></head>
+<title>风信子☨ · EndsOculus</title><link rel="icon" href="seal.svg"><link rel="stylesheet" href="style.css?v=11"><script src="theme.js?v=4"></script></head>
 <body><div class="picture" aria-hidden="true"></div>
 <main>
 <header><nav><a href="#me">署名</a><a href="#check">验签</a><a href="#keys">公开资料</a></nav>
-<div class="modes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/></svg><select id="theme" aria-label="显示模式"><option value="auto">跟随系统</option><option value="dark">深色</option><option value="light">浅色</option></select></div></header>
+<div class="tools"><label class="langpick"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span id="localeCode">中</span><select id="locale" aria-label="语言 / Language / 言語"><option value="auto">自动 · Auto · 自動</option><option value="zh">中文</option><option value="en">English</option><option value="ja">日本語</option></select></label><div class="modes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/></svg><select id="theme" aria-label="显示模式"><option value="auto">跟随系统</option><option value="dark">深色</option><option value="light">浅色</option></select></div></div></header>
 <section id="me">
 <div class="pen">EndsOculus</div>
 <h1>风信子<img src="seal.svg" alt="☨"></h1>
@@ -40,7 +40,7 @@
 <div class="fineprint">网页会自动配对原签名。<a href="Identity.txt.asc" download>单独下载签名 .asc</a></div>
 </div>
 <details><summary>转发照片后，签名还在吗？</summary>
-<p>聊天软件常会压缩图片，原签名可能随之消失。对我加过隐形水印、又公开登记的照片，可以再从画面中读取编号，与我签过名的记录作对照。即使画面相似，也不能证明细节没有改动。</p>
+<p>聊天软件常会压缩图片，原签名可能随之消失。对我加过隐形水印、又公开登记的照片，可以再从画面中读取编号，与我签过名的记录作对照。</p>
 <a class="learn" href="#check">选一张照片试试 →</a></details>
 <details><summary>签名是怎么对上的？</summary><p>我用自己保管的私钥给整份文件签名。你用我公开的公钥，就能核对这份签名和文件是否匹配。即使只改了一个标点，原签名也会对不上。</p></details>
 <details><summary>怎样确认公钥是你的？</summary><p>首页十枚单摆下方的字符连起来，就是公钥的指纹。每组字符也决定了对应单摆的长度和起始位置。第一次使用时，可以在另一个你熟悉的渠道联系我，核对完整的 40 位指纹。</p><a class="learn" href="#me">回首页看指纹 →</a></details>
@@ -56,12 +56,23 @@
 <div id="hint" role="status" aria-live="polite"></div>
 <label id="pair" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span id="pairTitle">再添加一个文件</span><input type="file" id="sig" aria-describedby="hint"></label>
 <div class="actions"><button id="go" class="primary">开始验签</button><button id="reset">清空</button></div>
+<details id="outcomes" hidden><summary>我可能看到什么结果？</summary>
+<dl>
+<dt>照片签名通过</dt><dd>照片里的签名有效，签名覆盖的内容保持完整。</dd>
+<dt data-key="exact">文件一致</dt><dd>这份文件和风信子☨ 登记的版本逐字节一致。</dd>
+<dt data-key="similar">来源匹配</dt><dd>水印指向风信子☨ 签过名的记录，画面也相似。聊天软件压缩过的照片常见这一结果。</dd>
+<dt data-key="uncertain">画面待确认</dt><dd>水印对应的登记有效，画面对比结果介于相似和不符之间。</dd>
+<dt data-key="different">画面不符</dt><dd>读到了已登记的编号，但这张图与登记时的画面差异较大。</dd>
+<dt data-key="unknown">水印未公开登记</dt><dd>读到了编号，当前公开名录中没有对应记录。</dd>
+<dt data-key="none">未识别到水印</dt><dd>图片可能没有加过水印，也可能经过裁剪或多次压缩。</dd>
+<dt>核对未完成</dt><dd>如果名录、签名或图片读取出错，页面会显示具体原因。</dd>
+</dl></details>
 <div role="status" aria-live="polite" aria-atomic="true" id="result"></div>
 <div class="try"><span>用身份声明试试</span><button id="demoPDF">PDF<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button><button id="demo">OpenPGP<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button></div>
 <details id="photos"><summary>转发过的照片也能核对吗？</summary>
 <p>选一张 JPG 或 PNG 即可。网页先核对照片里的 C2PA 签名。如果签名缺失或未通过，再找画面里的隐形水印。首次识别水印需下载约 64.6 MiB 的组件。</p>
 <p>读到水印后，网页会下载整份公开名录，在本机核对记录的签名和画面。只有我主动公开的照片才有记录，网页不会上传你的照片或编号。</p>
-<p>画面相似只是一条线索，不能证明照片未经修改。原签名有问题时，请向分享者索取原件。</p>
+
 </details>
 <details id="formats"><summary>可以验证哪些文件？</summary>
 <div class="types"><b>文档</b><span>PDF、DOCX、XLSX、PPTX</span></div>
@@ -78,4 +89,4 @@
 <div id="certs"></div>
 <a id="archive" href="history/first/Identity.txt">查看初版声明 <svg class="ext" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a></section>
 <footer><a href="Identity.pdf">身份声明 <svg class="ext" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a href="https://github.com/EndsOculus/digital-identity">GitHub <svg class="ext" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a></footer>
-</main><script src="openpgp.min.js"></script><script src="records.js?v=4"></script><script src="site.js?v=10"></script></body></html>
+</main><script src="openpgp.min.js"></script><script src="records.js?v=4"></script><script src="site.js?v=11"></script></body></html>

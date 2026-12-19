@@ -223,13 +223,13 @@ main:has(#check:not([hidden])){gap:clamp(24px,4vh,46px)}
 #check #hint{font-size:14px;line-height:1.75;color:var(--ink);margin:17px 0 3px;text-wrap:pretty}
 #check #hint:empty{display:none}
 #check #pair{align-items:center;justify-content:flex-start;gap:6px;color:var(--wine);border:0;padding:7px 0;font-size:14px;width:fit-content;max-width:100%;white-space:normal}
-#check #pair:hover,:is(#formats,#photos) summary:hover{color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+#check #pair:hover,:is(#formats,#photos,#outcomes) summary:hover{color:var(--wine);text-decoration:underline;text-underline-offset:4px}
 #check #pair svg{width:16px;height:16px}
 #check #formats{color:var(--muted);margin:6px 0 0}
-:is(#formats,#photos) summary{display:flex;align-items:center;gap:8px;color:inherit;padding:8px 0;font-size:14px;list-style:none;width:fit-content}
-:is(#formats,#photos) summary::-webkit-details-marker{display:none}
-:is(#formats,#photos) summary:before{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin:0 3px 0 1px}
-:is(#formats,#photos)[open] summary:before{transform:rotate(45deg)}
+:is(#formats,#photos,#outcomes) summary{display:flex;align-items:center;gap:8px;color:inherit;padding:8px 0;font-size:14px;list-style:none;width:fit-content}
+:is(#formats,#photos,#outcomes) summary::-webkit-details-marker{display:none}
+:is(#formats,#photos,#outcomes) summary:before{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin:0 3px 0 1px}
+:is(#formats,#photos,#outcomes)[open] summary:before{transform:rotate(45deg)}
 #check #formats .types{display:grid;grid-template-columns:6em minmax(0,1fr);line-height:1.85}
 #check #formats p{font-size:13px;margin:8px 0 0;line-height:1.75}
 #check #result .mismatch{display:block;color:var(--wine);font-weight:600}
@@ -239,7 +239,7 @@ main:has(#check:not([hidden])){gap:clamp(24px,4vh,46px)}
 #check #result .delta b{font-weight:400;color:var(--muted)}
 #check #result .delta bdi{white-space:pre-wrap;overflow-wrap:anywhere}
 #check #result .delta mark{color:var(--wine);font-weight:600;background:color-mix(in srgb,var(--wine) 12%,transparent);border-radius:3px;padding:1px 3px}
-@media(max-width:440px){#check #hint,#check #pair,#check #second{font-size:13px}#check #mainPick{min-height:58px}#check .fine{gap:4px}#check :is(#formats,#photos) summary{font-size:13px}}
+@media(max-width:440px){#check #hint,#check #pair,#check #second{font-size:13px}#check #mainPick{min-height:58px}#check .fine{gap:4px}#check :is(#formats,#photos,#outcomes) summary{font-size:13px}}
 @media(max-width:350px){#check #second{padding-left:6px;gap:6px}#check #result .delta{grid-template-columns:5em minmax(0,1fr)}}
 
 /* The signature and the resemblance of a picture are independent findings. */
@@ -251,3 +251,37 @@ main:has(#check:not([hidden])){gap:clamp(24px,4vh,46px)}
 #result .photo-id{display:block;font:12px/1.7 ui-monospace,monospace;color:var(--muted);letter-spacing:.04em}
 #check #photos{margin:0;color:var(--muted)}
 #check #photos p{font-size:13px;line-height:1.8;margin:3px 0 10px;max-width:36em}
+
+#check #outcomes{margin:10px 0 0;color:var(--muted);max-width:38em}
+#check #outcomes[hidden]{display:none}
+#check #outcomes summary{cursor:pointer;min-height:40px;box-sizing:border-box;color:var(--wine);font-size:14px}
+#outcomes dl{margin:2px 0 14px;display:grid;grid-template-columns:8.5em minmax(0,1fr);font-size:14px;line-height:1.7}
+#outcomes :is(dt,dd){margin:0;padding:10px 0;border-top:1px solid var(--rule)}
+#outcomes dt{color:var(--ink);font-weight:600}
+@media(max-width:560px){#outcomes dl{display:block}#outcomes dt{padding-bottom:1px}#outcomes dd{padding-top:0;border:0}}
+#outcomes:has(+ #result [data-outcome="similar"]) dt[data-key="similar"]{color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+#outcomes:has(+ #result [data-outcome="exact"]) dt[data-key="exact"]{color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+#outcomes:has(+ #result [data-outcome="uncertain"]) dt[data-key="uncertain"]{color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+#outcomes:has(+ #result [data-outcome="different"]) dt[data-key="different"]{color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+#outcomes:has(+ #result [data-outcome="none"]) dt[data-key="none"]{color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+#outcomes:has(+ #result [data-outcome="unknown"]) dt[data-key="unknown"]{color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+
+.tools,.langpick{display:flex;align-items:center;gap:5px}
+.tools{gap:14px}
+.langpick,.modes{position:relative;min-height:40px}
+.langpick{font:500 13px/1.4 sans-serif}
+.langpick select{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+.tools label:focus-within,.modes:focus-within{outline:2px solid var(--wine);outline-offset:2px}
+header{flex-wrap:wrap;gap:0 8px}
+html:lang(en) nav a,html:lang(en) h2{letter-spacing:0}
+html:lang(en) nav{gap:14px}
+html:lang(en) #outcomes dl{grid-template-columns:minmax(0,1fr)}
+html:lang(en) #outcomes dt{padding-bottom:0}
+html:lang(en) #outcomes dd{padding-top:0;border:0}
+html:lang(en) .record{flex-wrap:wrap;gap:5px 10px}
+@media(max-width:520px),(min-width:801px) and (max-width:1120px){
+.tools{gap:10px}.modes{width:28px;justify-content:center}.modes select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+nav,html:lang(en) nav{gap:11px}nav a{letter-spacing:0}
+html:lang(en) .actions{gap:10px;font-size:13px}
+}
+@media(max-width:370px){nav a{font-size:12px}.tools{gap:5px}nav,html:lang(en) nav{gap:8px}}
