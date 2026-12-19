@@ -223,13 +223,13 @@ main:has(#check:not([hidden])){gap:clamp(24px,4vh,46px)}
 #check #hint{font-size:14px;line-height:1.75;color:var(--ink);margin:17px 0 3px;text-wrap:pretty}
 #check #hint:empty{display:none}
 #check #pair{align-items:center;justify-content:flex-start;gap:6px;color:var(--wine);border:0;padding:7px 0;font-size:14px;width:fit-content;max-width:100%;white-space:normal}
-#check #pair:hover,#formats summary:hover{color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+#check #pair:hover,:is(#formats,#photos) summary:hover{color:var(--wine);text-decoration:underline;text-underline-offset:4px}
 #check #pair svg{width:16px;height:16px}
 #check #formats{color:var(--muted);margin:6px 0 0}
-#formats summary{display:flex;align-items:center;gap:8px;color:inherit;padding:8px 0;font-size:14px;list-style:none;width:fit-content}
-#formats summary::-webkit-details-marker{display:none}
-#formats summary:before{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin:0 3px 0 1px}
-#formats[open] summary:before{transform:rotate(45deg)}
+:is(#formats,#photos) summary{display:flex;align-items:center;gap:8px;color:inherit;padding:8px 0;font-size:14px;list-style:none;width:fit-content}
+:is(#formats,#photos) summary::-webkit-details-marker{display:none}
+:is(#formats,#photos) summary:before{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin:0 3px 0 1px}
+:is(#formats,#photos)[open] summary:before{transform:rotate(45deg)}
 #check #formats .types{display:grid;grid-template-columns:6em minmax(0,1fr);line-height:1.85}
 #check #formats p{font-size:13px;margin:8px 0 0;line-height:1.75}
 #check #result .mismatch{display:block;color:var(--wine);font-weight:600}
@@ -239,5 +239,15 @@ main:has(#check:not([hidden])){gap:clamp(24px,4vh,46px)}
 #check #result .delta b{font-weight:400;color:var(--muted)}
 #check #result .delta bdi{white-space:pre-wrap;overflow-wrap:anywhere}
 #check #result .delta mark{color:var(--wine);font-weight:600;background:color-mix(in srgb,var(--wine) 12%,transparent);border-radius:3px;padding:1px 3px}
-@media(max-width:440px){#check #hint,#check #pair,#check #second{font-size:13px}#check #mainPick{min-height:58px}#check .fine{gap:4px}#check #formats summary{font-size:13px}}
+@media(max-width:440px){#check #hint,#check #pair,#check #second{font-size:13px}#check #mainPick{min-height:58px}#check .fine{gap:4px}#check :is(#formats,#photos) summary{font-size:13px}}
 @media(max-width:350px){#check #second{padding-left:6px;gap:6px}#check #result .delta{grid-template-columns:5em minmax(0,1fr)}}
+
+/* The signature and the resemblance of a picture are independent findings. */
+#result .photo-error{color:var(--wine);font-weight:600}
+#result .photo-empty{font-weight:500}
+#result .photo-trace{border-left:2px solid var(--rule);padding-left:13px;margin:10px 0 6px}
+#result .photo-trace strong{font-weight:600;font-size:14px;color:var(--ink)}
+#result .photo-trace:is([data-outcome="different"],[data-outcome="proof"],[data-outcome="invalid"]) strong{color:var(--wine)}
+#result .photo-id{display:block;font:12px/1.7 ui-monospace,monospace;color:var(--muted);letter-spacing:.04em}
+#check #photos{margin:0;color:var(--muted)}
+#check #photos p{font-size:13px;line-height:1.8;margin:3px 0 10px;max-width:36em}

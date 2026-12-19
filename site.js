@@ -118,7 +118,9 @@ function drawSelection(plan,list=[]){
       hint='分离签名不含正文，还需要对应的原文件。';add='添加原文件';
     }else if(mode==='raw'&&ext==='txt'){
       hint='这份 TXT 没有内嵌签名。请再选择对应的签名文件。';add='添加签名文件';
-    }else if(mode==='raw'&&(docTypes.has(ext)||['mp4','jpg','jpeg','png'].includes(ext))){
+    }else if(mode==='raw'&&['jpg','jpeg','png'].includes(ext)){
+      hint='先验照片签名，未通过时再找隐形水印。'+(traceLoad?'':'首次识别水印需加载约 64.6 MiB。');go='核对照片';add='另有 OpenPGP 签名？';
+    }else if(mode==='raw'&&(docTypes.has(ext)||ext==='mp4')){
       go='验证内嵌签名';add='另有 OpenPGP 签名？';
     }else if(mode==='packet'||mode==='armored'){
       hint='已选择 OpenPGP 签名包，验证后可提取文件。';add='另有分离签名？';
@@ -322,6 +324,123 @@ function checkMedia(file,mime,engine){
     }catch{end('engine')}
   });
 }
+// Photos keep the C2PA result even when a second, weaker clue is available.
+let cancelTrace,traceLoad;
+function traceEngine(){
+  if(traceLoad)return traceLoad;
+  traceLoad=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    let done=false;
+    function finish(ok){
+      if(done)return;
+      done=true;clearTimeout(timer);script.remove();
+      if(ok&&typeof window.EOTrace?.detect==='function')resolve(window.EOTrace);
+      else{traceLoad=null;reject(new Error('trace load'))}
+    }
+    const timer=setTimeout(()=>finish(false),90000);
+    script.src='trace-v10.js';
+    script.integrity='sha384-LSxi+FbID4afZ3nHxqRflmkTwMILptD24NxOUOBTKxCgQ7Yk3U1cAnIo1an6Xvdt';
+    script.referrerPolicy='no-referrer';
+    script.onload=()=>finish(true);
+    script.onerror=()=>finish(false);
+    document.head.append(script);
+  });
+  return traceLoad;
+}
+async function readGallery(signal){
+  // Static, shared URL. Never send a selected image, identifier or fingerprint.
+  const limit=4*1024*1024;
+  const response=await fetch('gallery-v10.json',{signal,cache:'no-cache',credentials:'omit',
+    mode:'same-origin',redirect:'error',referrerPolicy:'no-referrer'});
+  if(!response.ok||!response.body||Number(response.headers.get('content-length'))>limit)
+    throw new Error('gallery unavailable');
+  let total=0,raw='';
+  const reader=response.body.getReader(),decoder=new TextDecoder('utf-8',{fatal:true});
+  while(true){
+    const {value,done}=await reader.read();
+    if(done)break;
+    total+=value.byteLength;
+    if(total>limit){await reader.cancel();throw new Error('gallery too large')}
+    raw+=decoder.decode(value,{stream:true});
+  }
+  return JSON.parse(raw+decoder.decode());
+}
+async function photoTrace(file,id,code,reason){
+  res.replaceChildren();
+  res.style.color='var(--ink)';
+  const empty=code==='empty';
+  line(res,'strong',empty?'photo-empty':'photo-error',empty?'未找到 C2PA 签名':reason);
+  const panel=line(res,'div','photo-trace','');
+  const title=line(panel,'strong','','正在识别隐形水印…');
+  const copy=line(panel,'span','coverage',traceLoad?'照片始终留在本机。':'首次识别需加载约 64.6 MiB 的组件。照片留在本机。');
+  const control=new AbortController(),signal=control.signal;
+  let expired=false,timer;
+  cancelTrace=()=>control.abort();
+  const messages={
+    none:['未识别到水印','转发、压缩或裁剪可能破坏签名和水印。可以向分享者索取原文件。'],
+    unknown:['读到了水印，未找到公开记录','有些照片没有公开登记。仅凭水印无法确认来源。'],
+    exact:['与公开登记的文件一致','已核对风信子☨ 的记录签名，整个文件的 SHA-256 与记录一致。'],
+    similar:['画面与登记的照片相似','已核对风信子☨ 的记录签名。画面可能来自同一张照片，无法证明这份文件未经修改。'],
+    uncertain:['无法确定画面是否相符','已核对记录签名，画面相似度不足以确认来源。请索取原文件。'],
+    different:['画面与记录不符','请勿以水印判断来源。建议向分享者索取原文件。'],
+    load:['水印组件加载失败','请联网刷新后重试。'],
+    limit:['图片超过水印识别上限','仅支持不超过 4,800 万像素、长边不超过 16,384 像素的照片。'],
+    format:['无法读取这张照片','水印识别支持完整的 JPG 或 PNG 文件。'],
+    device:['浏览器无法识别水印','请改用新版桌面浏览器，或直接索取带签名的原件。'],
+    detect:['水印识别未完成','请检查图片是否可正常打开，或换用新版桌面浏览器。'],
+    registry:['未能读取公开名录','请联网后重试。仅凭水印无法确认来源。'],
+    invalid:['公开记录的签名无效','请勿依赖这份记录。仅凭水印无法确认来源。'],
+    proof:['无法核实登记记录','记录签名或画面对照未能完成，无法确认来源。'],
+    timeout:['水印核对超时','请稍后重试，或向分享者索取原文件。']
+  };
+  let stage='load';
+  async function lookup(){
+    const engine=await traceEngine();
+    if(signal.aborted)return;
+    stage='detect';
+    copy.textContent='正在本机查找转发后可能保留的水印。';
+    const mark=await engine.detect(file,signal).catch(error=>{
+      if(['LIMIT','FORMAT','DEVICE'].includes(error?.code))stage=error.code.toLowerCase();
+      throw error;
+    });
+    if(signal.aborted)return;
+    if(!mark)return {status:'none'};
+    if(!/^[A-F0-9]{14}$/.test(mark.code))throw new Error('invalid code');
+    stage='registry';
+    title.textContent='正在核对公开名录…';
+    copy.textContent='浏览器下载整份公开名录，照片编号不会发送出去。';
+    const index=await readGallery(signal);
+    if(signal.aborted)return;
+    stage='proof';
+    const bytes=new Uint8Array(await file.arrayBuffer());
+    if(signal.aborted)return;
+    const record=await window.EORecords.lookup(mark.code,bytes,index).catch(error=>{
+      if(error?.message==='公开记录的 9C 签名无效，请勿依赖这份记录。')stage='invalid';
+      throw error;
+    });
+    if(!['unknown','exact','similar','uncertain','different'].includes(record.status)||
+        (record.status!=='unknown'&&record.code!==mark.code))throw new Error('record result');
+    return record;
+  }
+  try{
+    timer=setTimeout(()=>{expired=true;control.abort()},150000);
+    const stop=new Promise(resolve=>signal.addEventListener('abort',()=>resolve({status:'timeout'}),{once:true}));
+    const result=await Promise.race([stop,lookup().catch(()=>({status:stage}))]);
+    if(run!==id||!result)return;
+    const status=expired?'timeout':result.status;
+    const [heading,description]=messages[status];
+    title.textContent=heading;
+    copy.textContent=description;
+    if(['similar','uncertain','different','exact'].includes(status)){
+      line(panel,'code','photo-id','公开记录 · '+result.code);
+    }
+    panel.dataset.outcome=status;
+  }finally{
+    clearTimeout(timer);control.abort();
+    if(run===id)cancelTrace=null;
+  }
+}
+
 async function checkSingle(file,id){
   const head=new Uint8Array(await file.slice(0,64).arrayBuffer());
   if(id!==run)return true;
@@ -335,13 +454,18 @@ async function checkSingle(file,id){
     if(/\.sig$/i.test(file.name))throw new Note('你选了单独的签名文件。请先选原件，再展开下方选项添加签名。');
     return false;
   }
-  if(typeof Worker==='undefined'||typeof WebAssembly==='undefined'||typeof DecompressionStream==='undefined')
-    throw new Note('此浏览器无法运行媒体验签。请用新版 Safari、Edge 或 Chrome 打开。');
-  res.textContent=window.EOMedia?'正在检查内嵌签名…':'正在载入媒体验签组件，文件留在本机…';
-  const engine=await mediaEngine();
-  if(run!==id)return true;
-  res.textContent='正在核对 C2PA 签名和文件内容…';
-  const code=await checkMedia(file,mime,engine);
+  let code='engine';
+  if(typeof Worker!=='undefined'&&typeof WebAssembly!=='undefined'&&typeof DecompressionStream!=='undefined'){
+    res.textContent=window.EOMedia?'正在检查内嵌签名…':'正在载入媒体验签组件，文件留在本机…';
+    try{
+      const engine=await mediaEngine();
+      if(run!==id)return true;
+      res.textContent='正在核对 C2PA 签名和文件内容…';
+      code=await checkMedia(file,mime,engine);
+    }catch(error){
+      if(mime==='video/mp4')throw error;
+    }
+  }
   if(run!==id)return true;
   const problems={
     other:'内容与签名相符，但签名证书与风信子☨ 公布的媒体证书不匹配。',
@@ -353,7 +477,12 @@ async function checkSingle(file,id){
     engine:'媒体组件无法启动。请用新版 Safari、Edge 或 Chrome 打开，或用桌面版验签。',
     timeout:'验签超时。请用桌面版检查这个文件。'
   };
-  if(code!=='match')throw new Note(problems[code]||'未能完成媒体验签。');
+  if(code!=='match'){
+    const reason=problems[code]||'未能完成媒体验签。';
+    if(mime!=='image/jpeg'&&mime!=='image/png')throw new Note(reason);
+    await photoTrace(file,id,code,reason);
+    return true;
+  }
   res.style.color='var(--ok)';
   res.textContent='C2PA 验签通过 · 内容完整，已核对风信子☨ 的媒体证书。';
   return true;
@@ -362,6 +491,7 @@ async function checkSingle(file,id){
 let run = 0, downloadUrl;
 function clearResult() {
   ++run;
+  cancelTrace?.();cancelTrace=null;
   cancelMedia?.();
   cancelDoc?.();
   if (downloadUrl) URL.revokeObjectURL(downloadUrl);
@@ -677,3 +807,147 @@ $('#flip').onclick=()=>flip(!flipped);
 function initDemo(){if(!$('#about').hidden&&!$('#paper').dataset.state)flip(false)}
 window.addEventListener('hashchange',initDemo);
 initDemo();
+
+;
+;(()=>{
+'use strict';
+// Each record must validate under the document key independently of the ID.
+// The bundle includes only the public SPKI of document certificate 2bd5…e37e.
+const spki='MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAE/t5POWiD/GU3tvFJErRZ03p+MLD0Uo85C2oA5VX4AHuT/bUf747byowd7kL1sBQ+NKPrs+1j4hxTtFahXnZYwnWKiongqq5/J+IgaWHdAd4dylYdl3YkZi5BWhd20+Ol';
+const validCode=x=>typeof x==='string'&&/^[A-F0-9]{14}$/.test(x);
+const validHash=x=>typeof x==='string'&&/^[A-F0-9]{64}$/.test(x);
+const hex=b=>Array.from(b,v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+const un64=s=>Uint8Array.from(atob(s),ch=>ch.charCodeAt(0));
+function need(ok,msg='公开名录格式异常，无法核对作品。'){if(!ok)throw new Error(msg)}
+function shape(r){
+  need(r&&Object.keys(r).sort().join(',')==='code,phash,sha256,signature'&&validCode(r.code)&&
+       validHash(r.phash)&&validHash(r.sha256)&&typeof r.signature==='string'&&/^[A-Za-z0-9+/]{128}$/.test(r.signature));
+}
+async function verify(r){
+  shape(r);
+  const data=new TextEncoder().encode(['EndsOculus PhotoRecord/1',r.code,r.sha256,r.phash,''].join('\n'));
+  need(globalThis.crypto?.subtle,'浏览器无法验证作品签名，请在 HTTPS 页面或新版浏览器中重试。');
+  const signature=un64(r.signature);
+  const pub=await crypto.subtle.importKey('spki',un64(spki),{name:'ECDSA',namedCurve:'P-384'},false,['verify']);
+  need(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-384'},pub,signature,data),
+       '公开记录的 9C 签名无效，请勿依赖这份记录。');
+}
+function dimensions(w,h){
+  need(Number.isInteger(w)&&Number.isInteger(h)&&w>=64&&h>=64&&w<=16384&&h<=16384&&w*h<=48000000,
+       '图片尺寸超出网页对照范围。');
+}
+// Box average over 64x64 cells, rounding each horizontal pass first, just as
+// Pillow does. Each strip is read separately for mobile canvas memory limits.
+function box(w,h,readStrip,alpha){
+  dimensions(w,h);
+  const rgb=new Uint8Array(64*64*3);
+  const xs=Array.from({length:65},(_,i)=>Math.round(i*w/64));
+  for(let j=0;j<64;j++){
+    const lo=Math.round(j*h/64),hi=Math.round((j+1)*h/64);
+    const totals=new Float64Array(64*3);
+    for(let start=lo;start<hi;start+=96){
+      const depth=Math.min(hi-start,96),data=readStrip(start,depth);
+      for(let row=0;row<depth;row++){
+        for(let i=0;i<64;i++){
+          const n=xs[i+1]-xs[i];let r=0,g=0,b=0;
+          const end=(row*w+xs[i+1])*4;
+          for(let p=(row*w+xs[i])*4;p<end;p+=4){
+            if(alpha&&data[p+3]!==255){
+              const a=data[p+3]/255;r+=Math.round((data[p]-255)*a+255);g+=Math.round((data[p+1]-255)*a+255);b+=Math.round((data[p+2]-255)*a+255);
+            }else {r+=data[p];g+=data[p+1];b+=data[p+2]}
+          }
+          totals[3*i]+=Math.round(r/n);totals[3*i+1]+=Math.round(g/n);totals[3*i+2]+=Math.round(b/n);
+        }
+      }
+    }
+    for(let col=0;col<192;col++)rgb[j*192+col]=Math.round(totals[col]/(hi-lo));
+  }
+  return rgb;
+}
+function describe(w,h,rgb){
+  const y=new Float64Array(4096);
+  let r=0,g=0,b=0,sum=0,sq=0;
+  for(let j=0;j<4096;j++){
+    const off=j*3;
+    r+=rgb[off];g+=rgb[off+1];b+=rgb[off+2];
+    const v=.299*rgb[off]+.587*rgb[off+1]+.114*rgb[off+2];
+    y[j]=v;sum+=v;sq+=v*v;
+  }
+  const d=Array.from({length:15},(_,i)=>Float64Array.from({length:64},(_,j)=>Math.cos((j+.5)*i*Math.PI/64)));
+  const temp=new Float64Array(15*64),bits=new Uint8Array(32);
+  for(let i=0;i<15;i++)for(let j=0;j<64;j++)for(let k=0;k<64;k++)temp[64*i+j]+=d[i][k]*y[64*k+j];
+  let texture=0;
+  for(let pos=1;pos<225;pos++){
+    const i=Math.floor(pos/15),j=pos%15;
+    let s=0;for(let k=0;k<64;k++)s+=temp[64*i+k]*d[j][k];
+    const v=s/2048;
+    if(Math.abs(v)>1)texture++;
+    if(v>1e-6)bits[(pos-1)>>3]|=128>>((pos-1)&7);
+  }
+  const strong=texture>=20 && sq/4096-(sum/4096)**2>=49;
+  bits[28]=(Math.round(r/4096)&254)|Number(strong);
+  bits[29]=Math.round(g/4096);bits[30]=Math.round(b/4096);
+  bits[31]=Math.max(0,Math.min(255,Math.round(128+24*Math.log2(w/h))));
+  return hex(bits);
+}
+async function fingerprint(bytes,provided){
+  if(provided){
+    const {width:w,height:h,data}=provided;
+    dimensions(w,h);
+    need(data instanceof Uint8ClampedArray&&data.length===4*w*h);
+    return describe(w,h,box(w,h,(y,n)=>data.subarray(4*w*y,4*w*(y+n)),true));
+  }
+  const jpg=bytes[0]===255&&bytes[1]===216&&bytes[2]===255;
+  need(jpg||[137,80,78,71,13,10,26,10].every((v,i)=>v===bytes[i]),'仅支持 JPG 和 PNG 图片。');
+  const blob=new Blob([bytes],{type:jpg?'image/jpeg':'image/png'});
+  let image,canvas;
+  try{
+    image=await createImageBitmap(blob,{imageOrientation:'from-image',colorSpaceConversion:'none'});
+    const w=image.width,h=image.height;dimensions(w,h);
+    canvas=document.createElement('canvas');
+    canvas.width=w;canvas.height=Math.min(h,96);
+    const ctx=canvas.getContext('2d',{willReadFrequently:true,alpha:false});
+    need(ctx,'无法取得用于作品对照的画布。');
+    ctx.fillStyle='#fff';
+    const rgb=box(w,h,(y,n)=>{
+      ctx.fillRect(0,0,w,n);
+      ctx.drawImage(image,0,y,w,n,0,0,w,n);
+      return ctx.getImageData(0,0,w,n).data;
+    },false);
+    return describe(w,h,rgb);
+  }finally{
+    image?.close?.();
+    if(canvas)canvas.width=canvas.height=0;
+  }
+}
+function similarity(a,b){
+  const bytes=s=>s.match(/../g).map(v=>parseInt(v,16)),x=bytes(a),y=bytes(b);
+  let distance=0;
+  for(let i=0;i<28;i++)for(let n=x[i]^y[i];n;n&=n-1)distance++;
+  const aspect=Math.abs(x[31]-y[31]);
+  const shades=Math.max(...[28,29,30].map(i=>Math.abs((x[i]&254)-(y[i]&254))));
+  if(aspect>5||shades>48)return 'different';
+  if(!(x[28]&y[28]&1))return 'uncertain';
+  if(distance>56)return 'different';
+  return distance<=32&&shades<=24&&aspect<=2?'similar':'uncertain';
+}
+async function lookup(code,bytes,index,imageData){
+  need(validCode(code),'未读到完整的作品编号。');
+  need(index&&Object.keys(index).sort().join(',')==='records,version'&&index.version===1&&
+       Array.isArray(index.records)&&index.records.length<=10000);
+  const seen=new Set();
+  let item;
+  for(const rec of index.records){
+    shape(rec);need(!seen.has(rec.code));seen.add(rec.code);
+    if(rec.code===code)item={...rec};
+  }
+  if(!item)return {code,status:'unknown'};
+  await verify(item);
+  need(bytes instanceof Uint8Array&&bytes.length&&bytes.length<=64*1024*1024,'图片超过网页核对范围。');
+  const sha=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)));
+  if(item.sha256===sha)return {status:'exact',code};
+  return {status:similarity(item.phash,await fingerprint(bytes,imageData)),code};
+}
+window.EORecords=Object.freeze({lookup});
+})();
+
