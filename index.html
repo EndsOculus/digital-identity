@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>风信子☨ · EndsOculus</title><link rel="icon" href="seal.svg"><link rel="stylesheet" href="style.css?v=8"><script src="theme.js?v=4"></script></head>
+<title>风信子☨ · EndsOculus</title><link rel="icon" href="seal.svg"><link rel="stylesheet" href="style.css?v=9"><script src="theme.js?v=4"></script></head>
 <body><div class="picture" aria-hidden="true"></div>
 <main>
 <header><nav><a href="#me">署名</a><a href="#check">验签</a><a href="#keys">公开资料</a></nav>
@@ -44,13 +44,25 @@
 <a class="learn" href="#check">验证手里的签名文件 <span aria-hidden="true">→</span></a>
 </section>
 <section id="check" hidden><div class="pen">Verify</div><h2>验证签名</h2>
-<p class="guide">选择风信子☨ 签过的文件，直接核对内容和署名。<span class="types"><b>文档</b>　PDF、DOCX、XLSX、PPTX</span><span class="types"><b>媒体</b>　JPG、PNG、MP4</span><span class="types"><b>程序</b>　EXE、DLL、MSI</span><span class="types"><b>其他</b>　OpenPGP 签名包、明文签名或分离签名</span></p>
-<label class="picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 10h18"/></svg><span id="dataName">选择文件</span><input type="file" id="data"><em>或拖到这里</em></label>
-<div class="fine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>仅在本机验签，文件不会上传<span>上限 64 MiB</span></div>
-<details id="pair"><summary><span id="pairTitle">另有 .asc 或 .sig 签名文件？</span></summary>
-<label>分离签名<input type="file" id="sig" accept=".asc,.sig"><em>选择 .asc 或 .sig</em></label></details>
+<p class="guide">选一份已签文件，或把原件和签名一起拖进来。</p>
+<label class="picker" id="mainPick">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 10h18"/></svg>
+<span id="dataName">选择文件</span><input type="file" id="data" multiple aria-describedby="hint"><em>或拖到这里</em></label>
+<div id="second" hidden><span id="role2"></span><bdi id="name2"></bdi><button type="button" id="remove" aria-label="移除第二个文件" title="移除第二个文件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>
+<div class="fine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>仅在本机验签，文件不会上传<span>每份上限 64 MiB</span></div>
+<div id="hint" role="status" aria-live="polite"></div>
+<label id="pair" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span id="pairTitle">再添加一个文件</span><input type="file" id="sig" aria-describedby="hint"></label>
 <div class="actions"><button id="go" class="primary">开始验签</button><button id="reset">清空</button></div>
-<div role="status" aria-live="polite" aria-atomic="true" id="result"></div><div class="try"><span>用身份声明试试</span><button id="demoPDF">PDF<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button><button id="demo">OpenPGP<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button></div></section>
+<div role="status" aria-live="polite" aria-atomic="true" id="result"></div>
+<div class="try"><span>用身份声明试试</span><button id="demoPDF">PDF<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button><button id="demo">OpenPGP<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button></div>
+<details id="formats"><summary>可以验证哪些文件？</summary>
+<div class="types"><b>文档</b><span>PDF、DOCX、XLSX、PPTX</span></div>
+<div class="types"><b>媒体</b><span>JPG、PNG、MP4</span></div>
+<div class="types"><b>程序</b><span>EXE、DLL、MSI</span></div>
+<div class="types"><b>OpenPGP</b><span>签名包、明文签名、分离签名</span></div>
+<p>明文签名自带正文，可单独验证。想对照手里的 TXT，就把它一起选上。分离签名只保存签名，需要同时提供原件。网页会自动识别这两种 .asc 文件。</p>
+</details>
+</section>
 <section id="keys" hidden><div class="pen">EndsOculus</div><h2>公开资料</h2>
 <div class="record">身份声明<div><a href="Identity.pdf">PDF <svg class="ext" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a>　<a href="Identity.txt" download>原文 ↓</a>　<a href="Identity.txt.asc" download>签名 ↓</a></div></div>
 <div class="record">SHA-256 清单<div><a href="SHA256SUMS.txt" download>清单 ↓</a>　<a href="SHA256SUMS.txt.asc" download>签名 ↓</a></div></div>
@@ -58,4 +70,4 @@
 <div id="certs"></div>
 <a id="archive" href="history/first/Identity.txt">查看初版声明 <svg class="ext" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a></section>
 <footer><a href="Identity.pdf">身份声明 <svg class="ext" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a href="https://github.com/EndsOculus/digital-identity">GitHub <svg class="ext" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a></footer>
-</main><script src="openpgp.min.js"></script><script src="records.js?v=4"></script><script src="site.js?v=8"></script></body></html>
+</main><script src="openpgp.min.js"></script><script src="records.js?v=4"></script><script src="site.js?v=9"></script></body></html>
