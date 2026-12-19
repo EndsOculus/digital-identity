@@ -340,8 +340,8 @@ function mediaEngine(){
       clearTimeout(timeout); script.remove(); engineLoad=null;
       reject(new Note(eoT('媒体验签组件加载失败。请刷新网页后重试，或用离线版验签。')));
     }
-    script.src='media-v7.js';
-    script.integrity='sha384-kF0Ll7dHpkPbNLkE3KilnsLALDjRdRlg9x7isFR0+Pd8gtVQMalHyNuBhf8ZxTfr';
+    script.src='media-v7.js?v=18';
+    script.integrity='sha384-57J87sGXBQrvS/9Wj/9y8dXUiEcdFXfRymLHj4U7tdgXKI9RZjb5PgIwmI2umKPG';
     script.onload=()=>{clearTimeout(timeout);if(window.EOMedia)resolve(window.EOMedia);else bad()};
     script.onerror=bad;
     document.head.append(script);
@@ -744,9 +744,11 @@ async function verify(demo){
 
 $('#go').onclick = () => verify(false);
 $('#demo').onclick = () => { $('#reset').click(); verify(true); };
-for(const [name,file,fp,exp] of window.certs){
+const photo83Title=eoLang==='zh'?'摄影专用 · 83':eoLang==='ja'?'写真専用 · 83':'Photography · 83';
+for(const [name,file,fp,exp] of [...window.certs,[photo83Title,'Photo83-public.pem','9972A9408206831046436DF71BB3CD9AA7D158237D7357A51C6B7CC60C06DCB8','2199-12-30 23:59:59']]){
+
  const row=document.createElement('div');row.className='record';
- const title=document.createElement('span');title.textContent=eoLang==='zh'||!/[一-鿿]/.test(name)?name:(/media/i.test(file)?eoT('媒体'):/code.?sign/i.test(file)?eoT('程序'):/CA[.]/i.test(file)?'CA':eoT('文档'));
+ const title=document.createElement('span');title.textContent=file==='Photo83-public.pem'?name:eoLang==='zh'||!/[一-鿿]/.test(name)?name:(/media/i.test(file)?eoT('媒体'):/code.?sign/i.test(file)?eoT('程序'):/CA[.]/i.test(file)?'CA':eoT('文档'));
  const link=document.createElement('a');link.download=file;link.href=file;link.textContent=eoT('证书 ↓');
  const more=document.createElement('details'),caption=document.createElement('summary'),code=document.createElement('code');
  caption.textContent=eoT('有效至 ')+exp+' UTC  ·  SHA-256';
@@ -879,8 +881,7 @@ initDemo();
 ;
 ;(()=>{
 'use strict';
-// Each record must validate under the document key independently of the ID.
-// The bundle includes only the public SPKI of document certificate 2bd5…e37e.
+// Pinned 9C and 83 public keys. IDs alone do not authorize a record.
 const spki='MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAE/t5POWiD/GU3tvFJErRZ03p+MLD0Uo85C2oA5VX4AHuT/bUf747byowd7kL1sBQ+NKPrs+1j4hxTtFahXnZYwnWKiongqq5/J+IgaWHdAd4dylYdl3YkZi5BWhd20+Ol';
 const validCode=x=>typeof x==='string'&&/^[A-F0-9]{14}$/.test(x);
 const validHash=x=>typeof x==='string'&&/^[A-F0-9]{64}$/.test(x);
@@ -896,9 +897,11 @@ async function verify(r){
   const data=new TextEncoder().encode(['EndsOculus PhotoRecord/1',r.code,r.sha256,r.phash,''].join('\n'));
   need(globalThis.crypto?.subtle,eoT('浏览器无法验证作品签名，请在 HTTPS 页面或新版浏览器中重试。'));
   const signature=un64(r.signature);
-  const pub=await crypto.subtle.importKey('spki',un64(spki),{name:'ECDSA',namedCurve:'P-384'},false,['verify']);
-  need(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-384'},pub,signature,data),
-       'EO_RECORD_SIGNATURE_INVALID');
+  for(const encoded of [spki,'MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEejszQRlFckPP53ZX7kD1KIwxRZY2fy2X3B3GJtcrC/EbRKYCUkIS6PKyjKYMSsFIKFgxC3uXVmgLMJ1NzajJiFPTu5BCnPsEF/f0zhtrFo9ZJZ+xDcVF9DbRM61sJc4I']){
+    const pub=await crypto.subtle.importKey('spki',un64(encoded),{name:'ECDSA',namedCurve:'P-384'},false,['verify']);
+    if(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-384'},pub,signature,data))return;
+  }
+  throw new Error('EO_RECORD_SIGNATURE_INVALID');
 }
 function dimensions(w,h){
   need(Number.isInteger(w)&&Number.isInteger(h)&&w>=64&&h>=64&&w<=16384&&h<=16384&&w*h<=48000000,
