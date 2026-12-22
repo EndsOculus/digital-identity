@@ -273,7 +273,30 @@ link(docs,t('第二版','Edition 2','第2版'),'history/second/Identity.txt');
 link(docs,t('第二版签名','Edition 2 signature','第2版の署名')+' ↓','history/second/Identity.txt.asc',true);
 link(docs,name+' →','#release');
 const hw=fold(more,t('硬件证明','Hardware attestation','ハードウェア証明'));
-add(hw,'p',t('暂未公开设备证明。手里有证明文件时，可以在本机核对 Yubico 证书链、槽位和公开证书。','Device proofs are private. Check a proof locally against the Yubico chain, slot and published certificate.','デバイス証明は非公開です。お手元の証明と Yubico の証明書チェーン、スロット、公開証明書を端末内で照合できます。'));
+add(hw,'p',t('展开后在本机核对 Yubico 证明链和每把密钥的公开证书。','Your browser checks the Yubico chain and each published certificate.','Yubico の証明書チェーンと公開証明書を端末で照合します。'));
+const group=add(hw,'div'),again=add(hw,'button',t('重新核对','Recheck','再確認'),'rCopy');
+let started=false;
+async function attest(){
+ if(again.disabled)return;
+ started=true;again.disabled=true;group.replaceChildren();
+ for(const [slot,label] of [['9C',t('文档','Documents','文書')],['82',t('程序','Code','コード')],['83',t('摄影','Photography','写真')],['84',t('邮件','Email','メール')]]){
+  const n='proof-'+slot+'.json',d=fold(group,label+' · '+slot),s=d.firstChild;
+  const state=add(s,'span','　'+pending);
+  try{
+   const f=new File([await get(n,65536)],n);
+   const r=await inspectProof(f);
+   if(!r.ok||r.slot!==slot)throw Error(r.code==='network'?'network':'invalid');
+   state.className='rGood';state.textContent='　'+t('硬件生成已验证','Hardware origin verified','デバイス内生成を確認');
+   const pol={ALWAYS:t('每次','Always','毎回'),CACHED:t('短时缓存','Cached','一時保持'),ONCE:t('会话首次','Once','初回'),NEVER:t('无需','Never','不要')};
+   add(d,'p','Yubico · YubiKey '+r.firmware+' · '+r.algorithm);
+   add(d,'p','PIN · '+pol[r.pin]+'　'+t('触摸','Touch','タッチ')+' · '+pol[r.touch]);
+   add(d,'p',t('签名证书','Signing certificate','署名証明書')+' · SHA-256');token(d,r.certSHA256);
+   const a=link(add(d,'div','','rLinks'),t('下载证明 ↓','Download proof ↓','証明を保存 ↓'),URL.createObjectURL(f),true);a.download=n
+  }catch(e){state.textContent='　'+tip(e.message)}
+ }
+ again.disabled=false
+}
+hw.addEventListener('toggle',()=>{if(hw.open&&!started)attest()});again.onclick=attest;
 const hwLinks=add(hw,'div','','rLinks');
 const pick=add(hwLinks,'button',t('选择证明文件','Choose proof','証明ファイルを選ぶ'));
 const input=add(hwLinks,'input');input.type='file';input.accept='.json';input.hidden=true;input.id='attestFile';
@@ -283,14 +306,7 @@ pick.onclick=()=>input.click();
 input.onchange=async()=>{
  const f=input.files[0];if(!f)return;input.value='';pick.disabled=true;
  outcome.textContent=pending;outcome.className='rIssues';
- const result=await new Promise(resolve=>{
-  let worker,timer;const end=v=>{clearTimeout(timer);worker?.terminate();resolve(v)};
-  try{
-   if(f.size>65536)return end({code:'format'});
-   worker=new Worker('piv.js');timer=setTimeout(()=>end({code:'network'}),15000);
-   worker.onmessage=e=>end(e.data);worker.onerror=worker.onmessageerror=()=>end({code:'network'});worker.postMessage(f);
-  }catch{end({code:'network'})}
- });
+ const result=await inspectProof(f);
  pick.disabled=false;
  const reason={chain:t('证明链','Attestation chain','証明チェーン'),slot:t('槽位','Slot','スロット'),format:t('文件格式','Format','形式'),time:t('有效期','Validity period','有効期間'),key:t('公钥与证书','Public key and certificate','公開鍵と証明書'),policy:t('密钥策略','Policy','ポリシー')};
  if(result?.ok!==true){outcome.textContent=result?.code==='network'?words.network:words.invalid+' · '+(reason[result?.code]||reason.format);return}
@@ -301,4 +317,14 @@ input.onchange=async()=>{
  add(outcome,'code',result.certSHA256);
  if(result.serialPresent)add(outcome,'p',t('文件含设备序列号，请妥善保存。','This proof contains a device serial number. Keep it private.','シリアル番号を含むため、大切に保管してください。'))
 };
+function inspectProof(f){
+ return new Promise(resolve=>{
+  let worker,timer;const end=v=>{clearTimeout(timer);worker?.terminate();resolve(v)};
+  try{
+   if(f.size>65536)return end({code:'format'});
+   worker=new Worker('piv.js');timer=setTimeout(()=>end({code:'network'}),15000);
+   worker.onmessage=e=>end(e.data);worker.onerror=worker.onmessageerror=()=>end({code:'network'});worker.postMessage(f);
+  }catch{end({code:'network'})}
+ });
+}
 })();

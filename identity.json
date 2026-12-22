@@ -95,7 +95,7 @@
       "status": "published",
       "revocationStatus": "unknown",
       "expectedSlot": "9C",
-      "attestation": null
+      "attestation": "proof-9C.json"
     },
     {
       "purpose": "media",
@@ -109,7 +109,7 @@
       "status": "published",
       "revocationStatus": "unknown",
       "expectedSlot": "9C",
-      "attestation": null
+      "attestation": "proof-9C.json"
     },
     {
       "purpose": "photography",
@@ -123,7 +123,7 @@
       "status": "published",
       "revocationStatus": "unknown",
       "expectedSlot": "83",
-      "attestation": null
+      "attestation": "proof-83.json"
     },
     {
       "purpose": "code",
@@ -137,7 +137,7 @@
       "status": "published",
       "revocationStatus": "unknown",
       "expectedSlot": "82",
-      "attestation": null
+      "attestation": "proof-82.json"
     },
     {
       "purpose": "code-ca",
@@ -165,7 +165,7 @@
       "status": "published",
       "revocationStatus": "unknown",
       "expectedSlot": "84",
-      "attestation": null
+      "attestation": "proof-84.json"
     }
   ],
   "historicalCertificates": [
@@ -194,5 +194,26 @@
       "revocationStatus": "unknown"
     }
   ],
-  "hardwareProofs": []
+  "hardwareProofs": [
+    {
+      "slot": "9C",
+      "file": "proof-9C.json",
+      "format": "EO-PIV-1"
+    },
+    {
+      "slot": "83",
+      "file": "proof-83.json",
+      "format": "EO-PIV-1"
+    },
+    {
+      "slot": "82",
+      "file": "proof-82.json",
+      "format": "EO-PIV-1"
+    },
+    {
+      "slot": "84",
+      "file": "proof-84.json",
+      "format": "EO-PIV-1"
+    }
+  ]
 }
