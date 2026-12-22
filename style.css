@@ -295,3 +295,23 @@ html:lang(en) .actions{gap:10px;font-size:13px}
 #mailCard small,.mailChain,.mailRecord p{color:var(--muted)}#mailCard>div{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:7px;font-size:14px}
 .mailChain{font-size:13px;overflow-wrap:anywhere;margin:12px 0}.mailChain code{display:block;margin-top:9px}.mailChain summary{cursor:pointer}
 #mailCard a,#mailCard b{color:var(--wine)}
+
+#check #result .photo-good,#check #result .eoBy{color:var(--ok);font-weight:500}
+#check #result .photo-trace{padding-inline-start:14px;min-width:0;overflow-wrap:anywhere}
+#check #result .photo-trace[data-outcome="different"]{border-color:var(--wine)}
+#check #result .photo-trace .eoBy{display:block;font-size:13px;margin:6px 0 2px;color:var(--ink)}
+#check #result .eoClock{font-size:13px;margin-top:12px;padding-top:9px;border-top:1px solid var(--rule);line-height:1.75;color:var(--muted)}
+#check #result .eoClock[data-clock="invalid"]{color:var(--wine)}
+#check #result .eoMoment{display:block;font-size:15px;letter-spacing:.01em;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500}
+#check #result .eoCompare{margin-top:5px}
+#check #result .eoCompare summary{width:fit-content;cursor:pointer}
+#check #result .eoCompare .coverage{margin:2px 0}
+#outcomes:has(+ #result [data-outcome="uncertain"]) dt[data-key="uncertain"],#outcomes:has(+ #result [data-outcome="different"]) dt[data-key="different"]{color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+#check #result .eoChain {margin-block:6px;max-width:100%;overflow-wrap:anywhere}
+#check #result .eoChain button.signDetails {color:var(--wine);font:inherit;font-size:13px;padding:5px 0;min-height:32px;line-height:1.55;margin-inline-end:18px}
+#check #result .eoChain button.signDetails:hover {text-decoration:underline;text-underline-offset:3px}
+#check #result .eoChain button.signDetails:disabled {color:var(--muted);cursor:progress}
+#check #result .eoChain[data-chain="confirmed"]>.coverage {color:var(--ok)}
+#check #result .eoChain:is([data-chain="conflict"],[data-chain="invalid"])>.coverage {color:var(--wine)}
+#check #result .eoChain .photo-id {overflow-wrap:anywhere;white-space:normal;user-select:all;letter-spacing:normal}
+#check #result .eoBlock {padding-inline-start:11px;border-inline-start:1px solid var(--rule);margin-block:6px 12px}

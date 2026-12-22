@@ -47,7 +47,7 @@ function files(b){
   check(n==='.gitattributes'||n.split('/').every(s=>/^[A-Za-z0-9_][A-Za-z0-9._-]*$/.test(s)&&!s.endsWith('.')),'format');
   rows.set(n,m[1]);prev=n;names.add(n.toLowerCase())
  }
- for(const n of ['index.html','site.js','style.css','proof.js','proof.css','identity.json','Identity.txt','Identity.txt.asc',pub,'records.js','openpgp.min.js','piv.js','EndsOculus-Mail.cer'])check(rows.has(n),'format');
+ for(const n of ['index.html','site.js','gallery-tsa.js','style.css','proof.js','proof.css','identity.json','Identity.txt','Identity.txt.asc',pub,'records.js','openpgp.min.js','piv.js','EndsOculus-Mail.cer'])check(rows.has(n),'format');
  return rows
 }
 const concat=arr=>{const r=new Uint8Array(arr.reduce((a,b)=>a+b.length,0));let k=0;for(const a of arr){r.set(a,k);k+=a.length}return r};

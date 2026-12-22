@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
-<title>风信子☨ · EndsOculus</title><link rel="icon" href="seal.svg"><link rel="stylesheet" href="style.css?v=25"><script src="theme.js?v=4"></script><link rel="stylesheet" href="proof.css?v=25"></head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://blockstream.info https://mempool.space; base-uri 'none'; form-action 'none'">
+<title>风信子☨ · EndsOculus</title><link rel="icon" href="seal.svg"><link rel="stylesheet" href="style.css?v=26"><script src="theme.js?v=4"></script><link rel="stylesheet" href="proof.css?v=26"></head>
 <body><div class="picture" aria-hidden="true"></div>
 <main>
 <header><nav><a href="#me">署名</a><a href="#check">验签</a><a href="#keys">公开资料</a></nav>
@@ -57,8 +57,10 @@
 <dl>
 <dt>照片签名通过</dt><dd>照片里的签名有效，签名覆盖的内容保持完整。</dd>
 <dt data-key="exact">文件一致</dt><dd>这份文件和风信子☨ 登记的版本逐字节一致。</dd>
-<dt data-key="similar">找到签署作品</dt><dd>水印编号对应风信子☨ 在公开影像目录中签署的作品。时间戳对应这份作品签名。</dd>
-<dt data-key="unknown">未找到公开作品</dt><dd>读到了编号，当前公开名录中没有对应记录。</dd>
+<dt data-key="similar">画面高度匹配</dt><dd>水印编号一致，画面特征高度吻合。</dd>
+<dt data-key="uncertain">画面待确认</dt><dd>编号一致，画面特征接近判断边界或纹理较少。</dd>
+<dt data-key="different">画面不匹配</dt><dd>水印编号一致，画面特征明显不同。</dd>
+<dt data-key="unknown">未公开登记</dt><dd>读到了编号，当前公开目录中没有对应记录。</dd>
 <dt data-key="none">未识别到水印</dt><dd>图片可能没有加过水印，也可能经过裁剪或多次压缩。</dd>
 <dt>核对未完成</dt><dd>如果名录、签名或图片读取出错，页面会显示具体原因。</dd>
 </dl></details>
@@ -66,12 +68,12 @@
 <div class="try"><span>用身份声明试试</span><button id="demoPDF">PDF<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button><button id="demo">OpenPGP<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button></div>
 <details id="photos"><summary>转发过的照片也能核对吗？</summary>
 <p>可以。微信、QQ 转发时可能会压缩照片，原来的数字签名也可能随之丢失。只要画面里的隐形水印还能读出来，就可以用它查找我公开的作品。</p>
-<p>选一张转发后的 JPG 或 PNG 试试。如果水印编号能匹配到公开记录，你就能看到我签署的作品记录和对应的可信时间戳。</p>
+<p>选一张 JPG 或 PNG，看看画面和登记作品有多接近。转发图下的时间戳属于作品登记签名。</p>
 <p>如果照片被大幅裁剪或反复压缩，水印也可能读不出来。</p>
 </details>
 <details id="photo-check"><summary>网页如何核对照片？</summary>
-<p>网页先验证照片内嵌的 C2PA 签名。签名缺失或验证未通过时，才会尝试读取隐形水印。首次识别水印需要下载约 64.6 MiB 的组件。</p>
-<p>读到水印后，网页会下载完整的公开影像目录，在你的设备上比对编号并验证作品记录的签名。照片和水印编号都不会上传。</p>
+<p>先核验 C2PA 签名，再比对公开目录里的文件摘要。文件有变化时，网页会读取隐形水印，并与签名记录里的画面特征比对。</p>
+<p>网页在本机核验登记签名和 FreeTSA 时间戳。照片、摘要和编号都留在你的设备上。首次识别水印需下载约 64.6 MiB 的组件。</p>
 </details>
 <details id="formats"><summary>可以验证哪些文件？</summary>
 <div class="types"><b>邮件</b><span>S/MIME · .eml</span></div>
@@ -90,4 +92,4 @@
 <a id="archive" href="history/first/Identity.txt">查看初版声明 <svg class="ext" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a></section>
 <section id="release" hidden></section>
 <footer><a href="Identity.pdf">身份声明 <svg class="ext" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a href="https://github.com/EndsOculus/digital-identity">GitHub <svg class="ext" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a></footer>
-</main><script src="openpgp.min.js"></script><script src="records.js?v=25"></script><script src="site.js?v=25"></script><script src="proof.js?v=25"></script></body></html>
+</main><script src="openpgp.min.js"></script><script src="records.js?v=26"></script><script src="site.js?v=26"></script><script src="proof.js?v=26"></script></body></html>
