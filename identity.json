@@ -1,0 +1,198 @@
+{
+  "schema": "endsoculus.identity/1",
+  "signedBy": {
+    "manifest": "SHA256SUMS.txt",
+    "signature": "SHA256SUMS.txt.asc"
+  },
+  "name": "风信子☨",
+  "website": "https://id.ends0culus.com/",
+  "github": "EndsOculus",
+  "repository": "https://github.com/EndsOculus/digital-identity",
+  "email": "EndsOculus@icloud.com",
+  "declaration": 3,
+  "issued": "2026-12-22",
+  "history": [
+    {
+      "version": 1,
+      "text": "history/first/Identity.txt",
+      "signature": "history/first/Identity.txt.asc",
+      "pdf": "history/first/Identity.pdf",
+      "supersedes": null,
+      "sha256": "CF630E523F829313350F5F04A0710556915240F8F472E8CCCF15E127AF99172F"
+    },
+    {
+      "version": 2,
+      "text": "history/second/Identity.txt",
+      "signature": "history/second/Identity.txt.asc",
+      "pdf": "history/second/Identity.pdf",
+      "supersedes": 1,
+      "sha256": "115C7382C7D0AAF1A445B5A4FE32CEF1701EF5A15812EF934F79096A226221F6"
+    },
+    {
+      "version": 3,
+      "text": "Identity.txt",
+      "signature": "Identity.txt.asc",
+      "pdf": "Identity.pdf",
+      "supersedes": 2,
+      "sha256": "69D4CE14FFB36622182163A2DAEE567A1320A2FF8C48AF8239C8DE5D2678BA2F"
+    }
+  ],
+  "openpgp": {
+    "file": "EndsOculus-PublicKey.asc",
+    "keys": [
+      {
+        "role": "certification",
+        "fingerprint": "98A1FD328BFFCD3B8F4E33A9F5D1E1C5B60F842B",
+        "algorithm": "eddsaLegacy",
+        "curve": "ed25519Legacy",
+        "createdAt": "2026-12-18T15:22:30.000Z",
+        "expiresAt": null,
+        "packetBodySHA256": "25205ac2358a9624de86b5a73f26fd2368c5971896d99f09708c919044dc92e8",
+        "revoked": false
+      },
+      {
+        "role": "signature",
+        "fingerprint": "72847CA0BFBC0BC5C8A0C3DB54B69557FCC7FA4D",
+        "algorithm": "eddsaLegacy",
+        "curve": "ed25519Legacy",
+        "createdAt": "2026-12-18T15:28:14.000Z",
+        "expiresAt": null,
+        "packetBodySHA256": "2c959937436b3b6509b1712546b398229ad6ab939f57186eee2cc5fa56e34aaf",
+        "revoked": false
+      },
+      {
+        "role": "encryption",
+        "fingerprint": "5D4AF6358E70F2E11BC8C85D3C8C86CC51D8A731",
+        "algorithm": "ecdh",
+        "curve": "curve25519Legacy",
+        "createdAt": "2026-12-18T15:28:31.000Z",
+        "expiresAt": null,
+        "packetBodySHA256": "55eaed4984dab3d8b603610d7d8a758480259983283f28397259eb6f81bb02d8",
+        "revoked": false
+      },
+      {
+        "role": "authentication",
+        "fingerprint": "E532A32DCC9B22C1B389701D2242B5399450F8D4",
+        "algorithm": "eddsaLegacy",
+        "curve": "ed25519Legacy",
+        "createdAt": "2026-12-18T15:28:59.000Z",
+        "expiresAt": null,
+        "packetBodySHA256": "b6d82d0a6b5fa5837ad9f79947584ec772fab39e3d1a60f6718e1b9654268135",
+        "revoked": false
+      }
+    ]
+  },
+  "certificates": [
+    {
+      "purpose": "document",
+      "certificate": "EndsOculus-Document.cer",
+      "issuer": "CN=风信子☨",
+      "sha256": "2BD5D9C44953ABDC728843D494BBB954B28715E708830B291A694BB90191E37E",
+      "spkiSHA256": "B2D59FB27B9176D4998594D12E9279E3B1D7C9126B6777DA4E117E6CE392A043",
+      "algorithm": "secp384r1",
+      "notBefore": "2026-12-18T20:41:43+00:00",
+      "notAfter": "9999-12-30T23:59:59+00:00",
+      "status": "published",
+      "revocationStatus": "unknown",
+      "expectedSlot": "9C",
+      "attestation": null
+    },
+    {
+      "purpose": "media",
+      "certificate": "Media-chain.pem",
+      "issuer": "CN=EndsOculus Private Media Issuer",
+      "sha256": "29ED24CFA3C151770CDCE915524D1A560C17A15062512F8C514F17F34DC5CD3B",
+      "spkiSHA256": "B2D59FB27B9176D4998594D12E9279E3B1D7C9126B6777DA4E117E6CE392A043",
+      "algorithm": "secp384r1",
+      "notBefore": "2026-12-18T20:41:43+00:00",
+      "notAfter": "9999-12-30T23:59:59+00:00",
+      "status": "published",
+      "revocationStatus": "unknown",
+      "expectedSlot": "9C",
+      "attestation": null
+    },
+    {
+      "purpose": "photography",
+      "certificate": "Photo83-public.pem",
+      "issuer": "CN=EndsOculus Photo 83 Local CA",
+      "sha256": "9972A9408206831046436DF71BB3CD9AA7D158237D7357A51C6B7CC60C06DCB8",
+      "spkiSHA256": "ACAA4E525E3B452E4FB6DEB90F2608CE49C361091F744BD0834826F884AEBD9B",
+      "algorithm": "secp384r1",
+      "notBefore": "2026-12-19T14:50:23+00:00",
+      "notAfter": "2199-12-30T23:59:59+00:00",
+      "status": "published",
+      "revocationStatus": "unknown",
+      "expectedSlot": "83",
+      "attestation": null
+    },
+    {
+      "purpose": "code",
+      "certificate": "EndsOculus-CodeSigning.cer",
+      "issuer": "CN=EndsOculus Local Code CA",
+      "sha256": "6172DFA6A38084F4FF6B4E5DC2381D4DAFB2843DD0BB37901FCD0798CDF2F699",
+      "spkiSHA256": "907124517DDD55849D76F2652F47AD7E51BF0F8838FA6FDD4C217E49F4417A0A",
+      "algorithm": "RSA-4096",
+      "notBefore": "2026-12-18T21:23:43+00:00",
+      "notAfter": "2199-12-30T23:59:59+00:00",
+      "status": "published",
+      "revocationStatus": "unknown",
+      "expectedSlot": "82",
+      "attestation": null
+    },
+    {
+      "purpose": "code-ca",
+      "certificate": "EndsOculus-CA.pem",
+      "issuer": "CN=EndsOculus Local Code CA",
+      "sha256": "3D56B2421BEDE47D53EBE2CDFE91BA9F7798CE42B0C58DBA4071D7FE70983B53",
+      "spkiSHA256": "929ED1BBCC17ACA61274F2187EABBE153F64AAB53B216F9E28375F7B9E2041AF",
+      "algorithm": "secp384r1",
+      "notBefore": "2026-12-18T21:01:23+00:00",
+      "notAfter": "9999-12-30T23:59:59+00:00",
+      "status": "published",
+      "revocationStatus": "unknown",
+      "expectedSlot": null,
+      "attestation": null
+    },
+    {
+      "purpose": "email",
+      "certificate": "EndsOculus-Mail.cer",
+      "issuer": "CN=SSL.com Client Certificate Intermediate CA RSA R2,O=SSL Corp,L=Houston,ST=Texas,C=US",
+      "sha256": "9C0FA28F287479A346C38A68B6B9FC887936559368C9EE2D32655D7661CFBE79",
+      "spkiSHA256": "B5E9B633791831E10325B919CB206F49FB68710DBB8E51B9509C09A1B7E01CD2",
+      "algorithm": "RSA-2048",
+      "notBefore": "2026-12-22T14:51:25+00:00",
+      "notAfter": "2028-12-21T14:51:25+00:00",
+      "status": "published",
+      "revocationStatus": "unknown",
+      "expectedSlot": "84",
+      "attestation": null
+    }
+  ],
+  "historicalCertificates": [
+    {
+      "sha256": "7315BD45AD80261B52E8ACAAFE39FF1B81A7117575666BA26B3B881B1B236441",
+      "certificate": "history/first/EndsOculus-Document.cer",
+      "purpose": "document",
+      "status": "superseded",
+      "replacedBy": "2BD5D9C44953ABDC728843D494BBB954B28715E708830B291A694BB90191E37E",
+      "revocationStatus": "unknown"
+    },
+    {
+      "sha256": "77C3F135B87181F14B1CD8C5443CC3685FA92FD6C0A169BC2EEAF38EEF110B13",
+      "certificate": "history/first/EndsOculus-CodeSigning.cer",
+      "purpose": "code",
+      "status": "superseded",
+      "replacedBy": "6172DFA6A38084F4FF6B4E5DC2381D4DAFB2843DD0BB37901FCD0798CDF2F699",
+      "revocationStatus": "unknown"
+    },
+    {
+      "sha256": "81E0D7C1FD0996129D6DD78A0027F4A83EC135C55C6BE9C5FBE9A635FAF703CE",
+      "certificate": "history/first/EndsOculus-CA.pem",
+      "purpose": "code-ca",
+      "status": "superseded",
+      "replacedBy": "3D56B2421BEDE47D53EBE2CDFE91BA9F7798CE42B0C58DBA4071D7FE70983B53",
+      "revocationStatus": "unknown"
+    }
+  ],
+  "hardwareProofs": []
+}

@@ -1,0 +1,31 @@
+#rFoot{display:inline-flex;gap:5px;align-items:center}
+#rFoot svg{width:15px;height:15px}
+#release,.rMore{min-width:0;overflow-wrap:anywhere}
+#release .back{display:inline-block;margin-bottom:25px;color:var(--muted)}
+.rStatus{color:var(--wine);font-size:17px;min-height:1.7em}
+#release dl{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);margin:18px 0 8px;font-size:14px}
+#release dt,#release dd{border-bottom:1px solid var(--rule);padding:10px 0}
+#release dt{color:var(--muted);max-width:37vw}
+#release dd{margin:0;text-align:end;padding-left:10px;font-variant-numeric:tabular-nums}
+#release dd a,.rBad,.rLinks,.rCopy{color:var(--wine)}
+.rGood{color:var(--ok)}
+.rLinks{display:flex;flex-wrap:wrap;align-items:center;column-gap:20px;font-size:14px;padding:12px 0}
+.rLinks>*{padding:5px 0}
+.rLinks a:hover,.rLinks button:hover{text-decoration:underline;text-underline-offset:4px}
+.rLinks button:disabled{opacity:.58;cursor:progress}
+.rFold{border-bottom:1px solid var(--rule);font-size:14px;color:var(--muted)}
+.rFold>summary{padding:16px 0;font-size:15px;color:var(--ink);list-style:none}
+.rFold>summary::-webkit-details-marker{display:none}
+.rFold>summary::after{content:'+';float:right;color:var(--wine)}
+.rFold[open]>summary::after{content:'−'}
+.rFold p,.rFold pre,.rIssues{margin:7px 0 12px}
+.rIssues:empty{display:none}
+.rFold pre,.rFold code{font:13px/1.7 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.rFold pre{padding:12px 16px;border-left:2px solid var(--rule)}
+.rCopy{margin-inline-start:8px;font-size:13px}
+.rFold>a{color:var(--wine);display:inline-block;margin-bottom:16px}
+.rPair{display:grid;grid-template-columns:35% 1fr;gap:12px;padding:5px 0}
+@media(max-width:480px){#release dl{font-size:13px}#rFoot{font-size:12px}#release dt{max-width:31vw}.rPair{font-size:13px}#release dd{padding-left:6px}}
+@media(max-width:365px){footer{flex-wrap:wrap;gap:6px}#rFoot svg{display:none}}
+
+#result a.signDetails{display:block;font-size:13px;color:var(--wine);margin-top:8px}

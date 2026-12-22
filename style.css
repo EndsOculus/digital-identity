@@ -285,3 +285,13 @@ nav,html:lang(en) nav{gap:11px}nav a{letter-spacing:0}
 html:lang(en) .actions{gap:10px;font-size:13px}
 }
 @media(max-width:370px){nav a{font-size:12px}.tools{gap:5px}nav,html:lang(en) nav{gap:8px}}
+
+.mailWrap{display:inline-flex;align-items:center;max-width:100%;gap:2px}.mailWrap a{overflow-wrap:anywhere}
+#mailBadge{display:inline-grid;place-items:center;width:36px;height:38px;padding:0;color:var(--wine);border-radius:50%}
+#mailBadge svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+#mailBadge:hover,#mailBadge[aria-expanded=true]{background:var(--rule)}
+#mailCard{border-left:2px solid var(--wine);background:color-mix(in srgb,var(--paper) 92%,var(--wine));padding:14px 18px;margin:12px 0 16px;text-align:left}
+#mailCard b{font:600 19px var(--serif);margin-right:12px}#mailCard p,.mailRecord p{font-size:14px;line-height:1.65;margin:7px 0;overflow-wrap:anywhere}
+#mailCard small,.mailChain,.mailRecord p{color:var(--muted)}#mailCard>div{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:7px;font-size:14px}
+.mailChain{font-size:13px;overflow-wrap:anywhere;margin:12px 0}.mailChain code{display:block;margin-top:9px}.mailChain summary{cursor:pointer}
+#mailCard a,#mailCard b{color:var(--wine)}

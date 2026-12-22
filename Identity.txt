@@ -1,8 +1,8 @@
-个人数字身份声明  /  2026-12-19  ·  第二版
+个人数字身份声明  /  2026-12-22  ·  第三版
 风信子☨  ·  EndsOculus  ·  EndsOculus@icloud.com
 https://id.ends0culus.com/
 
-我以「风信子☨」署名，使用 EndsOculus 作为网络标识。首次使用前，请通过独立渠道核对完整主密钥指纹。
+我以「风信子☨」署名，使用 EndsOculus 作为网络标识。我使用硬件密钥为 EndsOculus@icloud.com 发出的邮件签名。邮件证书由 SSL.com 签发。
 
 OpenPGP 主密钥
 98A1FD328BFFCD3B8F4E33A9F5D1E1C5B60F842B
@@ -10,6 +10,9 @@ OpenPGP 主密钥
 72847CA0BFBC0BC5C8A0C3DB54B69557FCC7FA4D
 
 X.509 证书 SHA-256（DER）
+
+邮件签名 · S/MIME · RSA 2048  /  EndsOculus-Mail.cer  /  2028-12-21 14:51:25 UTC
+9C0FA28F287479A346C38A68B6B9FC887936559368C9EE2D32655D7661CFBE79
 
 文档签名 · P-384  /  EndsOculus-Document.cer  /  9999-12-30 23:59 UTC
 2BD5D9C44953ABDC728843D494BBB954B28715E708830B291A694BB90191E37E
