@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<title>加密通信 · EndsOculus</title>
+<link rel="icon" href="seal.svg">
+<link rel="stylesheet" href="secure-mail.css?v=29">
+<script src="theme.js"></script>
+<script defer src="openpgp.min.js"></script>
+<script defer src="records.js"></script>
+<script defer src="secure-mail.js?v=29"></script>
+</head>
+<body>
+<div class="picture" aria-hidden="true"></div>
+<main>
+<header>
+  <a href="index.html#me" class="back"><span aria-hidden="true">←</span> <span data-i="back">回到署名页</span></a>
+  <div class="settings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+    <select id="locale" aria-label="语言 / Language / 言語"><option value="auto" data-i="auto">自动</option><option value="zh">中文</option><option value="en">English</option><option value="ja">日本語</option></select>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/></svg>
+    <select id="theme" aria-label="显示模式 / Theme / テーマ"><option value="auto" data-i="system">跟随系统</option><option value="light" data-i="light">浅色</option><option value="dark" data-i="dark">深色</option></select>
+  </div>
+</header>
+<div class="heading">
+  <div class="pen">EndsOculus<img src="seal.svg" alt="☨"></div>
+  <h1 data-i="title">加密通信</h1>
+</div>
+<noscript>请启用 JavaScript。Please enable JavaScript. JavaScript を有効にしてください。</noscript>
+<nav>
+  <button id="sendTab" aria-controls="sendPanel" aria-pressed="true" data-i="send">给风信子写信</button>
+  <button id="receiveTab" aria-controls="receivePanel" aria-pressed="false" data-i="receive">接收加密回复</button>
+</nav>
+<section id="sendPanel" aria-labelledby="sendTab">
+  <p class="intro" data-i="intro">每封信各有一把回信钥匙。自己留好钥匙，通过邮件或 QQ 只发送密文。</p>
+  <div class="row split">
+    <label for="message" data-i="message">正文</label>
+    <span class="sub" id="count">0 / 16 KiB</span>
+  </div>
+  <textarea id="message" rows="5" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" translate="no" dir="auto" data-ph="messageHint" aria-describedby="count"></textarea>
+  <div class="row file">
+    <input id="attachment" type="file" autocomplete="off" hidden>
+    <button id="chooseFile" class="picker" aria-describedby="attachmentName">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11 11 20a6 6 0 0 1-8.5-8.5L12 2a4 4 0 0 1 5.7 5.7l-9.5 9.5a2 2 0 1 1-2.8-2.8l8.7-8.7"/></svg>
+      <span data-i="attach">添加附件</span>
+    </button>
+    <span class="sub" id="attachmentName" data-i="limit" dir="auto">一个文件，最大 16 MiB</span>
+    <button id="removeFile" class="link" data-i="remove" hidden>移除</button>
+  </div>
+  <div class="row">
+    <button id="encrypt" class="primary" data-i="encrypt">生成密文</button>
+    <button id="clearSend" class="link" data-i="clear">清空</button>
+  </div>
+  <output id="sendStatus" role="status"></output>
+  <div class="result" id="encrypted" hidden>
+    <div class="private">
+      <h2><span>01</span><span data-i="keep">保存回信钥匙，仅限自己使用</span></h2>
+      <p class="warning" id="risk" data-i="risk">谁有钥匙和对应的回信，谁就能读。请勿把 .eoreply 发给任何人。钥匙丢失后无法找回。</p>
+      <code id="keyFilename" dir="ltr" translate="no"></code>
+      <button id="saveKey" class="primary" aria-describedby="risk keyFilename" data-i="saveKey">下载回信钥匙</button>
+      <output id="keyNotice" role="status"></output>
+    </div>
+    <div id="delivery" hidden>
+      <h2><span>02</span><span data-i="deliver">只发送密文</span></h2>
+      <p class="intro" id="onlyCipher" data-i="onlyCipher">把下面的密文或 .pgp 文件发给风信子，勿发送钥匙、原文或原始附件。</p>
+      <div id="smallCipher">
+        <label for="cipher" data-i="cipher">待发送的密文</label>
+        <textarea id="cipher" readonly rows="3" autocomplete="off" spellcheck="false" translate="no" dir="ltr"></textarea>
+      </div>
+      <div class="row">
+        <button id="copyCipher" class="primary" data-i="copyCipher" disabled>复制密文</button>
+        <button id="saveCipher" class="outline" data-i="saveCipher" disabled>下载 .pgp</button>
+        <span class="sub" id="sendNotice" role="status"></span>
+      </div>
+      <p class="sub" data-i="window">风信子可在 30 天内加密新回复。过期后，已收到的回复仍可用这把钥匙解密。</p>
+      <p class="sub" id="expires"></p>
+      <button id="goReceive" class="link" data-i="goReceive">收到回复后在这里打开 →</button>
+    </div>
+    <details class="proof" id="proof">
+      <summary data-i="fullCode">核对回信公钥 · SHA-256</summary>
+      <code id="fingerprint" dir="ltr" translate="no"></code>
+      <p data-i="compare">请通过独立、可信的渠道与风信子逐位核对完整指纹，防止公钥被替换。</p>
+      <div class="row">
+        <button class="link" id="copyCode" data-i="copyCode">复制核对码</button>
+        <a class="link" id="challengeLink" target="_blank" rel="noopener noreferrer" data-i="challenge">用此指纹发起身份挑战 ↗</a>
+      </div>
+      <span class="sub" id="codeNotice" role="status"></span>
+    </details>
+  </div>
+  <p class="sub" id="tip" data-i="tip">只想请对方回信？写一句「请给我加密回复」就好。</p>
+</section>
+<section id="receivePanel" aria-labelledby="receiveTab" hidden>
+  <h2><span>01</span><span data-i="prepare">选择发信时保存的钥匙</span></h2>
+  <p class="intro" data-i="keyIntro">关闭过原网页也能收信。每封信的钥匙都不同，请选择对应的 .eoreply 文件。</p>
+  <p class="warning" id="trust" data-i="trust">只在已核实的官网或可信的离线副本中打开钥匙。本页在本机读取文件，不会上传。</p>
+  <div class="row file">
+    <input id="keyFile" type="file" autocomplete="off" hidden>
+    <button id="chooseKey" class="picker" aria-describedby="trust keyName" data-i="chooseKey">选择 .eoreply</button>
+    <span class="sub" id="keyName" dir="auto" role="status"></span>
+    <button id="removeKey" class="link" data-i="remove" hidden>移除</button>
+  </div>
+  <div class="divider">
+    <h2><span>02</span><span data-i="open">解密并核对回复</span></h2>
+    <p class="intro" data-i="mustSign">只有风信子的签名通过核验，才会显示正文和附件。</p>
+    <label for="reply" data-i="reply">加密回复</label>
+    <textarea id="reply" rows="3" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no" dir="ltr" data-ph="replyHint"></textarea>
+    <div class="row file">
+      <input id="replyFile" type="file" accept=".pgp,application/octet-stream,application/pgp-encrypted" autocomplete="off" hidden>
+      <button id="chooseReply" class="picker" aria-describedby="replyName" data-i="load">载入 .pgp</button>
+      <span class="sub" id="replyName" dir="auto"></span>
+      <button id="removeReply" class="link" data-i="remove" hidden>移除</button>
+    </div>
+    <div class="row">
+      <button class="primary" id="decrypt" data-i="decrypt">解密并验签</button>
+      <button class="link" id="clearReply" data-i="clearReply">清空本页选择和回复</button>
+    </div>
+    <output id="receiveStatus" role="status"></output>
+    <div class="result" id="decrypted" hidden>
+      <p class="sub" id="messageTime"></p>
+      <div id="plainBox">
+        <label for="plain" data-i="plain">回复正文</label>
+        <textarea id="plain" readonly rows="5" spellcheck="false" autocomplete="off" translate="no" dir="auto"></textarea>
+      </div>
+      <div id="attachmentBox">
+        <div class="row">
+          <button class="outline" id="saveAttachment" data-i="saveAttachment">保存附件</button>
+          <span id="receivedName" class="sub" dir="auto"></span>
+        </div>
+        <p class="sub" data-i="attachmentWarning">签名不保证附件安全。请在打开前检查文件类型和内容。</p>
+        <span class="sub" id="receiveNotice" role="status"></span>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <details>
+    <summary data-i="privacy">公钥与隐私</summary>
+    <p data-i="local">加密不会向收信人证明你的身份。本页在本机处理正文、附件、密文和钥匙，清空页面不会删除已经下载或复制的内容。</p>
+    <p data-i="verifyKey">首次使用前，请通过独立可信渠道核对风信子的 OpenPGP 主密钥指纹。</p>
+    <code dir="ltr" translate="no">98A1FD328BFFCD3B8F4E33A9F5D1E1C5B60F842B</code>
+  </details>
+</footer>
+</main>
+</body>
+</html>

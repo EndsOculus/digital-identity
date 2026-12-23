@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<title>身份核对 · EndsOculus</title>
+<link rel="icon" href="seal.svg">
+<link rel="stylesheet" href="identity-check.css">
+<script src="theme.js"></script>
+<script defer src="openpgp.min.js"></script>
+<script defer src="records.js"></script>
+<script defer src="identity-check.js?v=29"></script>
+</head>
+<body>
+<div class="picture" aria-hidden="true"></div>
+<main>
+<header>
+  <a href="index.html#me" class="back"><span aria-hidden="true">←</span> <span data-i="back">回到署名页</span></a>
+  <div class="settings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+    <select id="locale" aria-label="语言 / Language / 言語"><option value="auto" data-i="auto">自动</option><option value="zh">中文</option><option value="en">English</option><option value="ja">日本語</option></select>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/></svg>
+    <select id="theme" aria-label="显示模式 / Theme / テーマ"><option value="auto" data-i="system">跟随系统</option><option value="light" data-i="light">浅色</option><option value="dark" data-i="dark">深色</option></select>
+  </div>
+</header>
+<div class="heading">
+  <div class="pen">EndsOculus<img src="seal.svg" alt="☨"></div>
+  <h1 data-i="title">身份核对</h1>
+</div>
+<noscript>请启用 JavaScript。Please enable JavaScript. JavaScript を有効にしてください。</noscript>
+<nav>
+  <button id="challengeTab" aria-controls="challengePanel" aria-pressed="true" data-i="instant">即时挑战</button>
+  <button id="claimsTab" aria-controls="claimsPanel" aria-pressed="false" data-i="directory">账号声明</button>
+</nav>
+<section id="challengePanel" aria-labelledby="challengeTab">
+  <p class="intro" data-i="intro">把挑战发给正在与你交谈的账号。收到签名答复后，回到这个页面核对。</p>
+  <form id="request" autocomplete="off" novalidate>
+    <div class="fields">
+      <label><span data-i="platform">平台</span>
+        <select id="platform"><option value="x">X</option><option value="xiaohongshu" data-i="xhs">小红书</option><option value="bilibili" data-i="bili">哔哩哔哩</option><option value="qq">QQ</option><option value="github">GitHub</option></select>
+      </label>
+      <label><span data-i="account">对方账号</span><input id="account" data-ph="accountHint" spellcheck="false" autocapitalize="off" dir="ltr" required></label>
+      <label><span data-i="peer">你的账号</span><input id="peer" data-ph="peerHint" spellcheck="false" autocapitalize="off" dir="ltr" required></label>
+    </div>
+    <label><span data-i="purpose">核对事项</span><input id="purpose" data-ph="purposeHint" spellcheck="false" required></label>
+    <div id="keyContext" class="sub" hidden>
+      <span data-i="keyContext">请对照通信页的完整核对码。发起后保留本页，直到验签完成。</span>
+      <code id="keyCode" dir="ltr"></code>
+    </div>
+    <div class="row">
+      <button id="generate" class="primary" type="submit" data-i="create">生成挑战</button>
+      <span class="sub" data-i="duration">仅本页有效 · 5 分钟 · 一次使用</span>
+    </div>
+    <output id="requestError" role="alert" data-state="error"></output>
+  </form>
+  <div id="issued" hidden>
+    <div class="row"><label for="challenge" data-i="send">发给对方的挑战</label><span id="clock"></span></div>
+    <textarea id="challenge" readonly rows="3" spellcheck="false" dir="ltr"></textarea>
+    <div class="row"><button id="copyChallenge" class="link" data-i="copy">复制挑战</button><span id="copied" role="status"></span></div>
+    <p class="sub" data-i="keep">挑战包含双方账号和事项。请保留此页，刷新或修改信息会使挑战失效。</p>
+  </div>
+  <div class="answer">
+    <label for="reply" data-i="reply">签名答复</label>
+    <textarea id="reply" spellcheck="false" dir="ltr" rows="3" autocomplete="off" data-ph="replyHint"></textarea>
+    <div class="row">
+      <button id="verify" class="outline" data-i="verify">核对答复</button>
+      <button id="reset" class="link" data-i="clear">清空</button>
+    </div>
+    <output id="result" role="status" aria-live="polite"></output>
+    <p class="sub" data-i="relay">请在原对话中核对发送账号和事项，防止他人实时转发。签名只确认这次答复，不授予登录或操作权限。</p>
+  </div>
+</section>
+<section id="claimsPanel" aria-labelledby="claimsTab" hidden>
+  <p class="intro" data-i="claimsIntro">声明记录签署人使用的账号。请打开原帖，核对发布账号和完整的 EO- 编号。看不到原帖时，账号归属仍待核实。</p>
+  <div id="accounts" role="status"></div>
+  <div class="answer">
+    <label for="statement" data-i="statement">单独核对声明</label>
+    <textarea id="statement" rows="3" autocomplete="off" spellcheck="false" dir="ltr" data-ph="statementHint"></textarea>
+    <div class="row">
+      <button id="verifyStatement" class="primary" data-i="checkStatement">核对声明</button>
+      <button id="clearStatement" class="link" data-i="clear">清空</button>
+    </div>
+    <output id="statementResult" role="status" aria-live="polite"></output>
+  </div>
+</section>
+<footer>
+  <details>
+    <summary data-i="keys">验签公钥与隐私</summary>
+    <p data-i="privacy">账号、事项和粘贴内容只在当前页面处理。官网会读取公开名录和签名清单。首次使用时，可通过熟悉的渠道核对完整的 OpenPGP 指纹。</p>
+    <div data-i="primary">主密钥</div><code id="primaryKey"></code>
+    <div data-i="subkey">签名子密钥</div><code id="signingKey"></code>
+  </details>
+</footer>
+</main>
+</body>
+</html>

@@ -1,7 +1,15 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://blockstream.info https://mempool.space; base-uri 'none'; form-action 'none'">
-<title>风信子☨ · EndsOculus</title><link rel="icon" href="seal.svg"><link rel="stylesheet" href="style.css?v=26"><script src="theme.js?v=4"></script><link rel="stylesheet" href="proof.css?v=26"></head>
+<title>风信子☨ · EndsOculus</title><link rel="icon" href="seal.svg"><link rel="stylesheet" href="style.css?v=26"><script src="theme.js?v=4"></script><link rel="stylesheet" href="proof.css?v=26"><style>
+#me .actions{gap:14px 0;justify-content:space-between}
+#me .actions .primary{padding-inline:16px;gap:10px}
+@media(max-width:1410px){
+#me .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;justify-items:start}
+#me .actions .primary{padding:10px 14px}
+}
+html:lang(en) #me .actions,html:lang(ja) #me .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:start}
+</style></head>
 <body><div class="picture" aria-hidden="true"></div>
 <main>
 <header><nav><a href="#me">署名</a><a href="#check">验签</a><a href="#keys">公开资料</a></nav>
@@ -18,7 +26,7 @@
 <div class="finger">
 <div class="row"><span>OpenPGP 主密钥指纹</span><button id="motion" aria-label="暂停摆动"></button><button id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H3V3H15V5"/></svg><span>复制</span></button></div>
 <div id="bars" aria-label="主密钥指纹"></div></div>
-<div class="actions"><a class="primary download" href="EndsOculus-PublicKey.asc" download>下载公钥 <svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a><a href="#check">验证文件签名 <span>→</span></a></div>
+<div class="actions"><a class="primary download" href="EndsOculus-PublicKey.asc" download>下载公钥 <svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a><a href="#check">验证文件签名 <span>→</span></a><a href="identity-check.html">核验身份 <span>→</span></a><a href="secure-mail.html">加密通信 <span>→</span></a></div>
 </section>
 <section id="about" hidden>
 <a class="back" href="#me">← 回到署名页</a>
@@ -92,4 +100,4 @@
 <a id="archive" href="history/first/Identity.txt">查看初版声明 <svg class="ext" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a></section>
 <section id="release" hidden></section>
 <footer><a href="Identity.pdf">身份声明 <svg class="ext" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a href="https://github.com/EndsOculus/digital-identity">GitHub <svg class="ext" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a></footer>
-</main><script src="openpgp.min.js"></script><script src="records.js?v=26"></script><script src="site.js?v=26"></script><script src="proof.js?v=26"></script></body></html>
+</main><script src="openpgp.min.js"></script><script src="records.js?v=26"></script><script src="site.js?v=28"></script><script src="proof.js?v=26"></script></body></html>
