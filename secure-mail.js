@@ -15,7 +15,8 @@ const EOmail = (() => {
                   allowUnauthenticatedStream:false,maxDecompressedMessageSize:LIMIT}
   const check = (ok, reason='invalid') => { if (!ok) throw Error(reason) }
   const hex = data => Array.from(data,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase()
-  function ready() {
+  async function ready() {
+    await loadPGP()
     check(window.isSecureContext && window.crypto?.subtle && window.openpgp,'crypto')
   }
   function encode(bytes) {
@@ -67,7 +68,7 @@ const EOmail = (() => {
     return pinned
   }
   async function encrypt(text,file) {
-    ready()
+    await ready()
     const name=file?.name ?? null
     check(!/\.eoreply$/i.test(name) && !text.includes(keyLabel),'privateFile')
     validate(text,name)
@@ -132,7 +133,7 @@ const EOmail = (() => {
     return {text,name,data,time}
   }
   async function decrypt(file,input) {
-    ready()
+    await ready()
     const key=await loadKey(file)
     const raw=typeof input==='string' ? decode(input) : await read(input,LIMIT)
     const message=await openpgp.readMessage({binaryMessage:raw,config})
@@ -230,6 +231,7 @@ const words = {
   invalidText:['正文含不支持的控制字符，请检查粘贴的内容。','Unsupported control characters in the message. Check the pasted text.','本文に対応していない制御文字があります。貼り付けた内容を確認してください。'],
   key:['密钥不可用或指纹不符，请核对密钥与页面来源。','Unavailable key or fingerprint mismatch. Check the key and source of this page.','鍵が利用できないか指紋が一致しません。鍵とページの出所を確認してください。'],
   invalid:['解密或签名核验失败，已阻止显示内容。请检查密文是否完整。','Decryption or signature check failed. Contents withheld. Check that you have the entire ciphertext.','復号または署名検証に失敗したため、内容を表示しません。暗号文が揃っているか確認してください。'],
+  pgpLoad:['组件未能加载，请重试。','Could not load the component. Try again.','読み込めませんでした。再試行してください。'],
   crypto:['所需的加密组件不可用，请使用支持 Web Crypto 的浏览器。','Required encryption features are unavailable. Use a browser with Web Crypto.','必要な暗号化機能を利用できません。Web Crypto 対応ブラウザーをお使いください。'],
   signature:['未能核实风信子的签名，已阻止显示内容。','Could not verify the signature of 风信子. Contents withheld.','风信子の署名を検証できないため、内容を表示しません。'],
   error:['本次操作未完成，请检查输入和浏览器环境后重试。','Operation failed. Check the input and browser, then try again.','処理に失敗しました。入力とブラウザーの環境を確認して再試行してください。']
@@ -248,7 +250,7 @@ function label(id,word,state='') {
 }
 function fail(id,e) {
   if (id === 'sendStatus' && e?.message === 'invalid') return label(id,'invalidText','error')
-  const known = ['size','empty','file','key','invalid','crypto','signature','replyKey','mismatch','privateFile']
+  const known = ['size','empty','file','key','invalid','crypto','pgpLoad','signature','replyKey','mismatch','privateFile']
   const word = known.includes(e?.message) ? e.message : typeof EOmail === 'undefined' ? 'crypto' : id === 'receiveStatus' ? 'invalid' : 'error'
   label(id,word,'error')
 }

@@ -17,3 +17,23 @@
   };
  });
 })();
+let pgpLoad;
+function loadPGP(){
+  if(window.openpgp)return Promise.resolve();
+  if(!pgpLoad)pgpLoad=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    const timer=setTimeout(done,45000);
+    function done(){
+      clearTimeout(timer);
+      script.onload=script.onerror=null;script.remove();
+      if(window.openpgp)resolve();
+      else{pgpLoad=null;reject(Error('pgpLoad'))}
+    }
+    script.src='openpgp.min.js';
+    script.integrity='sha384-jKDuyUFRJ2AxmzMjqWxr0OAs3+6BqnZdQLftfRT1KEXtBjeUgg1rX8rI0bvd/z9f';
+    script.referrerPolicy='no-referrer';
+    script.onload=script.onerror=done;
+    document.head.append(script);
+  });
+  return pgpLoad;
+}

@@ -48,6 +48,7 @@ const words = {
   primary:['主密钥','Primary key','主鍵'],subkey:['签名子密钥','Signing subkey','署名副鍵'],
   badAccount:['请填写双方账号。每个账号限 1–64 个半角字符，可用英文字母、数字、点、下划线、连字符和 @，至少含一个字母或数字。','Enter both IDs using 1–64 characters each. Use ASCII letters, digits, dots, underscores, hyphens or @. Include at least one letter or digit.','両者の ID を半角 1〜64 文字で入力してください。英数字を 1 文字以上含め、記号は . _ - @ を使えます。'],
   badPurpose:['请输入 1–100 字的单行事项，去掉首尾空格和隐藏字符。','Enter 1–100 characters on one line, without hidden characters or spaces at the ends.','1〜100 文字の 1 行で、前後の空白や不可視の文字を除いてください。'],
+  pgpLoad:['组件未能加载，请重试。','Could not load the component. Try again.','読み込めませんでした。再試行してください。'],
   crypto:['浏览器无法使用所需的安全组件，请换用支持 Web Crypto 的浏览器。','Required security features are unavailable. Use a browser with Web Crypto.','必要な機能を利用できません。Web Crypto 対応ブラウザーをお使いください。'],
   keyError:['验签公钥与登记指纹不符，请核对网站版本。','The public key does not match the registered fingerprints. Check your site copy.','公開鍵と登録された指紋が一致しません。サイトのバージョンを確認してください。'],
   checking:['正在核对签名…','Checking signature…','署名を照合中…'],
@@ -127,6 +128,7 @@ async function publicKey() {
   return key
 }
 async function verifyBytes(bytes, data) {
+  await loadPGP()
   const key = await (pinned ||= publicKey())
   const params = typeof data === 'string' ? {armoredSignature:data} : {binarySignature:data}
   const signature = await openpgp.readSignature({...params,config:strict})
@@ -167,7 +169,7 @@ function label(id,key,state='') {
   el.dataset.state = state
 }
 function errorKey(e,fallback) {
-  return ['keyError','crypto'].includes(e.message) ? e.message : fallback
+  return ['keyError','crypto','pgpLoad'].includes(e.message) ? e.message : fallback
 }
 let session, replyAttempt=0
 function tick() {
@@ -219,7 +221,7 @@ $('request').onsubmit = event => {
     return label('requestError','badAccount','error')
   if (!purpose || [...purpose].length > 100 || purpose !== purpose.trim() || /[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/u.test(purpose))
     return label('requestError','badPurpose','error')
-  if (!window.crypto?.subtle || !window.openpgp) return label('requestError','crypto','error')
+  if (!window.crypto?.subtle) return label('requestError','crypto','error')
   const issued = now(), expires = issued + 300
   const nonce = base64(crypto.getRandomValues(new Uint8Array(24)))
   const part = base64(utf8.encode(JSON.stringify({account,expires,issued,nonce,peer,platform,purpose,v:1})))
@@ -406,7 +408,10 @@ async function loadDirectory() {
     label('accounts',errorKey(e,'noList'),'error')
   }
 }
+let fetchingDirectory
 function panel(claims) {
+  if(claims && !directory && !fetchingDirectory)
+    fetchingDirectory = loadDirectory().finally(()=>{fetchingDirectory=null})
   $('challengeTab').setAttribute('aria-pressed',String(!claims))
   $('claimsTab').setAttribute('aria-pressed',String(claims))
   $('challengePanel').hidden = claims
@@ -439,5 +444,4 @@ $('signingKey').textContent = SIGNING
 translate()
 setBinding()
 panel(Boolean(hashID()))
-loadDirectory()
 })()

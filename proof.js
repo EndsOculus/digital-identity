@@ -10,14 +10,17 @@ const list='SHA256SUMS.txt',sig=list+'.asc',pub='EndsOculus-PublicKey.asc';
 const control=new Set(['.gitattributes','CNAME','README.md','history/first/README.md']);
 const check=(ok,msg='invalid')=>{if(!ok)throw Error(msg)};
 async function get(path,max=110000000){
- const ctl=new AbortController(), timeout=setTimeout(()=>ctl.abort(),max>4194304?45000:15000);
+ const ctl=new AbortController();
+ let timeout;
+ function active(){clearTimeout(timeout);timeout=setTimeout(()=>ctl.abort(),max>4194304?60000:20000)}
+ active();
  try{
   const r=await fetch(path,{cache:'no-store',credentials:'omit',redirect:'error',signal:ctl.signal,referrerPolicy:'no-referrer'});
   check(r.ok,'network');
   const reader=r.body.getReader(),parts=[];let size=0;
   for(;;){
    const {done,value}=await reader.read();if(done)break;
-   size+=value.length;if(size>max){ctl.abort();throw Error('limit')}parts.push(value)
+   active();size+=value.length;if(size>max){ctl.abort();throw Error('limit')}parts.push(value)
   }
   if(parts.length===1)return parts[0];
   const data=new Uint8Array(size);let off=0;for(const p of parts){data.set(p,off);off+=p.length}return data
@@ -157,9 +160,9 @@ function showMeta(s,c,id,rows){
   const a=link(links,txt+' ↓',n,true);if(downloads.has(n)){a.href=URL.createObjectURL(new Blob([downloads.get(n)]));tempURLs.push(a.href);a.download=n}else if(id)a.href=hub+'/raw/'+id+'/'+n
  }
 }
-let busy=false,loaded=false;
+let busy=false;
 async function verifyRelease(){
- if(busy)return;busy=true;run.disabled=true;loaded=true;
+ if(busy)return;busy=true;run.disabled=true;
  issues.replaceChildren();downloads.clear();showMeta();status.textContent=pending;status.className='rStatus';
  for(const k in nodes)set(k,pending);
  let raw,asc,key,rows,paths,sha,sign,commit,main,errors=[],miss=[],good=0,total=0;
@@ -252,10 +255,12 @@ async function verifyRelease(){
   busy=false;run.disabled=false
  }
 }
-const enter=()=>{if(location.hash==='#release'&&!loaded)verifyRelease()};
-run.onclick=verifyRelease;
-window.addEventListener('hashchange',enter);
-enter();
+status.textContent=t('完整核对需下载约 60 MB。','A full check downloads about 60 MB.','すべての確認には約 60 MB のダウンロードが必要です。');
+run.textContent=t('核对全部网站文件','Check all site files','サイト全体を確認');
+table.hidden=true;
+page.insertBefore(actions,table);
+showMeta();
+run.onclick=()=>{table.hidden=false;verifyRelease()};
 const keys=$('#keys'),more=add(keys,'div','','rMore');keys.insertBefore(more,$('#archive'));
 const ident=fold(more,t('署名与密钥','How I sign','署名と鍵'));
 for(const [label,role] of [
