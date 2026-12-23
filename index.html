@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://blockstream.info https://mempool.space; base-uri 'none'; form-action 'none'">
-<title>风信子☨ · EndsOculus</title><link rel="icon" href="seal.svg"><link rel="stylesheet" href="style.css?v=31"><link rel="stylesheet" href="proof.css?v=26"><script src="theme.js?v=31"></script><script defer src="records.js?v=26"></script><script defer src="site.js?v=31"></script><script defer src="proof.js?v=31"></script><style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; frame-src https://trace.ends0culus.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://trace.ends0culus.com https://api.github.com https://blockstream.info https://mempool.space; base-uri 'none'; form-action 'none'">
+<title>风信子☨ · EndsOculus</title><link rel="icon" href="seal.svg"><link rel="stylesheet" href="style.css?v=33"><link rel="stylesheet" href="proof.css?v=26"><script src="theme.js?v=31"></script><script defer src="records.js?v=26"></script><script defer src="site.js?v=33"></script><script defer src="proof.js?v=31"></script><style>
 #me .actions{gap:14px 0;justify-content:space-between}
 #me .actions .primary{padding-inline:16px;gap:10px}
 @media(max-width:1410px){
@@ -57,7 +57,7 @@ html:lang(en) #me .actions,html:lang(ja) #me .actions{display:grid;grid-template
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 10h18"/></svg>
 <span id="dataName">选择文件</span><input type="file" id="data" multiple aria-describedby="hint"><em>或拖到这里</em></label>
 <div id="second" hidden><span id="role2"></span><bdi id="name2"></bdi><button type="button" id="remove" aria-label="移除第二个文件" title="移除第二个文件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>
-<div class="fine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>仅在本机验签，文件不会上传<span>每份上限 64 MiB</span></div>
+<div class="fine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>签名在本机核验，原文件不上传<span>每份上限 64 MiB</span></div>
 <div id="hint" role="status" aria-live="polite"></div>
 <label id="pair" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span id="pairTitle">再添加一个文件</span><input type="file" id="sig" aria-describedby="hint"></label>
 <div class="actions"><button id="go" class="primary">开始验签</button><button id="reset">清空</button></div>
@@ -80,8 +80,9 @@ html:lang(en) #me .actions,html:lang(ja) #me .actions{display:grid;grid-template
 <p>如果照片被大幅裁剪或反复压缩，水印也可能读不出来。</p>
 </details>
 <details id="photo-check"><summary>网页如何核对照片？</summary>
-<p>先核验签名。未识别到签名时，可以选择「继续识别水印」。</p>
-<p>照片、摘要和编号都留在你的设备上。水印可用于查找登记记录，不能证明这张照片未经修改。</p>
+<p>先在本机验签。未识别到签名时，可以选择本地或云端识别水印。</p>
+<p>本地核验不上传图片。选择云端并同意后，先由 Cloudflare 验证。点击上传后，仅将 256 × 256 的缩略图经 Cloudflare 发往香港，核验后不保留。</p>
+<p>水印可以帮助查找作品。登记签名和画面比对仍在本机完成，水印本身不能证明照片未经修改。</p>
 </details>
 <details id="formats"><summary>可以验证哪些文件？</summary>
 <div class="types"><b>邮件</b><span>S/MIME · .eml</span></div>

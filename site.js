@@ -106,7 +106,7 @@ function drawClock(block,extra,stamp,exact){
   line(extra,'span','coverage',wording('签发精度','Accuracy','時刻精度')+' · '+(ms===null?wording('未注明','Unspecified','記載なし'):'±'+ms+' ms'));
   line(extra,'span','coverage',wording('公开目录与时间戳索引 · OpenPGP 验签通过','Catalog & timestamp index · OpenPGP verified','公開目録と時刻一覧 · OpenPGP 検証済み'));
 }
-const eoDict={"加密通信":["Secure mail","暗号化メール"],"核验身份":["Verify identity","本人確認"],"找到签署作品":["Signed work found","署名作品あり"],"水印编号对应风信子☨ 在公开影像目录中签署的作品。时间戳对应这份作品签名。":["The watermark refers to a work signed by 风信子☨. The timestamp covers this signed record.","透かしは风信子☨ が署名した作品に対応します。時刻はこの作品の署名に対するものです。"],"未找到公开作品":["No public record","公開作品なし"],"署名":["Profile","署名"],"验签":["Verify","検証"],"公开资料":["Resources","公開資料"],"显示模式":["Appearance","表示設定"],"跟随系统":["System","自動"],"深色":["Dark","ダーク"],"浅色":["Light","ライト"],"这是什么？":["What is this?","これは何？"],"OpenPGP 主密钥指纹":["OpenPGP fingerprint","OpenPGP 鍵の指紋"],"暂停摆动":["Pause motion","一時停止"],"复制":["Copy","コピー"],"主密钥指纹":["Primary key fingerprint","主鍵の指紋"],"下载公钥":["Get public key","公開鍵を入手"],"验证文件签名":["Verify a file","ファイルを検証"],"← 回到署名页":["← Back to profile","← 署名に戻る"],"这是我的数字名片":["My digital ID","私のデジタル名刺"],"你好，我是风信子☨。收到我签过的文件，怎么知道它在路上有没有被改过？点一下「改一个字」试试。":["Hi, I’m 风信子☨. How can you tell if a file I signed changed on its way to you? Try changing one character below.","こんにちは、风信子☨です。私が署名したファイルが届くまでに変わっていないか、どう確かめるのでしょう。下の一文字を変えてみてください。"],"身份声明 · 节选":["Identity statement · Excerpt","本人声明の抜粋"],"改一个字":["Change a letter","一文字変える"],"原文":["Original","原文"],"原签名":["Original signature","元の署名"],"待验证":["Pending","検証待ち"],"正在核对声明全文…":["Checking the full statement…","声明の全文を検証中…"],"选择文件验签":["Choose a file","ファイルを選択"],"转发照片后，签名还在吗？":["Can a forwarded photo still be verified?","転送した写真も検証できますか？"],"聊天软件常会压缩图片，原签名可能随之消失。对我加过隐形水印、又公开登记的照片，可以再从画面中读取编号，与我签过名的记录作对照。":["Messaging apps often compress photos, removing the signature. If I added a watermark and published a record, this page can read the ID from the image and check it against my signed record.","メッセージアプリの圧縮で署名が消えることがあります。私が透かしを入れて公開登録した写真なら、画像から番号を読み取り、署名済みの記録と照合できます。"],"选一张照片试试 →":["Try a photo →","写真で試す →"],"签名是怎么对上的？":["How does verification work?","署名はどうやって確かめるの？"],"我用自己保管的私钥给整份文件签名。你用我公开的公钥，就能核对这份签名和文件是否匹配。即使只改了一个标点，原签名也会对不上。":["I sign the file with my private key. My public key lets you check the signature. Change even one character and the original signature no longer matches.","秘密鍵でファイルに署名し、公開鍵でその署名を確かめます。一文字でも変わると元の署名と一致しません。"],"怎样确认公钥是你的？":["How do I know the key is yours?","本人の公開鍵かどうかは？"],"首页十枚单摆下方的字符连起来，就是公钥的指纹。每组字符也决定了对应单摆的长度和起始位置。第一次使用时，可以在另一个你熟悉的渠道联系我，核对完整的 40 位指纹。":["The ten groups beneath the pendulums form my key fingerprint. Each group sets a pendulum’s length and starting position. Compare the full fingerprint with one I shared elsewhere.","振り子の下の10組の文字が公開鍵の指紋です。各組が振り子の長さと初期位置を決めています。別の場所で公開した指紋と全体を照合してください。"],"回首页看指纹 →":["View fingerprint →","指紋を見る →"],"验证手里的签名文件":["Verify your own file","手元のファイルを検証"],"验证签名":["Verify a signature","署名を検証"],"选择文件":["Choose file","ファイルを選択"],"或拖到这里":["or drop here","ここにドロップ"],"移除第二个文件":["Remove second file","2つ目を削除"],"仅在本机验签，文件不会上传":["Checked locally. No uploads.","端末内で検証。送信なし"],"每份上限 64 MiB":["64 MiB each","各64 MiBまで"],"再添加一个文件":["Add another file","もう一つ追加"],"开始验签":["Verify","検証する"],"清空":["Clear","クリア"],"我可能看到什么结果？":["What results might I see?","どんな結果が表示されますか？"],"照片签名通过":["Photo signature verified","写真の署名が有効"],"照片里的签名有效，签名覆盖的内容保持完整。":["The signature is valid and the content it covers is intact.","署名が有効で、署名対象の内容も保たれています。"],"文件一致":["File match","ファイル一致"],"这份文件和风信子☨ 登记的版本逐字节一致。":["The file matches the version registered by 风信子☨ byte for byte.","风信子☨ の登録ファイルと全バイトが一致します。"],"来源匹配":["Source match","出所一致"],"水印指向风信子☨ 签过名的记录，画面也相似。聊天软件压缩过的照片常见这一结果。":["The watermark links to a record signed by 风信子☨ and the images look alike. You may see this after a chat app compresses a photo.","透かしが风信子☨ の署名済み記録に対応し、画面も似ています。転送時に圧縮された写真などで見られます。"],"画面待确认":["Visual match uncertain","画像の確認が必要"],"水印对应的登记有效，画面对比结果介于相似和不符之间。":["The record is valid, but the visual comparison is inconclusive.","登録は有効ですが、画像の類似度が判定の境界にあります。"],"画面不符":["Image mismatch","画像不一致"],"读到了已登记的编号，但这张图与登记时的画面差异较大。":["The ID is registered, but the picture differs significantly from the registered image.","番号は登録済みですが、画像が登録時と大きく異なります。"],"水印未公开登记":["No public record","公開記録なし"],"读到了编号，当前公开名录中没有对应记录。":["The ID was detected but is absent from the public list.","番号を読み取れましたが、公開一覧にはありません。"],"未识别到水印":["No watermark detected","透かし未検出"],"图片可能没有加过水印，也可能经过裁剪或多次压缩。":["The photo may have no watermark, or cropping or compression may have affected it.","透かしがない場合や、切り抜きや圧縮の影響が考えられます。"],"核对未完成":["Check incomplete","検証未完了"],"如果名录、签名或图片读取出错，页面会显示具体原因。":["If a record, signature or image cannot be read, the page explains why.","記録や署名、画像を読み取れない場合は理由を表示します。"],"用身份声明试试":["Try my statement","声明で試す"],"转发过的照片也能核对吗？":["Can I check a forwarded photo?","転送された写真も照合できますか？"],"可以验证哪些文件？":["Supported files","対応ファイル"],"文档":["Documents","文書"],"媒体":["Media","メディア"],"程序":["Software","プログラム"],"签名包、明文签名、分离签名":["Signed packages, cleartext and detached signatures","署名パッケージ、クリア署名、分離署名"],"明文签名自带正文，可单独验证。想对照手里的 TXT，就把它一起选上。分离签名只保存签名，需要同时提供原件。网页会自动识别这两种 .asc 文件。":["A cleartext signature includes the text. Add your TXT to compare it. A detached signature needs the original. Both .asc formats are detected automatically.","クリア署名には本文が含まれます。TXT を追加すると比較できます。分離署名には原本が必要です。どちらの .asc も自動判別します。"],"身份声明":["Identity statement","本人声明"],"原文 ↓":["Text ↓","原文 ↓"],"签名 ↓":["Signature ↓","署名 ↓"],"SHA-256 清单":["SHA-256 manifest","SHA-256 一覧"],"清单 ↓":["List ↓","一覧 ↓"],"OpenPGP 公钥":["OpenPGP public key","OpenPGP 公開鍵"],"下载 .asc ↓":["Get .asc ↓","取得 .asc ↓"],"查看初版声明":["First edition","初版の声明"],"继续摆动":["Resume motion","再生"],"已复制":["Copied","コピー済み"],"复制指纹":["Copy fingerprint","指紋をコピー"],"单个文件超过 64 MiB，请使用桌面版验签。":["Over 64 MiB. Use the desktop app.","64 MiBを超えています。デスクトップ版をお使いください。"],"请选择签名对应的原文件。本站已内置用于核对的公钥。":["Choose the original file. The public key is built in.","原本を選んでください。公開鍵は内蔵されています。"],"这两个文件无法自动配对。请选一份原件和一份签名，或单独验证一个已签文件。":["Cannot pair these files. Choose the original and its signature.","組み合わせを確認し、原本と署名を選んでください。"],"文件":["File","ファイル"],"原文件":["Original file","原本"],"明文签名":["Cleartext signature","クリア署名"],"分离签名":["Detached signature","分離署名"],"签名包":["Signed package","署名パッケージ"],"已选择":["Selected","選択済み"],"明文签名已包含正文，单独这一份就能验签。":["This signature includes the text. You can verify it on its own.","本文を含むため、このファイルだけで検証できます。"],"验证正文签名":["Verify text","本文を検証"],"对照原始 TXT（可选）":["Compare TXT (optional)","TXT と比較（任意）"],"已识别明文签名，将同时对照所选原文件。":["The signed text will be compared with your file.","署名済み本文と原本を比較します。"],"验签并对照":["Verify and compare","検証して比較"],"已识别分离签名，将核对原文件的完整内容。":["Detached signature found. The entire file will be checked.","分離署名を検出。原本全体を検証します。"],"验证分离签名":["Verify signature","署名を検証"],"分离签名不含正文，还需要对应的原文件。":["Add the original file for this detached signature.","分離署名に対応する原本を追加してください。"],"添加原文件":["Add original","原本を追加"],"这份 TXT 没有内嵌签名。请再选择对应的签名文件。":["This TXT has no embedded signature. Add its signature file.","この TXT に署名がありません。署名を追加してください。"],"添加签名文件":["Add signature","署名を追加"],"核对照片":["Check photo","写真を照合"],"另有 OpenPGP 签名？":["Have an OpenPGP signature?","OpenPGP 署名を追加"],"验证内嵌签名":["Verify embedded signature","埋め込み署名を検証"],"已选择 OpenPGP 签名包，验证后可提取文件。":["You can extract the signed file after verification.","検証後に署名済みファイルを取り出せます。"],"另有分离签名？":["Add a detached signature?","分離署名を追加"],"这里需要已签文件。公钥已内置，请勿选择私钥。":["Choose a signed file. Never select a private key.","署名済みファイルを選択してください。秘密鍵は不要です。"],"未识别到完整的 OpenPGP 文件头，请核对所选文件。":["Incomplete OpenPGP header.","OpenPGP ヘッダーが不完全です。"],"添加对应的签名文件":["Add matching signature","対応する署名を追加"],"请一次选择一个已签文件，或一组原文件和签名。":["Choose one signed file or an original and its signature.","署名済みファイル一つ、または原本と署名を選択してください。"],"文件读取失败，请重新选择文件。":["Could not read the file. Select it again.","読み込めません。選び直してください。"],"暂不支持旧版 Office 文件。请索取签署时的 DOCX、XLSX 或 PPTX 原件。":["Legacy Office files are unsupported. Use DOCX, XLSX or PPTX.","旧形式には未対応です。DOCX、XLSX、PPTX をお使いください。"],"此 Office 格式尚未支持。网页可验证 DOCX、XLSX 和 PPTX 的内嵌签名。":["Unsupported Office format. Use DOCX, XLSX or PPTX.","この形式には未対応です。DOCX、XLSX、PPTX をお使いください。"],"无法直接读取加密或旧版 Office 文件，请使用签署时未加密的原件。":["Encrypted or legacy Office file. Use the desktop app.","暗号化または旧形式のファイルです。デスクトップ版をご利用ください。"],"文件内容与扩展名不符，请确认拿到的是完整原件。":["File contents do not match the extension.","内容と拡張子が一致しません。"],"验签组件未能加载，请刷新页面或使用离线版。":["Verifier failed to load. Reload the page.","検証機能を読み込めません。再読み込みしてください。"],"无法启动本地验签。请用新版 Safari、Chrome 或 Edge 打开。":["Local verification requires a modern browser.","端末内の検証には新しいブラウザーが必要です。"],"文件解析超时，已停止验签。":["File processing timed out.","解析がタイムアウトしました。"],"82 程序证书":["82 code certificate","82 コード署名証明書"],"9C 文档证书":["9C document certificate","9C 文書証明書"]," 验签通过 · 风信子☨":[" verified · 风信子☨"," 検証済み · 风信子☨"]," 时间戳已验证":[" timestamp verified"," タイムスタンプ検証済み"],"未附第三方时间戳。":["No third-party timestamp.","第三者のタイムスタンプなし。"]," · 核对详情":[" · Details"," · 詳細"],"签名证书 SHA-256":["Signing certificate SHA-256","署名証明書 SHA-256"],"文件声明的签署时间 ":["Declared signing time: ","記載された署名日時 "],"，未经时间戳机构确认。":[" (unconfirmed by a time authority).","（時刻認証局による確認なし）。"],"仅按本站公布的证书核对，未联网查询吊销状态。":["Checked against the published certificate. Revocation status was not queried.","公開証明書と照合。失効状態は未照会です。"],"请用新版浏览器通过 HTTPS 或离线 HTML 打开验签页。":["Use HTTPS or offline HTML in a modern browser.","新しいブラウザーで HTTPS またはオフライン HTML を開いてください。"],"正在加载本地验签组件…":["Loading verifier…","検証機能を読み込み中…"],"正在核对 ":["Checking ","検証中 "]," 内容、签名和时间戳…":[" contents, signature and timestamp…"," の内容、署名、タイムスタンプ…"],"未能完成内嵌验签。":["Embedded signature check incomplete.","埋め込み署名の検証未完了。"],"媒体验签组件加载失败。请刷新网页后重试，或用离线版验签。":["Media verifier unavailable. Reload to retry.","メディア検証機能の読み込みに失敗しました。"],"此格式暂不支持。请直接选择签名后的 JPG、PNG 或 MP4，转存会改变文件。":["Choose a signed JPG, PNG or MP4.","署名済み JPG、PNG、MP4 を選択してください。"],"未找到 C2PA 签名":["No C2PA signature found","C2PA 署名なし"],"正在识别隐形水印…":["Detecting watermark…","透かしを検出中…"],"照片始终留在本机。":["Your photo stays on this device.","写真は端末内で処理します。"],"这张照片中没有读到作品编号。":["No ID was read from this image.","作品番号を読み取れませんでした。"],"已识别水印":["Watermark detected","透かしを検出"],"公开名录中暂无对应记录。":["No matching public record.","対応する公開記録はありません。"],"文件一致 · 风信子☨":["File match · 风信子☨","ファイル一致 · 风信子☨"],"已核对登记签名，文件摘要完全一致。":["Record signature verified. File hashes match.","登録署名を確認。ファイルのハッシュが一致しました。"],"来源匹配 · 风信子☨":["Source match · 风信子☨","出所一致 · 风信子☨"],"水印编号已核实，画面与登记照片相似。":["Watermark ID verified. The image resembles the registered photo.","透かしの番号を確認。登録写真と似ています。"],"水印对应风信子☨ 的签名记录，画面匹配度较低。":["The ID matches a record signed by 风信子☨. Visual similarity is inconclusive.","风信子☨ の署名済み記録に対応します。画像の判定は保留です。"],"水印编号已登记，画面与登记照片差异较大。":["The ID is registered, but the image differs significantly.","番号は登録済みですが、画像が大きく異なります。"],"水印组件加载失败":["Watermark module unavailable","透かし機能の読み込み失敗"],"请联网刷新后重试。":["Reconnect and reload.","接続を確認して再読み込みしてください。"],"图片超过水印识别上限":["Image too large","画像が大きすぎます"],"仅支持不超过 4,800 万像素、长边不超过 16,384 像素的照片。":["Up to 48 MP and 16,384 pixels per side.","4,800万画素、長辺16,384ピクセルまで。"],"无法读取这张照片":["Cannot read photo","写真を読み取れません"],"水印识别支持完整的 JPG 或 PNG 文件。":["Use a complete JPG or PNG file.","完全な JPG または PNG を選んでください。"],"浏览器无法识别水印":["Watermark detection unavailable","透かし検出に未対応"],"可换用新版浏览器。":["Try a newer browser.","新しいブラウザーをお試しください。"],"水印识别未完成":["Watermark scan incomplete","透かし検出未完了"],"请检查图片是否可正常打开，或换用新版桌面浏览器。":["Check that the photo opens correctly.","写真が正常に開けるか確認してください。"],"未能读取公开名录":["Public list unavailable","公開一覧を取得できません"],"请联网后重试。":["Reconnect and retry.","接続を確認して再試行してください。"],"公开记录的签名无效":["Invalid record signature","登録署名が無効です"],"记录签名校验未通过。":["The record failed verification.","記録の検証に失敗しました。"],"无法核实登记记录":["Record not verified","記録を確認できません"],"记录签名或画面对比未完成。":["Signature or image check incomplete.","署名または画像の照合が未完了です。"],"水印核对超时":["Watermark scan timed out","透かし検出がタイムアウトしました"],"稍后可以重新核对。":["Try again later.","後でもう一度お試しください。"],"正在本机查找转发后可能保留的水印。":["Scanning this image locally.","端末内で画像を調べています。"],"正在核对公开名录…":["Checking public records…","公開記録と照合中…"],"浏览器下载整份公开名录，照片编号不会发送出去。":["Downloading the list without sending the photo ID.","写真の番号を送信せずに一覧を取得します。"],"公开记录的 9C 签名无效，请勿依赖这份记录。":["Invalid 9C record signature.","9C 登録署名が無効です。"],"公开记录 · ":["Public record · ","公開記録 · "],"这是空文件，请重新选择。":["Empty file. Choose another.","空のファイルです。"],"文件内容与媒体格式不符。请检查下载是否完整。":["Invalid or incomplete media file.","メディアの形式または内容が不完全です。"],"你选了单独的签名文件。请先选原件，再展开下方选项添加签名。":["Select the original first, then add the signature.","まず原本を選び、署名を追加してください。"],"正在检查内嵌签名…":["Checking embedded signature…","埋め込み署名を検証中…"],"正在载入媒体验签组件，文件留在本机…":["Loading media verifier locally…","端末内でメディア検証を準備中…"],"正在核对 C2PA 签名和文件内容…":["Checking C2PA signature and content…","C2PA 署名と内容を検証中…"],"内容与签名相符，但签名证书与风信子☨ 公布的媒体证书不匹配。":["Valid content signature from a different certificate.","署名は有効ですが、风信子☨ の証明書とは異なります。"],"未找到内嵌的 C2PA 签名。请选签名后的原文件，截图、压缩和转码可能移除签名。":["No embedded C2PA signature found.","C2PA 署名が見つかりません。"],"文件只引用了外部凭证。本页仅核验内嵌签名，不会联网获取凭证。":["Only external credentials found. This page checks embedded signatures.","外部の証明情報のみです。埋め込み署名のみ検証できます。"],"验签未通过 · 文件内容与签名记录不一致。请核对收到的原文件。":["Content differs from the signed record.","署名済みの内容と異なります。"],"验签未通过 · 签名或内容凭证未通过完整性检查。":["Signature or content integrity check failed.","署名または内容の整合性検証に失敗しました。"],"无法读取媒体文件或内嵌凭证。请检查文件是否完整。":["Unreadable media or credentials.","メディアまたは証明情報を読み取れません。"],"媒体组件无法启动。请用新版 Safari、Edge 或 Chrome 打开，或用桌面版验签。":["Media verifier unavailable. Try a modern browser.","新しいブラウザーでお試しください。"],"验签超时。请用桌面版检查这个文件。":["Timed out. Try the desktop app.","タイムアウトしました。デスクトップ版をお試しください。"],"未能完成媒体验签。":["Media check incomplete.","メディアの検証未完了。"],"C2PA 验签通过 · 内容完整，已核对风信子☨ 的媒体证书。":["C2PA verified · Content intact. Certificate matches 风信子☨.","C2PA 検証済み · 内容は完全で、风信子☨ の証明書と一致します。"],"公钥与登记的指纹不符。":["Public key fingerprint mismatch.","公開鍵の指紋が一致しません。"],"对照文件无法按 UTF-8 读取，请选择签名时的文本原件。":["Select the original UTF-8 text.","UTF-8 の原文を選んでください。"],"签名文本编码无效，请使用未经转存的签名副本。":["Invalid signed text encoding.","署名済みテキストの文字コードが無効です。"],"检测到二进制内容，请选择 UTF-8 文本原件和对应的签名。":["Binary data detected. Select UTF-8 text.","バイナリを検出。UTF-8 を選択してください。"],"签名文件不完整，或含有签名以外的附加内容。请重新选择签名原件。":["Incomplete signature or unexpected extra data.","署名の欠落または余分なデータがあります。"],"无法确认唯一的明文签名，请核对文件是否完整。":["Expected one cleartext signature.","クリア署名を一つ選んでください。"],"无法读取明文签名的标头。请选择完整的签名副本。":["Unreadable signature header.","署名ヘッダーを読み取れません。"],"明文签名的正文边界异常，请使用原始签名副本。":["Invalid signed text boundaries.","署名本文の区切りが不正です。"],"请提供单份分离签名。":["Select one detached signature.","分離署名を一つ選んでください。"],"请选择签名后的文件，不需要提供密钥。":["Select a signed file, not a key.","鍵ではなく署名済みファイルを選んでください。"],"签名格式无法识别。请确认文件已下载完整。":["Unknown signature format.","不明な署名形式です。"],"这份分离签名还需要原文件。点击「添加原文件」即可继续。":["Add the original file to continue.","原本を追加してください。"],"普通 TXT 未包含签名。请添加签名文件，或直接选择 .signed.asc。":["Add a signature or choose the .signed.asc file.","署名を追加するか .signed.asc を選んでください。"],"未识别到支持的内嵌签名。如果另有签名文件，请将它和原件一起选择。":["No supported embedded signature. Add the detached signature if available.","対応する埋め込み署名がありません。分離署名があれば追加してください。"],"请提供只有一份签名的明文文件。":["Choose text with exactly one signature.","署名が一つだけのテキストを選んでください。"],"请选择单份分离签名（上限 1 MiB）。":["One detached signature, up to 1 MiB.","分離署名一つ、1 MiBまで。"],"请选择单份二进制文档的分离签名。":["Expected one binary document signature.","バイナリ文書の署名を一つ選んでください。"],"对照文本包含单独的回车符，无法可靠比较。请使用原始 UTF-8 文件。":["Isolated carriage return detected. Use the original UTF-8 text.","単独の復帰文字があります。UTF-8 の原文を使用してください。"],"原文件与已签正文不一致":["Original and signed text differ","原本と署名本文が異なります"],"明文签名本身有效，但无法用它确认你选的这份原文件。":["The signature is valid for the signed text only.","署名は有効ですが、選択した原本とは一致しません。"],"查看首处差异 · 第 ":["First difference · Line ","最初の相違 · "]," 行":[" "," 行目"],"已签正文":["Signed text","署名本文"],"所选原件":["Selected original","選択した原本"],"换行":["Line break","改行"],"空格":["Space","空白"],"制表符":["Tab","タブ"],"文末":["End","末尾"],"签署正文":["Signed text","署名本文"],"签名包内文件":["Packaged file","内包ファイル"],"验签通过 · 风信子☨":[" verified · 风信子☨"," 検証済み · 风信子☨"],"已对照原文件，正文一致。":["Text matches the original.","原文と一致しました。"],"明文签名只核对正文。换行格式和行尾空格等可能不同。":["Cleartext signatures cover the text. Line endings and trailing spaces may differ.","本文を検証しました。改行形式や行末の空白は異なる場合があります。"],"保存已签正文 ↓":["Save signed text ↓","署名本文を保存 ↓"],"提取已签文件 ↓":["Extract signed file ↓","ファイルを取り出す ↓"],"请选择签名后的文件，或把原件和签名一起拖入。":["Choose a signed file or an original and its signature.","署名済みファイル、または原本と署名を選択してください。"],"正在验签…":["Verifying…","検証中…"],"请重新选择文件。":["Select the file again.","再度選択してください。"],"请点击上方的「":["Click “","「"],"」继续。":["” to continue.","」を押してください。"],"签名与风信子☨ 公布的签名密钥不匹配，或含有多份签名。":["Wrong signing key or multiple signatures.","署名鍵が異なるか署名が複数あります。"],"明文签名验证失败，无法确认正文。请核对签名副本是否被修改。":["Cleartext signature failed. Check the signed copy.","クリア署名の検証失敗。署名済みファイルを確認してください。"],"分离签名验证失败，请确认原件与签名配套且内容未被改动。":["Detached signature failed. Check the original and signature.","分離署名の検証失敗。原本と署名を確認してください。"],"未能验证这份 OpenPGP 签名。":["OpenPGP verification failed.","OpenPGP 検証失敗。"],"签名类型和文件格式不符。":["Signature type and format differ.","署名の種類が形式と異なります。"],"未能提取已签正文，无法核对原文件。":["Could not extract signed text.","本文を抽出できません。"],"未能验证明文签名，请核对签名文件是否完整、格式是否正确。":["Cannot verify cleartext signature. Check the file format.","クリア署名の形式を確認してください。"],"无法读取分离签名或原文件，请核对所选文件。":["Cannot read detached signature or original.","分離署名または原本を読み取れません。"],"文件读取或签名验证失败。请核对所选文件和系统时间。":["Verification failed. Check the files and system clock.","検証失敗。ファイルと端末の日時をご確認ください。"],"证书 ↓":["Certificate ↓","証明書 ↓"],"有效至 ":["Valid until ","有効期限 "],"修改后":["Edited","変更後"],"验签通过。全文与签名时一致。":["Verified. The full text matches.","検証成功。全文が一致しました。"],"验签未通过。文件与签过的原文不同。":["Verification failed. The text differs.","検証失敗。原文と異なります。"],"请用 UTF-8 保存后再试。":[" Save as UTF-8 and retry.","UTF-8 で保存してください。"],"可见文字相同，换行或编码标记发生了变化。":[" The visible text matches but line endings or encoding markers changed.","見た目は同じですが、改行または文字コードの印が変わりました。"],"未能完成演示，请刷新页面后重试。":["Demo unavailable. Reload to try again.","再読み込みしてお試しください。"],"验签中":["Checking","検証中"],"改后全文":["Edited text","変更した全文"],"还原原文":["Restore","元に戻す"],"不匹配":["Mismatch","不一致"],"「子」换成了「籽」，原签名就对不上了。":["Changing 子 to 籽 breaks the signature match.","「子」を「籽」に変えると署名が一致しません。"],"匹配":["Match","一致"],"验签通过。声明全文和我签名时一致。":["Verified. The full statement matches the signed text.","検証成功。声明全文が署名時と一致します。"],"未完成":["Incomplete","未完了"],"暂时无法验证示例，请刷新后重试。":["Cannot verify the example. Try reloading.","例を検証できません。再読み込みしてください。"],"公开名录格式异常，无法核对作品。":["Invalid public list.","公開一覧の形式が不正です。"],"浏览器无法验证作品签名，请在 HTTPS 页面或新版浏览器中重试。":["Record verification needs HTTPS and a modern browser.","新しいブラウザーと HTTPS が必要です。"],"图片尺寸超出网页对照范围。":["Image dimensions out of range.","画像サイズが範囲外です。"],"仅支持 JPG 和 PNG 图片。":["JPG and PNG only.","JPG と PNG のみ対応。"],"无法取得用于作品对照的画布。":["Image canvas unavailable.","画像の描画機能を利用できません。"],"未读到完整的作品编号。":["Incomplete photo ID.","作品番号が不完全です。"],"图片超过网页核对范围。":["Image exceeds the web limit.","画像が上限を超えています。"],"选一张转发后的 JPG 或 PNG 试试。如果水印编号能匹配到公开记录，你就能看到我签署的作品记录和对应的可信时间戳。":["Try a forwarded JPG or PNG. If the watermark ID matches a public entry, you can see the record I signed and its trusted timestamp.","転送された JPG または PNG を選んでみてください。透かしの番号が公開記録と一致すると、私が署名した作品の記録と、その署名の信頼できるタイムスタンプを確認できます。"],"如果照片被大幅裁剪或反复压缩，水印也可能读不出来。":["Heavy cropping or repeated compression can make the watermark unreadable.","大幅なトリミングや繰り返しの圧縮で、透かしが読み取れなくなることもあります。"],"网页如何核对照片？":["How does the website check a photo?","写真はどのように照合されますか？"],"读到水印后，网页会下载完整的公开影像目录，在你的设备上比对编号并验证作品记录的签名。照片和水印编号都不会上传。":["If a watermark is detected, the site downloads the full public catalog, matches the ID and verifies the record’s signature on your device. Your photo and watermark ID stay on your device.","透かしが見つかると、公開作品の目録全体をダウンロードし、端末上で番号の照合と記録の署名検証を行います。写真も透かしの番号もアップロードされません。"],"邮件数字签名":["Signed email","メールの電子署名"],"邮件签名证书":["Email signing certificate","メール署名証明書"],"邮件签名 · S/MIME":["Email · S/MIME","メール署名 · S/MIME"],"邮件":["Email","メール"],"我用硬件密钥为邮件签名。下载原始邮件，就能在这里核对签名和内容。":["I sign email with a hardware key. Download the original message to check its signature and contents here.","ハードウェアキーでメールに署名しています。元のメールをダウンロードすると、ここで署名と内容を確認できます。"],"有效至 2028-12-21 14:51 UTC":["Valid until 2028-12-21 14:51 UTC","有効期限 2028-12-21 14:51 UTC"],"验证邮件 →":["Verify email →","メールを検証 →"],"下载证书 ↓":["Download certificate ↓","証明書をダウンロード ↓"],"可选照片、原始邮件（.eml）或已签文件。分离签名请和原件一起选。":["Choose a photo, an original email (.eml) or a signed file. For a detached signature, include the original file.","写真、メール原本（.eml）、署名済みファイルを選択してください。分離署名には原本も必要です。"],"画面高度匹配":["Strong visual match","画像がよく一致"],"水印编号一致，画面特征高度吻合。":["The watermark and visual features closely match the signed record.","透かし番号が一致し、画像の特徴もよく一致しています。"],"编号一致，画面特征接近判断边界或纹理较少。":["The ID matches. Visual features are borderline or texture is sparse.","番号は一致しました。特徴が判定の境界付近か、模様の少ない画像です。"],"画面不匹配":["Visual mismatch","画像が不一致"],"水印编号一致，画面特征明显不同。":["The watermark ID matches, but the visual features differ substantially.","透かし番号は一致しましたが、画像の特徴が大きく異なります。"],"未公开登记":["No public record","公開登録なし"],"读到了编号，当前公开目录中没有对应记录。":["The public catalog has no entry for this watermark ID.","読み取った番号は公開目録にありません。"],"选一张 JPG 或 PNG，看看画面和登记作品有多接近。转发图下的时间戳属于作品登记签名。":["Choose a JPG or PNG to compare it with the registered work. For a forwarded image, the timestamp covers the original record signature.","JPG または PNG を選ぶと、登録作品と画像を比べられます。転送画像に表示される時刻は作品の登録署名に付いたものです。"],"可以。转发时签名可能丢失，保留下来的水印能帮助查找公开登记的作品。":["Yes. Forwarding may strip a signature. A surviving watermark can help locate the public record.","転送で署名が消えても、残った透かしから公開記録を探せます。"],"先核验签名。未识别到签名时，可以选择「继续识别水印」。":["The signature is checked first. If none is detected, you can choose “Check watermark”.","まず署名を検証します。署名が見つからない場合は「透かしを確認」を選べます。"],"照片、摘要和编号都留在你的设备上。水印可用于查找登记记录，不能证明这张照片未经修改。":["The photo, digest and ID stay on your device. A watermark can locate a record but cannot prove that the photo is unaltered.","写真、ダイジェスト、番号は端末内に留まります。透かしから登録記録を探せますが、写真が未編集であることは証明できません。"]};
+const eoDict={"加密通信":["Secure mail","暗号化メール"],"核验身份":["Verify identity","本人確認"],"找到签署作品":["Signed work found","署名作品あり"],"水印编号对应风信子☨ 在公开影像目录中签署的作品。时间戳对应这份作品签名。":["The watermark refers to a work signed by 风信子☨. The timestamp covers this signed record.","透かしは风信子☨ が署名した作品に対応します。時刻はこの作品の署名に対するものです。"],"未找到公开作品":["No public record","公開作品なし"],"署名":["Profile","署名"],"验签":["Verify","検証"],"公开资料":["Resources","公開資料"],"显示模式":["Appearance","表示設定"],"跟随系统":["System","自動"],"深色":["Dark","ダーク"],"浅色":["Light","ライト"],"这是什么？":["What is this?","これは何？"],"OpenPGP 主密钥指纹":["OpenPGP fingerprint","OpenPGP 鍵の指紋"],"暂停摆动":["Pause motion","一時停止"],"复制":["Copy","コピー"],"主密钥指纹":["Primary key fingerprint","主鍵の指紋"],"下载公钥":["Get public key","公開鍵を入手"],"验证文件签名":["Verify a file","ファイルを検証"],"← 回到署名页":["← Back to profile","← 署名に戻る"],"这是我的数字名片":["My digital ID","私のデジタル名刺"],"你好，我是风信子☨。收到我签过的文件，怎么知道它在路上有没有被改过？点一下「改一个字」试试。":["Hi, I’m 风信子☨. How can you tell if a file I signed changed on its way to you? Try changing one character below.","こんにちは、风信子☨です。私が署名したファイルが届くまでに変わっていないか、どう確かめるのでしょう。下の一文字を変えてみてください。"],"身份声明 · 节选":["Identity statement · Excerpt","本人声明の抜粋"],"改一个字":["Change a letter","一文字変える"],"原文":["Original","原文"],"原签名":["Original signature","元の署名"],"待验证":["Pending","検証待ち"],"正在核对声明全文…":["Checking the full statement…","声明の全文を検証中…"],"选择文件验签":["Choose a file","ファイルを選択"],"转发照片后，签名还在吗？":["Can a forwarded photo still be verified?","転送した写真も検証できますか？"],"聊天软件常会压缩图片，原签名可能随之消失。对我加过隐形水印、又公开登记的照片，可以再从画面中读取编号，与我签过名的记录作对照。":["Messaging apps often compress photos, removing the signature. If I added a watermark and published a record, this page can read the ID from the image and check it against my signed record.","メッセージアプリの圧縮で署名が消えることがあります。私が透かしを入れて公開登録した写真なら、画像から番号を読み取り、署名済みの記録と照合できます。"],"选一张照片试试 →":["Try a photo →","写真で試す →"],"签名是怎么对上的？":["How does verification work?","署名はどうやって確かめるの？"],"我用自己保管的私钥给整份文件签名。你用我公开的公钥，就能核对这份签名和文件是否匹配。即使只改了一个标点，原签名也会对不上。":["I sign the file with my private key. My public key lets you check the signature. Change even one character and the original signature no longer matches.","秘密鍵でファイルに署名し、公開鍵でその署名を確かめます。一文字でも変わると元の署名と一致しません。"],"怎样确认公钥是你的？":["How do I know the key is yours?","本人の公開鍵かどうかは？"],"首页十枚单摆下方的字符连起来，就是公钥的指纹。每组字符也决定了对应单摆的长度和起始位置。第一次使用时，可以在另一个你熟悉的渠道联系我，核对完整的 40 位指纹。":["The ten groups beneath the pendulums form my key fingerprint. Each group sets a pendulum’s length and starting position. Compare the full fingerprint with one I shared elsewhere.","振り子の下の10組の文字が公開鍵の指紋です。各組が振り子の長さと初期位置を決めています。別の場所で公開した指紋と全体を照合してください。"],"回首页看指纹 →":["View fingerprint →","指紋を見る →"],"验证手里的签名文件":["Verify your own file","手元のファイルを検証"],"验证签名":["Verify a signature","署名を検証"],"选择文件":["Choose file","ファイルを選択"],"或拖到这里":["or drop here","ここにドロップ"],"移除第二个文件":["Remove second file","2つ目を削除"],"每份上限 64 MiB":["64 MiB each","各64 MiBまで"],"再添加一个文件":["Add another file","もう一つ追加"],"开始验签":["Verify","検証する"],"清空":["Clear","クリア"],"我可能看到什么结果？":["What results might I see?","どんな結果が表示されますか？"],"照片签名通过":["Photo signature verified","写真の署名が有効"],"照片里的签名有效，签名覆盖的内容保持完整。":["The signature is valid and the content it covers is intact.","署名が有効で、署名対象の内容も保たれています。"],"文件一致":["File match","ファイル一致"],"这份文件和风信子☨ 登记的版本逐字节一致。":["The file matches the version registered by 风信子☨ byte for byte.","风信子☨ の登録ファイルと全バイトが一致します。"],"来源匹配":["Source match","出所一致"],"水印指向风信子☨ 签过名的记录，画面也相似。聊天软件压缩过的照片常见这一结果。":["The watermark links to a record signed by 风信子☨ and the images look alike. You may see this after a chat app compresses a photo.","透かしが风信子☨ の署名済み記録に対応し、画面も似ています。転送時に圧縮された写真などで見られます。"],"画面待确认":["Visual match uncertain","画像の確認が必要"],"水印对应的登记有效，画面对比结果介于相似和不符之间。":["The record is valid, but the visual comparison is inconclusive.","登録は有効ですが、画像の類似度が判定の境界にあります。"],"画面不符":["Image mismatch","画像不一致"],"读到了已登记的编号，但这张图与登记时的画面差异较大。":["The ID is registered, but the picture differs significantly from the registered image.","番号は登録済みですが、画像が登録時と大きく異なります。"],"水印未公开登记":["No public record","公開記録なし"],"读到了编号，当前公开名录中没有对应记录。":["The ID was detected but is absent from the public list.","番号を読み取れましたが、公開一覧にはありません。"],"未识别到水印":["No watermark detected","透かし未検出"],"图片可能没有加过水印，也可能经过裁剪或多次压缩。":["The photo may have no watermark, or cropping or compression may have affected it.","透かしがない場合や、切り抜きや圧縮の影響が考えられます。"],"核对未完成":["Check incomplete","検証未完了"],"如果名录、签名或图片读取出错，页面会显示具体原因。":["If a record, signature or image cannot be read, the page explains why.","記録や署名、画像を読み取れない場合は理由を表示します。"],"用身份声明试试":["Try my statement","声明で試す"],"转发过的照片也能核对吗？":["Can I check a forwarded photo?","転送された写真も照合できますか？"],"可以验证哪些文件？":["Supported files","対応ファイル"],"文档":["Documents","文書"],"媒体":["Media","メディア"],"程序":["Software","プログラム"],"签名包、明文签名、分离签名":["Signed packages, cleartext and detached signatures","署名パッケージ、クリア署名、分離署名"],"明文签名自带正文，可单独验证。想对照手里的 TXT，就把它一起选上。分离签名只保存签名，需要同时提供原件。网页会自动识别这两种 .asc 文件。":["A cleartext signature includes the text. Add your TXT to compare it. A detached signature needs the original. Both .asc formats are detected automatically.","クリア署名には本文が含まれます。TXT を追加すると比較できます。分離署名には原本が必要です。どちらの .asc も自動判別します。"],"身份声明":["Identity statement","本人声明"],"原文 ↓":["Text ↓","原文 ↓"],"签名 ↓":["Signature ↓","署名 ↓"],"SHA-256 清单":["SHA-256 manifest","SHA-256 一覧"],"清单 ↓":["List ↓","一覧 ↓"],"OpenPGP 公钥":["OpenPGP public key","OpenPGP 公開鍵"],"下载 .asc ↓":["Get .asc ↓","取得 .asc ↓"],"查看初版声明":["First edition","初版の声明"],"继续摆动":["Resume motion","再生"],"已复制":["Copied","コピー済み"],"复制指纹":["Copy fingerprint","指紋をコピー"],"单个文件超过 64 MiB，请使用桌面版验签。":["Over 64 MiB. Use the desktop app.","64 MiBを超えています。デスクトップ版をお使いください。"],"请选择签名对应的原文件。本站已内置用于核对的公钥。":["Choose the original file. The public key is built in.","原本を選んでください。公開鍵は内蔵されています。"],"这两个文件无法自动配对。请选一份原件和一份签名，或单独验证一个已签文件。":["Cannot pair these files. Choose the original and its signature.","組み合わせを確認し、原本と署名を選んでください。"],"文件":["File","ファイル"],"原文件":["Original file","原本"],"明文签名":["Cleartext signature","クリア署名"],"分离签名":["Detached signature","分離署名"],"签名包":["Signed package","署名パッケージ"],"已选择":["Selected","選択済み"],"明文签名已包含正文，单独这一份就能验签。":["This signature includes the text. You can verify it on its own.","本文を含むため、このファイルだけで検証できます。"],"验证正文签名":["Verify text","本文を検証"],"对照原始 TXT（可选）":["Compare TXT (optional)","TXT と比較（任意）"],"已识别明文签名，将同时对照所选原文件。":["The signed text will be compared with your file.","署名済み本文と原本を比較します。"],"验签并对照":["Verify and compare","検証して比較"],"已识别分离签名，将核对原文件的完整内容。":["Detached signature found. The entire file will be checked.","分離署名を検出。原本全体を検証します。"],"验证分离签名":["Verify signature","署名を検証"],"分离签名不含正文，还需要对应的原文件。":["Add the original file for this detached signature.","分離署名に対応する原本を追加してください。"],"添加原文件":["Add original","原本を追加"],"这份 TXT 没有内嵌签名。请再选择对应的签名文件。":["This TXT has no embedded signature. Add its signature file.","この TXT に署名がありません。署名を追加してください。"],"添加签名文件":["Add signature","署名を追加"],"核对照片":["Check photo","写真を照合"],"另有 OpenPGP 签名？":["Have an OpenPGP signature?","OpenPGP 署名を追加"],"验证内嵌签名":["Verify embedded signature","埋め込み署名を検証"],"已选择 OpenPGP 签名包，验证后可提取文件。":["You can extract the signed file after verification.","検証後に署名済みファイルを取り出せます。"],"另有分离签名？":["Add a detached signature?","分離署名を追加"],"这里需要已签文件。公钥已内置，请勿选择私钥。":["Choose a signed file. Never select a private key.","署名済みファイルを選択してください。秘密鍵は不要です。"],"未识别到完整的 OpenPGP 文件头，请核对所选文件。":["Incomplete OpenPGP header.","OpenPGP ヘッダーが不完全です。"],"添加对应的签名文件":["Add matching signature","対応する署名を追加"],"请一次选择一个已签文件，或一组原文件和签名。":["Choose one signed file or an original and its signature.","署名済みファイル一つ、または原本と署名を選択してください。"],"文件读取失败，请重新选择文件。":["Could not read the file. Select it again.","読み込めません。選び直してください。"],"暂不支持旧版 Office 文件。请索取签署时的 DOCX、XLSX 或 PPTX 原件。":["Legacy Office files are unsupported. Use DOCX, XLSX or PPTX.","旧形式には未対応です。DOCX、XLSX、PPTX をお使いください。"],"此 Office 格式尚未支持。网页可验证 DOCX、XLSX 和 PPTX 的内嵌签名。":["Unsupported Office format. Use DOCX, XLSX or PPTX.","この形式には未対応です。DOCX、XLSX、PPTX をお使いください。"],"无法直接读取加密或旧版 Office 文件，请使用签署时未加密的原件。":["Encrypted or legacy Office file. Use the desktop app.","暗号化または旧形式のファイルです。デスクトップ版をご利用ください。"],"文件内容与扩展名不符，请确认拿到的是完整原件。":["File contents do not match the extension.","内容と拡張子が一致しません。"],"验签组件未能加载，请刷新页面或使用离线版。":["Verifier failed to load. Reload the page.","検証機能を読み込めません。再読み込みしてください。"],"无法启动本地验签。请用新版 Safari、Chrome 或 Edge 打开。":["Local verification requires a modern browser.","端末内の検証には新しいブラウザーが必要です。"],"文件解析超时，已停止验签。":["File processing timed out.","解析がタイムアウトしました。"],"82 程序证书":["82 code certificate","82 コード署名証明書"],"9C 文档证书":["9C document certificate","9C 文書証明書"]," 验签通过 · 风信子☨":[" verified · 风信子☨"," 検証済み · 风信子☨"]," 时间戳已验证":[" timestamp verified"," タイムスタンプ検証済み"],"未附第三方时间戳。":["No third-party timestamp.","第三者のタイムスタンプなし。"]," · 核对详情":[" · Details"," · 詳細"],"签名证书 SHA-256":["Signing certificate SHA-256","署名証明書 SHA-256"],"文件声明的签署时间 ":["Declared signing time: ","記載された署名日時 "],"，未经时间戳机构确认。":[" (unconfirmed by a time authority).","（時刻認証局による確認なし）。"],"仅按本站公布的证书核对，未联网查询吊销状态。":["Checked against the published certificate. Revocation status was not queried.","公開証明書と照合。失効状態は未照会です。"],"请用新版浏览器通过 HTTPS 或离线 HTML 打开验签页。":["Use HTTPS or offline HTML in a modern browser.","新しいブラウザーで HTTPS またはオフライン HTML を開いてください。"],"正在加载本地验签组件…":["Loading verifier…","検証機能を読み込み中…"],"正在核对 ":["Checking ","検証中 "]," 内容、签名和时间戳…":[" contents, signature and timestamp…"," の内容、署名、タイムスタンプ…"],"未能完成内嵌验签。":["Embedded signature check incomplete.","埋め込み署名の検証未完了。"],"媒体验签组件加载失败。请刷新网页后重试，或用离线版验签。":["Media verifier unavailable. Reload to retry.","メディア検証機能の読み込みに失敗しました。"],"此格式暂不支持。请直接选择签名后的 JPG、PNG 或 MP4，转存会改变文件。":["Choose a signed JPG, PNG or MP4.","署名済み JPG、PNG、MP4 を選択してください。"],"未找到 C2PA 签名":["No C2PA signature found","C2PA 署名なし"],"正在识别隐形水印…":["Detecting watermark…","透かしを検出中…"],"这张照片中没有读到作品编号。":["No ID was read from this image.","作品番号を読み取れませんでした。"],"已识别水印":["Watermark detected","透かしを検出"],"公开名录中暂无对应记录。":["No matching public record.","対応する公開記録はありません。"],"文件一致 · 风信子☨":["File match · 风信子☨","ファイル一致 · 风信子☨"],"已核对登记签名，文件摘要完全一致。":["Record signature verified. File hashes match.","登録署名を確認。ファイルのハッシュが一致しました。"],"来源匹配 · 风信子☨":["Source match · 风信子☨","出所一致 · 风信子☨"],"水印编号已核实，画面与登记照片相似。":["Watermark ID verified. The image resembles the registered photo.","透かしの番号を確認。登録写真と似ています。"],"水印对应风信子☨ 的签名记录，画面匹配度较低。":["The ID matches a record signed by 风信子☨. Visual similarity is inconclusive.","风信子☨ の署名済み記録に対応します。画像の判定は保留です。"],"水印编号已登记，画面与登记照片差异较大。":["The ID is registered, but the image differs significantly.","番号は登録済みですが、画像が大きく異なります。"],"水印组件加载失败":["Watermark module unavailable","透かし機能の読み込み失敗"],"请联网刷新后重试。":["Reconnect and reload.","接続を確認して再読み込みしてください。"],"图片超过水印识别上限":["Image too large","画像が大きすぎます"],"仅支持不超过 4,800 万像素、长边不超过 16,384 像素的照片。":["Up to 48 MP and 16,384 pixels per side.","4,800万画素、長辺16,384ピクセルまで。"],"无法读取这张照片":["Cannot read photo","写真を読み取れません"],"水印识别支持完整的 JPG 或 PNG 文件。":["Use a complete JPG or PNG file.","完全な JPG または PNG を選んでください。"],"浏览器无法识别水印":["Watermark detection unavailable","透かし検出に未対応"],"可换用新版浏览器。":["Try a newer browser.","新しいブラウザーをお試しください。"],"水印识别未完成":["Watermark scan incomplete","透かし検出未完了"],"请检查图片是否可正常打开，或换用新版桌面浏览器。":["Check that the photo opens correctly.","写真が正常に開けるか確認してください。"],"未能读取公开名录":["Public list unavailable","公開一覧を取得できません"],"请联网后重试。":["Reconnect and retry.","接続を確認して再試行してください。"],"公开记录的签名无效":["Invalid record signature","登録署名が無効です"],"记录签名校验未通过。":["The record failed verification.","記録の検証に失敗しました。"],"无法核实登记记录":["Record not verified","記録を確認できません"],"记录签名或画面对比未完成。":["Signature or image check incomplete.","署名または画像の照合が未完了です。"],"水印核对超时":["Watermark scan timed out","透かし検出がタイムアウトしました"],"稍后可以重新核对。":["Try again later.","後でもう一度お試しください。"],"正在本机查找转发后可能保留的水印。":["Scanning this image locally.","端末内で画像を調べています。"],"正在核对公开名录…":["Checking public records…","公開記録と照合中…"],"浏览器下载整份公开名录，照片编号不会发送出去。":["Downloading the list without sending the photo ID.","写真の番号を送信せずに一覧を取得します。"],"公开记录的 9C 签名无效，请勿依赖这份记录。":["Invalid 9C record signature.","9C 登録署名が無効です。"],"公开记录 · ":["Public record · ","公開記録 · "],"这是空文件，请重新选择。":["Empty file. Choose another.","空のファイルです。"],"文件内容与媒体格式不符。请检查下载是否完整。":["Invalid or incomplete media file.","メディアの形式または内容が不完全です。"],"你选了单独的签名文件。请先选原件，再展开下方选项添加签名。":["Select the original first, then add the signature.","まず原本を選び、署名を追加してください。"],"正在检查内嵌签名…":["Checking embedded signature…","埋め込み署名を検証中…"],"正在载入媒体验签组件，文件留在本机…":["Loading media verifier locally…","端末内でメディア検証を準備中…"],"正在核对 C2PA 签名和文件内容…":["Checking C2PA signature and content…","C2PA 署名と内容を検証中…"],"内容与签名相符，但签名证书与风信子☨ 公布的媒体证书不匹配。":["Valid content signature from a different certificate.","署名は有効ですが、风信子☨ の証明書とは異なります。"],"未找到内嵌的 C2PA 签名。请选签名后的原文件，截图、压缩和转码可能移除签名。":["No embedded C2PA signature found.","C2PA 署名が見つかりません。"],"文件只引用了外部凭证。本页仅核验内嵌签名，不会联网获取凭证。":["Only external credentials found. This page checks embedded signatures.","外部の証明情報のみです。埋め込み署名のみ検証できます。"],"验签未通过 · 文件内容与签名记录不一致。请核对收到的原文件。":["Content differs from the signed record.","署名済みの内容と異なります。"],"验签未通过 · 签名或内容凭证未通过完整性检查。":["Signature or content integrity check failed.","署名または内容の整合性検証に失敗しました。"],"无法读取媒体文件或内嵌凭证。请检查文件是否完整。":["Unreadable media or credentials.","メディアまたは証明情報を読み取れません。"],"媒体组件无法启动。请用新版 Safari、Edge 或 Chrome 打开，或用桌面版验签。":["Media verifier unavailable. Try a modern browser.","新しいブラウザーでお試しください。"],"验签超时。请用桌面版检查这个文件。":["Timed out. Try the desktop app.","タイムアウトしました。デスクトップ版をお試しください。"],"未能完成媒体验签。":["Media check incomplete.","メディアの検証未完了。"],"C2PA 验签通过 · 内容完整，已核对风信子☨ 的媒体证书。":["C2PA verified · Content intact. Certificate matches 风信子☨.","C2PA 検証済み · 内容は完全で、风信子☨ の証明書と一致します。"],"公钥与登记的指纹不符。":["Public key fingerprint mismatch.","公開鍵の指紋が一致しません。"],"对照文件无法按 UTF-8 读取，请选择签名时的文本原件。":["Select the original UTF-8 text.","UTF-8 の原文を選んでください。"],"签名文本编码无效，请使用未经转存的签名副本。":["Invalid signed text encoding.","署名済みテキストの文字コードが無効です。"],"检测到二进制内容，请选择 UTF-8 文本原件和对应的签名。":["Binary data detected. Select UTF-8 text.","バイナリを検出。UTF-8 を選択してください。"],"签名文件不完整，或含有签名以外的附加内容。请重新选择签名原件。":["Incomplete signature or unexpected extra data.","署名の欠落または余分なデータがあります。"],"无法确认唯一的明文签名，请核对文件是否完整。":["Expected one cleartext signature.","クリア署名を一つ選んでください。"],"无法读取明文签名的标头。请选择完整的签名副本。":["Unreadable signature header.","署名ヘッダーを読み取れません。"],"明文签名的正文边界异常，请使用原始签名副本。":["Invalid signed text boundaries.","署名本文の区切りが不正です。"],"请提供单份分离签名。":["Select one detached signature.","分離署名を一つ選んでください。"],"请选择签名后的文件，不需要提供密钥。":["Select a signed file, not a key.","鍵ではなく署名済みファイルを選んでください。"],"签名格式无法识别。请确认文件已下载完整。":["Unknown signature format.","不明な署名形式です。"],"这份分离签名还需要原文件。点击「添加原文件」即可继续。":["Add the original file to continue.","原本を追加してください。"],"普通 TXT 未包含签名。请添加签名文件，或直接选择 .signed.asc。":["Add a signature or choose the .signed.asc file.","署名を追加するか .signed.asc を選んでください。"],"未识别到支持的内嵌签名。如果另有签名文件，请将它和原件一起选择。":["No supported embedded signature. Add the detached signature if available.","対応する埋め込み署名がありません。分離署名があれば追加してください。"],"请提供只有一份签名的明文文件。":["Choose text with exactly one signature.","署名が一つだけのテキストを選んでください。"],"请选择单份分离签名（上限 1 MiB）。":["One detached signature, up to 1 MiB.","分離署名一つ、1 MiBまで。"],"请选择单份二进制文档的分离签名。":["Expected one binary document signature.","バイナリ文書の署名を一つ選んでください。"],"对照文本包含单独的回车符，无法可靠比较。请使用原始 UTF-8 文件。":["Isolated carriage return detected. Use the original UTF-8 text.","単独の復帰文字があります。UTF-8 の原文を使用してください。"],"原文件与已签正文不一致":["Original and signed text differ","原本と署名本文が異なります"],"明文签名本身有效，但无法用它确认你选的这份原文件。":["The signature is valid for the signed text only.","署名は有効ですが、選択した原本とは一致しません。"],"查看首处差异 · 第 ":["First difference · Line ","最初の相違 · "]," 行":[" "," 行目"],"已签正文":["Signed text","署名本文"],"所选原件":["Selected original","選択した原本"],"换行":["Line break","改行"],"空格":["Space","空白"],"制表符":["Tab","タブ"],"文末":["End","末尾"],"签署正文":["Signed text","署名本文"],"签名包内文件":["Packaged file","内包ファイル"],"验签通过 · 风信子☨":[" verified · 风信子☨"," 検証済み · 风信子☨"],"已对照原文件，正文一致。":["Text matches the original.","原文と一致しました。"],"明文签名只核对正文。换行格式和行尾空格等可能不同。":["Cleartext signatures cover the text. Line endings and trailing spaces may differ.","本文を検証しました。改行形式や行末の空白は異なる場合があります。"],"保存已签正文 ↓":["Save signed text ↓","署名本文を保存 ↓"],"提取已签文件 ↓":["Extract signed file ↓","ファイルを取り出す ↓"],"请选择签名后的文件，或把原件和签名一起拖入。":["Choose a signed file or an original and its signature.","署名済みファイル、または原本と署名を選択してください。"],"正在验签…":["Verifying…","検証中…"],"请重新选择文件。":["Select the file again.","再度選択してください。"],"请点击上方的「":["Click “","「"],"」继续。":["” to continue.","」を押してください。"],"签名与风信子☨ 公布的签名密钥不匹配，或含有多份签名。":["Wrong signing key or multiple signatures.","署名鍵が異なるか署名が複数あります。"],"明文签名验证失败，无法确认正文。请核对签名副本是否被修改。":["Cleartext signature failed. Check the signed copy.","クリア署名の検証失敗。署名済みファイルを確認してください。"],"分离签名验证失败，请确认原件与签名配套且内容未被改动。":["Detached signature failed. Check the original and signature.","分離署名の検証失敗。原本と署名を確認してください。"],"未能验证这份 OpenPGP 签名。":["OpenPGP verification failed.","OpenPGP 検証失敗。"],"签名类型和文件格式不符。":["Signature type and format differ.","署名の種類が形式と異なります。"],"未能提取已签正文，无法核对原文件。":["Could not extract signed text.","本文を抽出できません。"],"未能验证明文签名，请核对签名文件是否完整、格式是否正确。":["Cannot verify cleartext signature. Check the file format.","クリア署名の形式を確認してください。"],"无法读取分离签名或原文件，请核对所选文件。":["Cannot read detached signature or original.","分離署名または原本を読み取れません。"],"文件读取或签名验证失败。请核对所选文件和系统时间。":["Verification failed. Check the files and system clock.","検証失敗。ファイルと端末の日時をご確認ください。"],"证书 ↓":["Certificate ↓","証明書 ↓"],"有效至 ":["Valid until ","有効期限 "],"修改后":["Edited","変更後"],"验签通过。全文与签名时一致。":["Verified. The full text matches.","検証成功。全文が一致しました。"],"验签未通过。文件与签过的原文不同。":["Verification failed. The text differs.","検証失敗。原文と異なります。"],"请用 UTF-8 保存后再试。":[" Save as UTF-8 and retry.","UTF-8 で保存してください。"],"可见文字相同，换行或编码标记发生了变化。":[" The visible text matches but line endings or encoding markers changed.","見た目は同じですが、改行または文字コードの印が変わりました。"],"未能完成演示，请刷新页面后重试。":["Demo unavailable. Reload to try again.","再読み込みしてお試しください。"],"验签中":["Checking","検証中"],"改后全文":["Edited text","変更した全文"],"还原原文":["Restore","元に戻す"],"不匹配":["Mismatch","不一致"],"「子」换成了「籽」，原签名就对不上了。":["Changing 子 to 籽 breaks the signature match.","「子」を「籽」に変えると署名が一致しません。"],"匹配":["Match","一致"],"验签通过。声明全文和我签名时一致。":["Verified. The full statement matches the signed text.","検証成功。声明全文が署名時と一致します。"],"未完成":["Incomplete","未完了"],"暂时无法验证示例，请刷新后重试。":["Cannot verify the example. Try reloading.","例を検証できません。再読み込みしてください。"],"公开名录格式异常，无法核对作品。":["Invalid public list.","公開一覧の形式が不正です。"],"浏览器无法验证作品签名，请在 HTTPS 页面或新版浏览器中重试。":["Record verification needs HTTPS and a modern browser.","新しいブラウザーと HTTPS が必要です。"],"图片尺寸超出网页对照范围。":["Image dimensions out of range.","画像サイズが範囲外です。"],"仅支持 JPG 和 PNG 图片。":["JPG and PNG only.","JPG と PNG のみ対応。"],"无法取得用于作品对照的画布。":["Image canvas unavailable.","画像の描画機能を利用できません。"],"未读到完整的作品编号。":["Incomplete photo ID.","作品番号が不完全です。"],"图片超过网页核对范围。":["Image exceeds the web limit.","画像が上限を超えています。"],"选一张转发后的 JPG 或 PNG 试试。如果水印编号能匹配到公开记录，你就能看到我签署的作品记录和对应的可信时间戳。":["Try a forwarded JPG or PNG. If the watermark ID matches a public entry, you can see the record I signed and its trusted timestamp.","転送された JPG または PNG を選んでみてください。透かしの番号が公開記録と一致すると、私が署名した作品の記録と、その署名の信頼できるタイムスタンプを確認できます。"],"如果照片被大幅裁剪或反复压缩，水印也可能读不出来。":["Heavy cropping or repeated compression can make the watermark unreadable.","大幅なトリミングや繰り返しの圧縮で、透かしが読み取れなくなることもあります。"],"网页如何核对照片？":["How does the website check a photo?","写真はどのように照合されますか？"],"邮件数字签名":["Signed email","メールの電子署名"],"邮件签名证书":["Email signing certificate","メール署名証明書"],"邮件签名 · S/MIME":["Email · S/MIME","メール署名 · S/MIME"],"邮件":["Email","メール"],"我用硬件密钥为邮件签名。下载原始邮件，就能在这里核对签名和内容。":["I sign email with a hardware key. Download the original message to check its signature and contents here.","ハードウェアキーでメールに署名しています。元のメールをダウンロードすると、ここで署名と内容を確認できます。"],"有效至 2028-12-21 14:51 UTC":["Valid until 2028-12-21 14:51 UTC","有効期限 2028-12-21 14:51 UTC"],"验证邮件 →":["Verify email →","メールを検証 →"],"下载证书 ↓":["Download certificate ↓","証明書をダウンロード ↓"],"可选照片、原始邮件（.eml）或已签文件。分离签名请和原件一起选。":["Choose a photo, an original email (.eml) or a signed file. For a detached signature, include the original file.","写真、メール原本（.eml）、署名済みファイルを選択してください。分離署名には原本も必要です。"],"画面高度匹配":["Strong visual match","画像がよく一致"],"水印编号一致，画面特征高度吻合。":["The watermark and visual features closely match the signed record.","透かし番号が一致し、画像の特徴もよく一致しています。"],"编号一致，画面特征接近判断边界或纹理较少。":["The ID matches. Visual features are borderline or texture is sparse.","番号は一致しました。特徴が判定の境界付近か、模様の少ない画像です。"],"画面不匹配":["Visual mismatch","画像が不一致"],"水印编号一致，画面特征明显不同。":["The watermark ID matches, but the visual features differ substantially.","透かし番号は一致しましたが、画像の特徴が大きく異なります。"],"未公开登记":["No public record","公開登録なし"],"读到了编号，当前公开目录中没有对应记录。":["The public catalog has no entry for this watermark ID.","読み取った番号は公開目録にありません。"],"选一张 JPG 或 PNG，看看画面和登记作品有多接近。转发图下的时间戳属于作品登记签名。":["Choose a JPG or PNG to compare it with the registered work. For a forwarded image, the timestamp covers the original record signature.","JPG または PNG を選ぶと、登録作品と画像を比べられます。転送画像に表示される時刻は作品の登録署名に付いたものです。"],"可以。转发时签名可能丢失，保留下来的水印能帮助查找公开登记的作品。":["Yes. Forwarding may strip a signature. A surviving watermark can help locate the public record.","転送で署名が消えても、残った透かしから公開記録を探せます。"],"签名在本机核验，原文件不上传":["Signatures are checked locally. The original stays on your device.","署名は端末で確認し、元ファイルは送信しません。"],"先在本机验签。未识别到签名时，可以选择本地或云端识别水印。":["Signatures are checked on your device first. If none is detected, check for a watermark on your device or in the cloud.","まず端末で署名を検証します。署名が見つからない場合は、端末またはクラウドで透かしを確認できます。"],"本地核验不上传图片。选择云端并同意后，先由 Cloudflare 验证。点击上传后，仅将 256 × 256 的缩略图经 Cloudflare 发往香港，核验后不保留。":["On-device checks send no image. With your consent, Cloudflare verifies your request. When you tap upload, only a 256 × 256 thumbnail is forwarded through Cloudflare to Hong Kong. It is not retained.","端末での確認では画像を送信しません。クラウドでは同意後に Cloudflare が認証します。送信ボタンを押すと、256 × 256 のサムネイルだけが Cloudflare 経由で香港に送られ、確認後は保存されません。"],"水印可以帮助查找作品。登记签名和画面比对仍在本机完成，水印本身不能证明照片未经修改。":["A watermark helps find a work. Your device verifies the record signature and compares the image. A watermark alone cannot prove that a photo is unaltered.","透かしから作品を探し、登録署名の確認と画像の照合は端末で行います。透かしだけでは写真が未編集であることは証明できません。"]};
 let eoPref='auto';
 const eoURL=new URL(location.href);
 try{eoPref=localStorage.getItem('eo.language')||'auto'}catch{}
@@ -494,14 +494,75 @@ function traceEngine(){
       else{traceLoad=null;reject(new Error('trace load'))}
     }
     const timer=setTimeout(()=>finish(false),40000);
-    script.src='trace-v10.js?v=31';
-    script.integrity='sha384-E2Us4D1GSmqajqQeHLhlFkdIg9llUq0Bfq8dKt39WbopoGttSMGC0TNI65fFZ9JO';
+    script.src='trace-v10.js?v=32';
+    script.integrity='sha384-rMNBCgLjCkRq9FBPlYCH3C4f3SKmtJBfBA3UqGprPJ3LHeN+eviUs+2GEKiS7h/8';
     script.referrerPolicy='no-referrer';
     script.onload=()=>finish(true);
     script.onerror=()=>finish(false);
     document.head.append(script);
   });
   return traceLoad;
+}
+const traceOrigin='https://trace.ends0culus.com';
+function traceToken(value){
+  return typeof value==='string'&&/^[!-~]{1,2048}$/.test(value);
+}
+function traceChallenge(mount,passed,fail,ready){
+  const compact=mount.clientWidth<306;
+  const frame=document.createElement('iframe');
+  frame.title=wording('Cloudflare 验证','Cloudflare verification','Cloudflare 認証');
+  frame.width=compact?152:302;
+  frame.height=compact?142:67;
+  frame.referrerPolicy='no-referrer';
+  frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+  const theme=document.documentElement.dataset.mode==='dark'?'dark':'light';
+  frame.src=traceOrigin+'/check#'+eoLang+'/'+theme+'/'+(compact?'compact':'normal');
+  function receive(event){
+    if(event.origin!==traceOrigin||!frame.contentWindow||event.source!==frame.contentWindow)return;
+    const data=event.data;
+    if(data?.type!=='trace-check')return;
+    if(data.state==='ready')ready();
+    else if(data.state==='passed')passed(data.token);
+    else if(data.state==='failed')fail();
+  }
+  frame.onerror=fail;
+  window.addEventListener('message',receive);
+  mount.append(frame);
+  return ()=>{
+    window.removeEventListener('message',receive);
+    frame.onerror=null;
+    frame.remove();
+  };
+}
+
+async function traceRequest(signal,body,proof){
+  const init={signal,mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'};
+  if(body){
+    if(!(body instanceof Uint8Array)||body.byteLength!==196608)throw Error('thumbnail');
+    if(signal.aborted||!traceToken(proof?.token)||!Number.isFinite(proof.until)||Date.now()>=proof.until)throw Error('check');
+    Object.assign(init,{method:'POST',headers:{'Content-Type':'application/octet-stream','X-Trace-Check':proof.token},body});
+    proof.token='';
+  }
+  const response=await fetch(traceOrigin+(body?'/v1/trace':'/healthz'),init);
+  if(response.status!==200||!/^application\/json\b/i.test(response.headers.get('content-type')||'')){
+    await response.body?.cancel();
+    throw Error('unavailable');
+  }
+  const reader=response.body.getReader(),data=new Uint8Array(128);
+  let length=0;
+  try{
+    while(true){
+      const {done,value}=await reader.read();
+      if(done)break;
+      data.set(value,length);length+=value.length;
+    }
+  }finally{await reader.cancel()}
+  const json=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(data.subarray(0,length)));
+  if(!json||Object.keys(json).length!==1)throw Error('response');
+  if(!body)return json.ready===true;
+  if(json.code===null)return null;
+  if(typeof json.code!=='string'||!/^[A-F0-9]{14}$/.test(json.code))throw Error('code');
+  return json;
 }
 async function photoTrace(file,id,code,reason){
   const matched=code==='match',empty=code==='empty',w=wording;
@@ -524,14 +585,126 @@ async function photoTrace(file,id,code,reason){
     if(run!==id)return;
     panel.replaceChildren();
     delete panel.dataset.outcome;
-    if(note)line(panel,'span','coverage',note);
+    if(note)line(panel,'span','trace-note',note);
+    const modes=line(panel,'div','trace-modes','');
+    modes.setAttribute('role','radiogroup');
+    modes.setAttribute('aria-label',w('水印核验方式','Watermark check','透かしの確認方法'));
+    function option(key,caption,hint){
+      const label=line(modes,'label','trace-choice','');
+      const radio=line(label,'input','','');
+      radio.id=key;radio.name='traceMode';radio.type='radio';radio.autocomplete='off';
+      const text=line(label,'span','','');
+      line(text,'span','trace-caption',caption);
+      line(text,'span','trace-size',hint);
+      return radio;
+    }
+    const local=option('traceLocal',w('本地核验','On device','端末で確認'),
+      window.EOTrace?.ready?w('组件已就绪','Ready','準備完了'):w('首次约 44 MB','First use · 44 MB','初回のみ約 44 MB'));
+    const cloud=option('traceCloud',w('云端核验','In the cloud','クラウドで確認'),
+      w('上传 192 KiB','Upload 192 KiB','送信 192 KiB'));
+    local.checked=true;
+    const notice=line(panel,'div','trace-notice','');
+    const status=line(notice,'span','trace-note','');
+    status.setAttribute('role','status');
+    const retry=line(notice,'button','trace-retry',w('重试','Retry','再試行'));
+    retry.type='button';
+    const consent=line(panel,'label','trace-consent','');
+    const agree=line(consent,'input','','');
+    agree.id='traceConsent';agree.type='checkbox';agree.autocomplete='off';
+    line(consent,'span','',w('同意使用 Cloudflare 验证，并经其转发缩略图至香港。核验后不保留图片。',
+      'I agree to verification by Cloudflare and to its forwarding this thumbnail to Hong Kong. The image won’t be saved.',
+      'Cloudflare の認証と、同社経由で香港にサムネイルを送ることに同意します。確認後は画像を保存しません。'));
+    const gate=line(panel,'div','trace-gate','');
+    const hint=line(gate,'span','trace-note','');
+    hint.setAttribute('role','status');
+    const mount=line(gate,'div','trace-challenge','');
     const bar=line(panel,'div','trace-actions','');
-    const start=line(bar,'button','trace-button',w('继续识别水印','Check watermark','透かしを確認'));
+    const start=line(bar,'button','trace-button','');
     start.type='button';start.id='traceStart';
-    if(!window.EOTrace?.ready)line(bar,'span','trace-size',w('首次约 44 MB','About 44 MB on first use','初回のみ約 44 MB'));
-    start.onclick=()=>{if(run===id&&start.isConnected)checkPhoto()};
+    let probe,active,ready=false;
+    function update(){
+      consent.hidden=!cloud.checked||!ready;
+      gate.hidden=consent.hidden||!agree.checked;
+      notice.hidden=!cloud.checked||ready;
+      start.disabled=cloud.checked?!(ready&&agree.checked&&active?.proof):!local.checked;
+      start.textContent=cloud.checked?w('上传缩略图并识别','Upload thumbnail and check','サムネイルを送信して確認'):w('继续识别水印','Check watermark','透かしを確認');
+    }
+    function drop(){
+      const old=active;
+      active=null;
+      if(!old)return;
+      clearTimeout(old.timer);
+      old.dispose?.();
+      mount.replaceChildren();
+    }
+    function reset(){
+      probe?.abort();probe=null;
+      drop();
+      ready=agree.checked=false;
+    }
+    async function select(){
+      reset();update();
+      if(!cloud.checked)return;
+      retry.hidden=true;
+      status.textContent=w('正在连接云端…','Connecting…','接続中…');
+      const request=probe=new AbortController();
+      const timer=setTimeout(()=>request.abort(),15000);
+      let ok=false;
+      try{ok=await traceRequest(request.signal)}catch{}finally{clearTimeout(timer)}
+      if(run!==id||request!==probe||!start.isConnected)return;
+      ready=ok&&!request.signal.aborted;
+      if(!ready){
+        status.textContent=w('云端暂不可用，可选本地核验。','Cloud unavailable. You can check on this device.','クラウドは利用できません。端末で確認できます。');
+        retry.hidden=false;
+      }
+      update();
+    }
+    function authorize(){
+      drop();update();
+      if(run!==id||!start.isConnected||gate.hidden)return;
+      const current=active={};
+      const live=()=>current===active&&run===id&&start.isConnected&&cloud.checked&&agree.checked;
+      const fail=()=>{
+        if(!live())return;
+        reset();
+        offer(w('验证未完成，照片未上传。可选本地核验。','Verification incomplete. No upload. Try an on-device check.','認証未完了のため未送信です。端末で確認できます。'));
+      };
+      function passed(token){
+        if(!live()||current.proof)return;
+        if(!traceToken(token))return fail();
+        clearTimeout(current.timer);
+        current.proof={token,until:Date.now()+240000};
+        current.timer=setTimeout(fail,240000);
+        hint.textContent=w('验证通过，点击下方按钮上传。','Verified. Use the button below to upload.','認証済みです。下のボタンで送信してください。');
+        update();
+      }
+      function rendered(){
+        if(!live()||current.loaded||current.proof)return;
+        current.loaded=true;
+        clearTimeout(current.timer);
+        current.timer=setTimeout(fail,90000);
+      }
+      hint.textContent=w('正在验证…','Verifying…','認証中…');
+      current.timer=setTimeout(fail,25000);
+      try{
+        const dispose=traceChallenge(mount,passed,fail,rendered);
+        if(live())current.dispose=dispose;
+        else dispose();
+      }catch{fail()}
+    }
+    local.onchange=cloud.onchange=retry.onclick=select;
+    agree.onchange=authorize;
+    cancelTrace=reset;
+    start.onclick=()=>{
+      if(run!==id||!start.isConnected||start.disabled)return;
+      const remote=cloud.checked,proof=active?.proof;
+      if(remote?!(ready&&agree.checked&&proof):!local.checked)return;
+      start.disabled=true;
+      reset();checkPhoto(remote,proof);
+    };
+    update();
   }
-  async function checkPhoto(){
+  async function checkPhoto(remote=false,proof){
     panel.replaceChildren();
     const title=line(panel,'strong','',eoT('正在核对公开名录…'));
     const copy=line(panel,'span','coverage','');
@@ -541,9 +714,14 @@ async function photoTrace(file,id,code,reason){
       cancelled=true;control.abort();
     };
     cancelTrace=cancel;
-    let stopButton;
+    let stopButton,task,meter;
+    const cancelLabel=w('取消','Cancel','キャンセル');
     if(!matched){
-      stopButton=line(panel,'button','trace-stop',w('取消','Cancel','キャンセル'));
+      task=line(panel,'div','trace-task','');
+      meter=line(task,'progress','','');
+      meter.max=100;meter.hidden=true;
+      meter.setAttribute('aria-label',w('下载进度','Download progress','ダウンロードの進捗'));
+      stopButton=line(task,'button','trace-stop',cancelLabel);
       stopButton.type='button';stopButton.id='traceCancel';
       stopButton.onclick=cancel;
     }
@@ -560,6 +738,7 @@ async function photoTrace(file,id,code,reason){
       format:[eoT('无法读取这张照片'),eoT('水印识别支持完整的 JPG 或 PNG 文件。')],
       device:[eoT('浏览器无法识别水印'),eoT('可换用新版浏览器。')],
       detect:[eoT('水印识别未完成'),eoT('请检查图片是否可正常打开，或换用新版桌面浏览器。')],
+      cloud:[w('云端核验未完成，可选本地核验。','Cloud check incomplete. Try an on-device check.','クラウドで確認できませんでした。端末で確認できます。'),''],
       registry:[eoT('未能读取公开名录'),eoT('请联网后重试。')],
       invalid:[w('登记签名验证失败','Invalid record signature','登録署名が無効です'),w('登记信息与签名不符。','The record does not match the signature.','記録と署名が一致しません。')],
       proof:[eoT('无法核实登记记录'),eoT('记录签名或画面对比未完成。')],
@@ -588,25 +767,40 @@ async function photoTrace(file,id,code,reason){
       if(query.exact.status==='exact')return {...query.exact,index};
       if(matched)return {status:'unlisted'};
       stage='load';
-      const loading=w('正在加载水印组件','Loading watermark reader','透かし検出機能を読み込み中');
-      title.textContent=window.EOTrace?.ready?eoT('正在识别隐形水印…'):loading+'…';
+      const loading=w('正在下载水印组件','Downloading watermark reader','透かし検出機能をダウンロード中');
+      const working=eoT('正在识别隐形水印…');
+      title.textContent=remote?w('正在生成缩略图…','Preparing thumbnail…','サムネイルを作成中…'):window.EOTrace?.ready?working:loading+'…';
       const engine=await traceEngine();
       if(signal.aborted)return;
       stage='detect';
-      let last=-1;
+      let last=-1,mark;
       function progress(received,total){
         if(signal.aborted||run!==id)return;
         timeout(90000);
         const percent=Math.min(100,Math.floor(received*100/total));
         if(percent===last)return;
         last=percent;
-        title.textContent=percent===100?eoT('正在识别隐形水印…'):loading+' · '+percent+'%';
+        meter.hidden=percent===100;meter.value=percent;
+        stopButton.textContent=percent===100?cancelLabel:w('取消下载','Cancel download','ダウンロードを中止');
+        title.textContent=percent===100?working:loading+' · '+percent+'%';
       }
-      timeout(90000);
-      const mark=await engine.detect(file,signal,progress).catch(error=>{
+      try{
+        if(remote){
+          const pixels=await engine.thumbnail(file,signal);
+          if(signal.aborted||run!==id){pixels.fill(0);return}
+          stage='cloud';
+          title.textContent=w('正在云端识别水印…','Checking watermark in the cloud…','クラウドで透かしを確認中…');
+          timeout(30000);
+          try{mark=await traceRequest(signal,pixels,proof)}
+          finally{pixels.fill(0)}
+        }else{
+          timeout(90000);
+          mark=await engine.detect(file,signal,progress);
+        }
+      }catch(error){
         if(['LIMIT','FORMAT','DEVICE','LOAD'].includes(error?.code))stage=error.code.toLowerCase();
         throw error;
-      });
+      }
       if(signal.aborted)return;
       if(!mark)return {status:'none'};
       if(!/^[A-F0-9]{14}$/.test(mark.code))throw new Error('invalid code');
@@ -620,11 +814,11 @@ async function photoTrace(file,id,code,reason){
       const stop=new Promise(resolve=>signal.addEventListener('abort',()=>resolve({status:'timeout'}),{once:true}));
       const result=await Promise.race([stop,lookup().catch(e=>({status:e.message==='EO_RECORD_SIGNATURE_INVALID'?'invalid':stage}))]);
       if(run!==id)return;
-      if(cancelled)return offer();
-      stopButton?.remove();
+      if(cancelled)return offer(remote?w('已取消，可选本地核验。','Cancelled. You can check on this device.','中止しました。端末で確認できます。'):'');
+      task?.remove();
       const {status,item}=result||{status:'timeout'};
       if(status==='unlisted'){panel.remove();return}
-      if(!matched&&['registry','load','timeout','detect'].includes(status))return offer(messages[status][0]);
+      if(!matched&&['registry','load','timeout','detect','cloud'].includes(status))return offer(messages[remote&&['timeout','load','detect'].includes(status)?'cloud':status][0]);
       $('#outcomes').hidden=false;
       show(status);
       if(!item){if(found)showID(found);return}
@@ -654,6 +848,7 @@ async function photoTrace(file,id,code,reason){
         }
       }
     }finally{
+      if(proof)proof.token='';
       clearTimeout(timer);control.abort();
       if(cancelTrace===cancel)cancelTrace=null;
     }
@@ -661,7 +856,12 @@ async function photoTrace(file,id,code,reason){
   if(empty)offer();
   else await checkPhoto();
 }
-window.addEventListener('hashchange',()=>{if(location.hash!=='#check')$('#traceCancel')?.click()});
+function leavePhoto(){
+  $('#traceCancel')?.click();
+  if($('#traceCloud')?.checked)$('#traceLocal').click();
+}
+window.addEventListener('hashchange',()=>{if(location.hash!=='#check')leavePhoto()});
+window.addEventListener('pagehide',leavePhoto);
 
 // Only skip the C2PA reader for plain JPEG/PNG containers. Metadata or ambiguous structure falls back to the reader.
 async function plainPhoto(file,mime){

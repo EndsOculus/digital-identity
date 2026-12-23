@@ -6338,7 +6338,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
       return {lo,weights:weights.map(x=>Math.round(x*4194304/total))};
     });
   }
-  async function resize(canvas,image,sw,sh,signal) {
+  async function resize(canvas,image,sw,sh,signal,packed) {
     const x0=Math.floor((image.width-sw)/2), y0=Math.floor((image.height-sh)/2);
     const rows=Math.min(sh,128,Math.floor(524288/sw));
     canvas.width=sw;
@@ -6347,7 +6347,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
     if (!ctx) throw fault('DEVICE');
     const h=coefficients(sw), v=coefficients(sh);
     const tmp=new Uint8ClampedArray(sh*256*3);
-    const pixels=new Float32Array(3*65536);
+    const pixels=packed?new Uint8Array(3*65536):new Float32Array(3*65536);
     let stamp=performance.now();
     for(let y=0;y<sh;y+=rows) {
       if(performance.now()-stamp>35) {
@@ -6384,13 +6384,15 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
           let a=2097152;
           const offset=(lo*256+i)*3+ch;
           for(let k=0;k<weights.length;k++) a+=tmp[offset+768*k]*weights[k];
-          pixels[ch*65536+y*256+i]=(a>>22)/127.5-1;
+          pixels[ch*65536+y*256+i]=packed?a>>22:(a>>22)/127.5-1;
         }
       }
     }
     return pixels;
   }
-  async function prepare(file,signal) {
+  async function prepare(file,signal,packed=false) {
+    check(signal);
+    if(!window.createImageBitmap)throw fault('DEVICE');
     await inspect(file);
     check(signal);
     let image;
@@ -6406,7 +6408,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
       limit(w,h);
       const crop=Math.max(w,h)>2*Math.min(w,h);
       const sw=crop?Math.min(w,h):w, sh=crop?sw:h;
-      return await resize(canvas,image,sw,sh,signal);
+      return await resize(canvas,image,sw,sh,signal,packed);
     } finally {
       image.close();
       canvas.width=canvas.height=1;
@@ -6441,5 +6443,5 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
       URL.revokeObjectURL(url);
     }
   }
-  window.EOTrace=Object.freeze({detect,bytes,get ready(){return !!stored}});
+  window.EOTrace=Object.freeze({detect,thumbnail:(file,signal)=>prepare(file,signal,true),bytes,get ready(){return !!stored}});
 })();

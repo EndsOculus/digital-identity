@@ -368,9 +368,31 @@ html:lang(en) .actions{gap:10px;font-size:13px}
 
 #release dl[hidden]{display:none}
 #check #result > .photo-good + .signDetails{display:block;width:fit-content;margin-top:3px}
-#check #result .trace-actions{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:8px 0}
-#check #result .trace-button{color:var(--wine);font:inherit;font-weight:500;min-height:44px;padding:7px 15px;border:1px solid currentColor;border-radius:6px;cursor:pointer}
-#check #result .trace-button:hover{background:var(--wine);color:var(--button);border-color:var(--wine)}
-#check #result .trace-size{font-size:13px;color:var(--muted)}
-#check #result .trace-stop{color:var(--wine);font:inherit;font-size:14px;min-height:44px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 #check #result .photo-trace:has(.trace-actions){border:0;padding:0}
+#check #result .trace-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:440px;margin:12px 0}
+#check #result .photo-trace [hidden]{display:none}
+#check #result .photo-trace label{display:flex;align-items:flex-start;justify-content:start;gap:9px;white-space:normal;cursor:pointer;border:none;position:static;padding:0;line-height:1.55}
+#check #result .photo-trace label:focus-within{outline:none}
+#check #result .photo-trace label.trace-choice{padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:color-mix(in srgb,var(--paper) 60%,transparent)}
+#check #result .photo-trace label.trace-choice:has(:checked){background:color-mix(in srgb,var(--wine) 6%,var(--paper));border-color:var(--wine);color:var(--wine)}
+#check #result .photo-trace label.trace-choice:hover{border-color:var(--wine)}
+#check #result .photo-trace input{appearance:auto;display:inline-block;opacity:1;position:static;inset:auto;flex:none;width:16px;height:16px;margin:3px 0 0;accent-color:var(--wine)}
+#check #result .photo-trace input:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+#check #result .trace-caption{display:block;font-weight:500}
+#check #result .trace-size{display:block;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+#check #result .trace-note,#check #result .trace-consent{color:var(--ink);font-size:14px}
+#check #result .trace-note{display:inline-block;margin:4px 0}
+#check #result .trace-actions,#check #result .trace-task{display:flex;align-items:center;gap:12px;max-width:440px;margin:12px 0 8px}
+#check #result .trace-button,#check #result .trace-stop{color:var(--wine);font:inherit;font-weight:500;min-height:44px;padding:7px 15px;border:1px solid currentColor;border-radius:6px;cursor:pointer;line-height:1.4}
+#check #result .trace-button:enabled:hover,#check #result .trace-stop:hover{background:var(--wine);color:var(--button);border-color:var(--wine)}
+#check #result .trace-button:disabled{color:var(--muted);border-color:var(--rule);cursor:default}
+#check #result .trace-task progress{flex:1;min-width:40px;height:10px;accent-color:var(--wine)}
+#check #result .trace-stop{flex:none;padding:6px 12px;font-size:14px}
+#check #result .trace-retry{margin-inline-start:8px;color:var(--wine);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:420px){
+ #check #result .trace-modes{gap:8px}
+ #check #result .photo-trace label.trace-choice{gap:7px;padding:10px 8px}
+ #check #result .photo-trace input{margin-top:2px}
+}
+#check #result .trace-gate{margin:8px 0;max-width:440px}
+#check #result .trace-challenge iframe{display:block;border:0;max-width:100%;margin-top:5px}
