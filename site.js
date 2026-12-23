@@ -1170,11 +1170,11 @@ async function eoReadOTS(der,proof,signal){
   require(hex(digest)===await photoDigest(der));
   const pending=['https://alice.btc.calendar.opentimestamps.org','https://bob.btc.calendar.opentimestamps.org',
     'https://finney.calendar.eternitywall.com','https://ots.btc.catallaxy.com','https://btc.calendar.catallaxy.com'];
-  const anchors=new Map(),attestations=new Set();
+  const anchors=new Map();
   let leaves=0,ops=0;
   async function visit(input,depth){
     let more;
-    const seen=new Set();
+    const seen=new Set(),attestations=new Set();
     do{
       require(!signal?.aborted&&depth<=128);
       let tag=r.one();more=tag===255;
@@ -1285,9 +1285,9 @@ async function eoChain(parentElement,der,signal,key,manifest){
   const info=t=>line(detail,'span','coverage',t);
   const captions={
     missing:w('尚未公开链上凭证','No blockchain proof published yet','ブロックチェーン証明は未公開です'),
-    anchored:w('已读取凭证，可核对区块','Proof available · Check the block','証明を取得しました。ブロックを照合できます'),
+    anchored:w('已取得区块凭证','Block proof available','ブロック証明を取得済み'),
     checking:w('正在核对区块…','Checking the block…','ブロックを照合中…'),
-    pending:w('等待区块确认','Awaiting block confirmation','ブロック承認待ち'),
+    pending:w('网站目前仅有日历回执，待更新区块凭证','Calendar receipt published · Block proof not yet on this site','公開済みのカレンダー受領証のみ。ブロック証明は未掲載です'),
     unavailable:w('暂时无法核对区块','Block check unavailable','現在ブロックを確認できません'),
     offline:w('暂时无法读取凭证','Proof unavailable','現在証明を取得できません'),
     conflict:w('区块来源返回的结果不同','Block sources disagree','ブロック情報が一致しません'),
@@ -1335,8 +1335,9 @@ async function eoChain(parentElement,der,signal,key,manifest){
 // Local verification ends before this opt-in network step. The initial operation's
 // abort controller expires when its caller finishes rendering the local result.
 function eoBlockUI(wrap,detail,{height,root},show){
-  const w=wording,area=line(detail,'div','eoBlock','');
-  line(area,'span','coverage',w('点击后向 Blockstream 和 mempool.space 查询区块高度与哈希，服务方可据此关联同一区块内的记录。',
+  const w=wording,area=line(wrap,'div','eoBlock','');
+  wrap.insertBefore(area,detail);
+  line(area,'span','coverage',w('仅在点击核对时向 Blockstream 和 mempool.space 查询区块高度与哈希，可能关联同一区块内的记录。',
     'Checking sends the block height and hash to Blockstream and mempool.space. They can link records in that block.',
     '照合するとブロック高とハッシュが Blockstream と mempool.space に送られ、同じブロックの記録を関連付けられます。'));
   const check=line(area,'button','signDetails',w('核对区块','Check block','ブロックを照合'));
@@ -1347,11 +1348,11 @@ function eoBlockUI(wrap,detail,{height,root},show){
     const observer=new MutationObserver(()=>{if(!wrap.isConnected)cancel()});
     observer.observe(document.documentElement,{childList:true,subtree:true});
     const suffix=' #'+height;
-    check.disabled=true;show('checking');
+    check.disabled=true;show('checking',suffix);
     try{
       const data=await eoBlockHeader(height,root,controller.signal);
       if(!wrap.isConnected)return;
-      if(data.state!=='confirmed'){show(data.state);return}
+      if(data.state!=='confirmed'){show(data.state,suffix);return}
       show('confirmed',suffix);
       check.remove();
       line(area,'span','coverage',w('区块头时间','Block header time','ブロックヘッダー時刻')+' · '+photoDate(data.time*1000));
@@ -1368,7 +1369,7 @@ function eoBlockUI(wrap,detail,{height,root},show){
           copy.textContent=w('已选中，请复制','Selected · Copy manually','選択済み。コピーしてください');
         }
       });
-    }catch{show('unavailable')}
+    }catch{show('unavailable',suffix)}
     finally{
       observer.disconnect();clearTimeout(timer);cancel();
       if(check.isConnected){

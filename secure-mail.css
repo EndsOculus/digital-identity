@@ -115,3 +115,47 @@ html:lang(en) h1 {letter-spacing:0}
   #fingerprint {grid-template-columns:repeat(2,max-content); gap:4px 16px; font-size:15px}
   h1 {font-size:30px}
 }
+
+@supports (appearance:base-select) and selector(select::picker(select)) {
+  @media (forced-colors:none) {
+    :root {
+      --menu:#fffcf6; --menu-line:#dec6ba; --menu-hover:#f6efe6;
+      --menu-active:#f8eae5; --menu-shadow:#522b261c;
+    }
+    :root[data-mode=dark] {
+      --menu:#30262c; --menu-line:#65494d; --menu-hover:#41343a;
+      --menu-active:#522f36; --menu-shadow:#0006;
+    }
+    select, .settings select, select::picker(select) {appearance:base-select}
+    .tools select::picker-icon, .settings select::picker-icon {display:none}
+    .fields select {display:flex; align-items:center; justify-content:space-between}
+    .fields select:open {outline:1px solid var(--wine); outline-offset:0}
+    .fields select::picker-icon {
+      content:""; width:7px; height:7px; flex:none; margin:-3px 2px 0 5px;
+      border:solid var(--muted); border-width:0 1.5px 1.5px 0; transform:rotate(45deg);
+    }
+    select::picker(select) {
+      box-sizing:border-box; width:max-content; min-width:max(9rem,anchor-size(width));
+      max-width:calc(100vw - 16px); max-height:min(360px,calc(100dvh - 16px));
+      margin-block:4px; padding:6px; background:var(--menu); color:var(--ink);
+      border:1px solid var(--menu-line); border-radius:12px;
+      box-shadow:0 3px 10px var(--menu-shadow),0 1px 3px var(--menu-shadow);
+    }
+    select option {
+      position:relative; display:flex; align-items:center; min-height:40px; cursor:pointer;
+      padding:8px 16px 8px 34px; border-radius:7px; background:transparent; color:var(--ink);
+      font:14px/1.5 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    }
+    select option:hover {background:var(--menu-hover)}
+    select option:checked {color:var(--wine); background:var(--menu-active)}
+    select option::checkmark {
+      content:""; position:absolute; left:12px; top:calc(50% - 5px); width:10px; height:5px;
+      border:solid currentColor; border-width:0 0 2px 2px; transform:rotate(-45deg);
+    }
+    select option:checked:focus-visible {outline:none}
+    select option:not(:checked):focus-visible {outline:2px solid var(--wine); outline-offset:-2px}
+    @media (pointer:coarse) {
+      select option {min-height:46px; font-size:16px}
+    }
+  }
+}
