@@ -1,11 +1,11 @@
 :root {
-  --paper:#faf4e7; --ink:#342124; --muted:#745956; --wine:#922b34;
-  --rule:#743a3536; --field:#fffaf1c9; --ok:#285f4d; --button:#fff8ed;
+  --paper:#fcf8ef; --ink:#39282b; --muted:#6b5350; --wine:#962e39;
+  --rule:#743a3536; --field:#fffdf7e6; --ok:#2d634e; --button:#fff8ed;
   --serif:"Songti SC","Noto Serif CJK SC",STSong,SimSun,Georgia,serif;
 }
 :root[data-mode=dark] {
-  color-scheme:dark; --paper:#201a20; --ink:#fff3df; --muted:#dcc1b2;
-  --wine:#ffa599; --rule:#ffe2d541; --field:#33292fde; --ok:#addbb7; --button:#311719;
+  color-scheme:dark; --paper:#201b20; --ink:#fff0db; --muted:#dcc1b2;
+  --wine:#ffaba3; --rule:#ffe2d541; --field:#30262bf2; --ok:#addbb7; --button:#311719;
 }
 * {box-sizing:border-box}
 [hidden],output:empty {display:none}
@@ -29,7 +29,7 @@ option {background:var(--paper); color:var(--ink)}
 svg {width:16px; height:16px; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; fill:none}
 select+svg {margin-left:12px}
 .heading {margin:clamp(28px,5vh,62px) 0 22px}
-.pen {font:italic clamp(28px,2.6vw,42px)/1 Georgia,"Times New Roman",serif; letter-spacing:-.04em; color:var(--wine); gap:10px}
+.pen {font:italic 700 clamp(28px,2.6vw,42px)/1 Georgia,"Times New Roman",serif; letter-spacing:-.04em; color:var(--wine); gap:10px}
 .pen img {width:.47em; transform:rotate(5deg)}
 h1 {font:500 clamp(36px,3.6vw,58px)/1.25 var(--serif); letter-spacing:.05em; margin:8px 0 0}
 nav {gap:clamp(26px,3vw,46px); border-bottom:1px solid var(--rule)}
@@ -39,13 +39,13 @@ p {margin:0; color:var(--muted)}
 .intro {margin:20px 0 22px}
 .fields {display:grid; grid-template-columns:.9fr 1fr 1fr; gap:12px; margin-bottom:16px}
 label {display:block; font-size:14px; min-width:0; font-weight:500}
-input,textarea,.fields select {display:block; width:100%; min-width:0; background:var(--field); border:1px solid var(--rule); border-radius:6px; margin-top:6px; padding:10px 12px; font:15px/1.5 "PingFang SC","Microsoft YaHei",sans-serif}
+input,textarea,.fields select {display:block; width:100%; min-width:0; background:var(--field); border:1px solid var(--rule); border-radius:9px; margin-top:6px; padding:10px 12px; font:15px/1.5 "PingFang SC","Microsoft YaHei",sans-serif}
 input,.fields select {height:45px}
 textarea {font:13px/1.55 Consolas,Menlo,monospace; resize:vertical; min-height:82px; overflow-wrap:anywhere}
-::placeholder {color:var(--muted); opacity:.78; font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+::placeholder {color:var(--muted); opacity:1; font-family:"PingFang SC","Microsoft YaHei",sans-serif}
 input:focus,textarea:focus,.fields select:focus {outline:2px solid var(--wine); outline-offset:-1px}
 .row {margin-top:16px; gap:8px 18px; flex-wrap:wrap}
-.primary,.outline {border-radius:6px; padding:10px 22px; min-height:44px; line-height:1.5}
+.primary,.outline {border-radius:9px; padding:10px 22px; min-height:44px; line-height:1.5}
 .primary,.primary:enabled:hover {background:var(--wine); color:var(--button)}
 .primary:enabled:hover {filter:brightness(1.08)}
 .outline {color:var(--wine); border:1px solid currentColor}
@@ -63,7 +63,7 @@ output {display:block; font-size:14px; overflow-wrap:anywhere; margin-top:16px}
 [data-state=error],.revoked {color:var(--wine)}
 [data-state=pending],[data-state=offline] {color:var(--muted)}
 #accounts {font-size:14px}
-.claim {margin-top:14px; padding:15px 18px; border:1px solid var(--rule); border-radius:8px; color:var(--ink); background:var(--field); overflow-wrap:anywhere}
+.claim {margin-top:14px; padding:15px 18px; border:1px solid var(--rule); border-radius:12px; color:var(--ink); background:var(--field); overflow-wrap:anywhere}
 .claim.selected {border-color:var(--wine)}
 .claim h2 {margin:0; font-size:16px; font-weight:600}
 .claim code {font-size:13px; display:block; margin:5px 0 8px}
@@ -86,6 +86,7 @@ html:lang(en) h1 {letter-spacing:0}
 @media(max-width:860px) {
   .picture {position:absolute; top:47px; height:215px; background-position:48% 26%; mask-image:linear-gradient(90deg,#000 0%,#000d 29%,transparent 69%),linear-gradient(180deg,transparent,#000 25%,#000a 62%,transparent); mask-composite:intersect}
   main {width:min(90%,570px); margin:auto; padding-top:13px}
+  .settings select,nav button,.link,.review button {min-height:44px}
   .heading {margin:40px 0 20px; text-align:right}
   .pen {justify-content:flex-end; font-size:26px}
   h1 {font-size:34px}
@@ -98,12 +99,12 @@ html:lang(en) h1 {letter-spacing:0}
   .fields {grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:12px}
   .fields label:first-child {grid-column:1/-1; display:flex; align-items:center; gap:10px}
   .fields select {margin:0; flex:1}
-  header,.settings {font-size:12px}
+  header,.settings {font-size:13px}
   select+svg {margin-left:4px}
   .settings {gap:4px}
   .row {gap:9px 14px}
   .primary,.outline {padding:9px 16px; font-size:14px}
-  .intro {font-size:14px}
+  .intro {font-size:15px}
   textarea {min-height:92px; font-size:16px}
   .claim {padding:14px}
   .claim code {font-size:12px}

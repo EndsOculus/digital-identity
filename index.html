@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; frame-src https://trace.ends0culus.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://trace.ends0culus.com https://api.github.com https://blockstream.info https://mempool.space; base-uri 'none'; form-action 'none'">
-<title>风信子☨ · EndsOculus</title><link rel="icon" href="seal.svg"><link rel="stylesheet" href="style.css?v=33"><link rel="stylesheet" href="proof.css?v=26"><script src="theme.js?v=31"></script><script defer src="records.js?v=26"></script><script defer src="site.js?v=33"></script><script defer src="proof.js?v=31"></script><style>
+<title>风信子☨ · EndsOculus</title><link rel="icon" href="seal.svg"><link rel="stylesheet" href="style.css?v=35"><link rel="stylesheet" href="proof.css?v=26"><script src="theme.js?v=31"></script><script defer src="records.js?v=26"></script><script defer src="site.js?v=34"></script><script defer src="proof.js?v=31"></script><style>
 #me .actions{gap:14px 0;justify-content:space-between}
 #me .actions .primary{padding-inline:16px;gap:10px}
 @media(max-width:1410px){
@@ -57,7 +57,7 @@ html:lang(en) #me .actions,html:lang(ja) #me .actions{display:grid;grid-template
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 10h18"/></svg>
 <span id="dataName">选择文件</span><input type="file" id="data" multiple aria-describedby="hint"><em>或拖到这里</em></label>
 <div id="second" hidden><span id="role2"></span><bdi id="name2"></bdi><button type="button" id="remove" aria-label="移除第二个文件" title="移除第二个文件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>
-<div class="fine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>签名在本机核验，原文件不上传<span>每份上限 64 MiB</span></div>
+<div class="fine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>签名在本机核验，原文件不上传<span>上限 64 MiB · HEIC / DNG / NEF 单文件 128 MiB</span></div>
 <div id="hint" role="status" aria-live="polite"></div>
 <label id="pair" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span id="pairTitle">再添加一个文件</span><input type="file" id="sig" aria-describedby="hint"></label>
 <div class="actions"><button id="go" class="primary">开始验签</button><button id="reset">清空</button></div>
@@ -87,7 +87,7 @@ html:lang(en) #me .actions,html:lang(ja) #me .actions{display:grid;grid-template
 <details id="formats"><summary>可以验证哪些文件？</summary>
 <div class="types"><b>邮件</b><span>S/MIME · .eml</span></div>
 <div class="types"><b>文档</b><span>PDF、DOCX、XLSX、PPTX</span></div>
-<div class="types"><b>媒体</b><span>JPG、PNG、MP4</span></div>
+<div class="types"><b>媒体</b><span>JPG、PNG、HEIC、DNG、NEF、MP4</span></div>
 <div class="types"><b>程序</b><span>EXE、DLL、MSI</span></div>
 <div class="types"><b>OpenPGP</b><span>签名包、明文签名、分离签名</span></div>
 <p>明文签名自带正文，可单独验证。想对照手里的 TXT，就把它一起选上。分离签名只保存签名，需要同时提供原件。网页会自动识别这两种 .asc 文件。</p>
