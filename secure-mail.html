@@ -9,9 +9,9 @@
 <title>加密通信 · EndsOculus</title>
 <link rel="icon" href="seal.svg">
 <link rel="stylesheet" href="secure-mail.css?v=35">
-<script src="theme.js?v=31"></script>
+<script src="theme.js?v=36"></script>
 <script defer src="records.js?v=26"></script>
-<script defer src="secure-mail.js?v=31"></script>
+<script defer src="secure-mail.js?v=36"></script>
 </head>
 <body>
 <div class="picture" aria-hidden="true"></div>
@@ -95,7 +95,7 @@
 <section id="receivePanel" aria-labelledby="receiveTab" hidden>
   <h2><span>01</span><span data-i="prepare">选择发信时保存的钥匙</span></h2>
   <p class="intro" data-i="keyIntro">关闭过原网页也能收信。每封信的钥匙都不同，请选择对应的 .eoreply 文件。</p>
-  <p class="warning" id="trust" data-i="trust">只在已核实的官网或可信的离线副本中打开钥匙。本页在本机读取文件，不会上传。</p>
+  <p class="warning" id="trust" data-i="trust">请在官网或可信的离线副本中打开钥匙。文件在本机读取。</p>
   <div class="row file">
     <input id="keyFile" type="file" autocomplete="off" hidden>
     <button id="chooseKey" class="picker" aria-describedby="trust keyName" data-i="chooseKey">选择 .eoreply</button>
@@ -129,7 +129,7 @@
           <button class="outline" id="saveAttachment" data-i="saveAttachment">保存附件</button>
           <span id="receivedName" class="sub" dir="auto"></span>
         </div>
-        <p class="sub" data-i="attachmentWarning">签名不保证附件安全。请在打开前检查文件类型和内容。</p>
+        <p class="sub" data-i="attachmentWarning">打开附件前，请检查文件类型和内容。</p>
         <span class="sub" id="receiveNotice" role="status"></span>
       </div>
     </div>
@@ -138,7 +138,7 @@
 <footer>
   <details>
     <summary data-i="privacy">公钥与隐私</summary>
-    <p data-i="local">加密不会向收信人证明你的身份。本页在本机处理正文、附件、密文和钥匙，清空页面不会删除已经下载或复制的内容。</p>
+    <p data-i="local">正文、附件和钥匙都在本机处理。清空页面后，下载和复制的内容仍会保留。</p>
     <p data-i="verifyKey">首次使用前，请通过独立可信渠道核对风信子的 OpenPGP 主密钥指纹。</p>
     <code dir="ltr" translate="no">98A1FD328BFFCD3B8F4E33A9F5D1E1C5B60F842B</code>
   </details>

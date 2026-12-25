@@ -38,8 +38,8 @@ const words = {
   replyHint:['粘贴以 EOR1. 开头的完整答复','Paste the full reply starting with EOR1.','EOR1. で始まる返信を全文貼り付けてください'],
   verify:['核对答复','Check reply','返信を照合'],
   clear:['清空','Clear','クリア'],
-  relay:['请在原对话中核对发送账号和事项，防止他人实时转发。签名只确认这次答复，不授予登录或操作权限。','Check the sender and purpose in the original chat. Someone could relay the exchange in real time. A signed reply does not authorize sign-in or other actions.','転送を防ぐため、元の会話で送信元と確認内容を照合してください。署名付きの返信はログインや操作の許可にはなりません。'],
-  claimsIntro:['声明记录签署人使用的账号。请打开原帖，核对发布账号和完整的 EO- 编号。看不到原帖时，账号归属仍待核实。','Each statement names an account used by the signer. Open the original post and compare its author and full EO- code. If the post is unavailable, the account remains unconfirmed.','署名者が使用するアカウントの声明です。元の投稿で投稿者と EO- 番号の全文を確認してください。投稿を見られない場合、アカウントの確認は保留になります。'],
+  relay:['签名仅用于核对本次答复。请在原对话中确认账号和事项。', 'The signature covers this reply only. Check the account and purpose in the original chat.', '署名は今回の返信のみを対象とします。元の会話でアカウントと内容を確認してください。'],
+  claimsIntro:['以下账号由签署人声明。可打开原帖查看发帖账号和完整的 EO- 编号。', 'The signer lists these accounts. Open a post to see its author and full EO- code.', '署名者が申告したアカウントです。元の投稿で投稿者と EO- 番号の全文を確認できます。'],
   statement:['单独核对声明','Check a single statement','個別の声明を照合'],
   statementHint:['粘贴以 EOA1. 开头的完整声明','Paste the full statement starting with EOA1.','EOA1. で始まる声明を全文貼り付けてください'],
   checkStatement:['核对声明','Check statement','声明を照合'],
@@ -55,29 +55,24 @@ const words = {
   used:['已使用','Used','使用済み'],expired:['已过期','Expired','期限切れ'],
   usedError:['本次挑战已使用。请生成新的挑战。','This challenge was already used. Create a new one.','このチャレンジは使用済みです。新しく作成してください。'],
   expiredError:['挑战已过期或系统时间发生变化，请重新生成。','The challenge expired or your clock changed. Create another one.','有効期限が切れたか、時計が変更されました。再作成してください。'],
-  noSession:['请先在本页生成挑战。只能在原标签页核对答复。','Start a challenge in this tab first. Only the original tab can check its reply.','このタブでチャレンジを作成してください。作成したタブでのみ照合できます。'],
+  noSession:['请先在本页生成挑战，并在同一标签页核对答复。', 'Create a challenge here, then verify the reply in this tab.', 'このタブでチャレンジを作成し、同じタブで返信を照合してください。'],
   mismatch:['答复与本页的挑战不一致。请核对账号和对话。','The reply does not match this challenge. Check the accounts and conversation.','このチャレンジと返信が一致しません。アカウントと会話を確認してください。'],
   badReply:['答复格式或签名未通过核验，请检查完整的 EOR1. 答复。','The reply format or signature failed verification. Check the entire EOR1. reply.','返信の形式または署名を確認できません。EOR1. の全文を確認してください。'],
-  goodReply:['签名通过，答复与本次挑战一致。仍需在原对话核对发送账号。','Valid signature for this challenge. Check the sending account in the original chat.','このチャレンジへの署名は有効です。元の会話で送信元も確認してください。'],
+  goodReply:['签名通过，答复与本次挑战一致。', 'Valid signature. The reply matches this challenge.', '署名が有効で、返信はこのチャレンジと一致します。'],
   offline:['本地模式 · 未连接官网，可在下方核对单条声明。','Local mode. No directory request. Check a statement below.','ローカルモードです。公式名簿には接続しません。下で個別に確認できます。'],
   loading:['正在核对官网名录…','Checking the official directory…','公式名簿を確認中…'],
-  noList:['无法核实官网名录。仍可单独验签，当前状态未知。','The directory could not be verified. Individual signatures can still be checked. Current status is unknown.','公式名簿を確認できません。署名のみ照合できます。現在の状態は不明です。'],
+  noList:['名录核验失败，可单独核对声明。', 'Directory verification failed. You can still verify individual statements.', '名簿を検証できません。個別の声明は照合できます。'],
   listOK:['公开名录签名通过','Signed directory verified','公開名簿の署名を確認しました'],
   empty:['已核验的名录中暂无声明。','The verified directory has no statements yet.','確認済みの名簿に声明はまだありません。'],
   absent:['本次核验的名录中没有该编号。','This ID is absent from the verified directory.','確認済みの名簿にこの番号はありません。'],
   badStatement:['声明格式或签名未通过核验，请检查完整的 EOA1. 声明。','The format or signature could not be verified. Check the entire EOA1. statement.','形式または署名を確認できません。EOA1. の全文を確認してください。'],
   signed:['声明签名通过','Statement signature verified','声明の署名を確認しました'],
-  history:['签署时为启用状态，尚未核实是否撤回。','Active when signed. Current revocation status is unknown.','署名時は有効でした。現在の撤回状況は未確認です。'],
+  history:['签署时有效 · 当前状态未知', 'Active when signed · Current status unknown', '署名時は有効 · 現在の状態は不明'],
   active:['名录中已启用','Active in directory','名簿に掲載中'],
   revoked:['已撤回','Revoked','撤回済み'],
   revokedOnline:['官网已撤回此编号。','This ID was revoked in the official directory.','公式名簿ではこの番号は撤回済みです。'],
   public:['公开','Public','公開'],login:['需要登录','Sign-in required','ログインが必要'],friends:['仅好友','Friends only','友達限定'],
   post:['查看原帖 ↗','Original post ↗','元の投稿 ↗'],
-  postCheck:['请自行核对原帖。仅在本页记录你的选择，不上传，不代表平台认证。','Compare the original post yourself. Your choice stays in this tab and does not imply platform verification.','元の投稿を自分で確認してください。選択はこのタブにのみ記録され、サービス側の認証を意味しません。'],
-  confirmPost:['已核对发帖账号和完整编号','I checked the author and full code','投稿者と番号の全文を照合した'],
-  cannotView:['无法查看','Can’t view post','閲覧できない'],
-  compared:['你已手动核对','You checked this manually','手動で照合済み'],
-  unconfirmed:['无法查看，账号归属仍待核实','Post unavailable. Account still unconfirmed','閲覧できず、アカウントは未確認'],
   declared:['声明时间','Statement time','声明日時']
 }
 const language = $('locale')
@@ -272,38 +267,11 @@ $('verify').onclick = async () => {
 
 let directory, statement, statementAttempt=0
 const hashID = () => /^#[0-9a-f]{32}$/.test(location.hash) ? location.hash.slice(1) : ''
-const reviews = new Map(), refreshReviews = []
 function element(tag,text,cls='') {
   const el = document.createElement(tag)
   el.textContent = text
   el.className = cls
   return el
-}
-function manualReview(token) {
-  const area = element('div','','review')
-  const buttons = element('div','','row')
-  const status = element('p','')
-  status.setAttribute('role','status')
-  const yes = element('button',t('confirmPost'),'confirmPost')
-  const no = element('button',t('cannotView'),'cannotView')
-  function refresh() {
-    const note = reviews.get(token)
-    yes.setAttribute('aria-pressed',String(note?.choice === 'compared'))
-    no.setAttribute('aria-pressed',String(note?.choice === 'unconfirmed'))
-    status.textContent = note ? t(note.choice) + ' · ' + note.time.toLocaleString(document.documentElement.lang) : ''
-  }
-  function choose(choice) {
-    if (reviews.get(token)?.choice === choice) reviews.delete(token)
-    else reviews.set(token,{choice,time:new Date()})
-    refreshReviews.forEach(render => render())
-  }
-  yes.onclick = () => choose('compared')
-  no.onclick = () => choose('unconfirmed')
-  buttons.append(yes,no)
-  area.append(element('p',t('postCheck')),buttons,status)
-  refreshReviews.push(refresh)
-  refresh()
-  return area
 }
 function record(row,inList) {
   const card = element('article','','claim')
@@ -314,7 +282,7 @@ function record(row,inList) {
     entry?.token === row.token ? 'active' : 'history'
   card.append(element('h2',platformName(row.platform) + ' · ' + row.account),
     element('code','EO-' + row.id),element('strong',t(state),revoked ? 'revoked' : ''),
-    element('p',t('declared') + ' · ' + new Date(row.issued*1000).toISOString().replace('T',' ').replace('.000Z',' UTC')))
+    element('p',t('declared') + ' · ' + eoLocalTime(row.issued*1000)))
   const link = element('a',t('post'),'post')
   link.href = row.url
   link.rel = 'noopener noreferrer nofollow'
@@ -322,11 +290,9 @@ function record(row,inList) {
   const links = element('div','','row')
   links.append(element('span',t(row.visibility),'sub'),link)
   card.append(links)
-  if (!revoked) card.append(manualReview(row.token))
   return card
 }
 function showRecords() {
-  refreshReviews.length = 0
   if (directory) {
     label('accounts',directory.size ? 'listOK' : 'empty','ok')
     const selected = hashID(), target = $('accounts')

@@ -8,10 +8,10 @@
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <title>身份核对 · EndsOculus</title>
 <link rel="icon" href="seal.svg">
-<link rel="stylesheet" href="identity-check.css?v=35">
-<script src="theme.js?v=31"></script>
+<link rel="stylesheet" href="identity-check.css?v=36">
+<script src="theme.js?v=36"></script>
 <script defer src="records.js?v=26"></script>
-<script defer src="identity-check.js?v=31"></script>
+<script defer src="identity-check.js?v=36"></script>
 </head>
 <body>
 <div class="picture" aria-hidden="true"></div>
@@ -69,11 +69,11 @@
       <button id="reset" class="link" data-i="clear">清空</button>
     </div>
     <output id="result" role="status" aria-live="polite"></output>
-    <p class="sub" data-i="relay">请在原对话中核对发送账号和事项，防止他人实时转发。签名只确认这次答复，不授予登录或操作权限。</p>
+    <p class="sub" data-i="relay">签名仅用于核对本次答复。请在原对话中确认账号和事项。</p>
   </div>
 </section>
 <section id="claimsPanel" aria-labelledby="claimsTab" hidden>
-  <p class="intro" data-i="claimsIntro">声明记录签署人使用的账号。请打开原帖，核对发布账号和完整的 EO- 编号。看不到原帖时，账号归属仍待核实。</p>
+  <p class="intro" data-i="claimsIntro">以下账号由签署人声明。可打开原帖查看发帖账号和完整的 EO- 编号。</p>
   <div id="accounts" role="status"></div>
   <div class="answer">
     <label for="statement" data-i="statement">单独核对声明</label>

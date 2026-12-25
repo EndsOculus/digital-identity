@@ -196,7 +196,7 @@ const words = {
   tip:['只想请对方回信？写一句「请给我加密回复」就好。','Just need a reply? Write “Please send me an encrypted reply.”','返信だけが必要なら「暗号化して返信してください」と一言送れば十分です。'],
   prepare:['选择发信时保存的钥匙','Choose the key saved when sending','送信時に保存した鍵を選択'],
   keyIntro:['关闭过原网页也能收信。每封信的钥匙都不同，请选择对应的 .eoreply 文件。','You can reopen this page to read replies. Choose the .eoreply file for the message you sent. Each message has a different key.','元のページを閉じた後でも返信を読めます。メールごとに鍵が異なるので、送信時の .eoreply ファイルを選んでください。'],
-  trust:['只在已核实的官网或可信的离线副本中打开钥匙。本页在本机读取文件，不会上传。','Only open your key on the verified official site or a trusted offline copy. This page reads files locally and never uploads them.','信頼できる公式サイトかオフライン版でのみ鍵を開いてください。ファイルは端末で処理され、アップロードされません。'],
+  trust:['请在官网或可信的离线副本中打开钥匙。文件在本机读取。','Only open your key on the verified official site or a trusted offline copy. Files are read on your device.','信頼できる公式サイトかオフライン版でのみ鍵を開いてください。ファイルは端末内で処理されます。'],
   chooseKey:['选择 .eoreply','Choose .eoreply','.eoreply を選択'],
   copyCode:['复制核对码','Copy fingerprint','指紋をコピー'],
   compare:['请通过独立、可信的渠道与风信子逐位核对完整指纹，防止公钥被替换。','Compare every character with 风信子 over a separate trusted channel to detect a substituted public key.','公開鍵のすり替えを防ぐため、別の信頼できる経路で风信子と指紋の全文を照合してください。'],
@@ -213,9 +213,9 @@ const words = {
   sent:['信中标注的时间','Time in message','メッセージの記載時刻'],
   plain:['回复正文','Reply text','返信の本文'],
   saveAttachment:['保存附件','Save attachment','添付ファイルを保存'],
-  attachmentWarning:['签名不保证附件安全。请在打开前检查文件类型和内容。','A valid signature does not guarantee a safe attachment. Check the file type and contents before opening it.','署名は添付ファイルの安全性を保証しません。開く前にファイルの種類と内容を確認してください。'],
+  attachmentWarning:['打开附件前，请检查文件类型和内容。','Check the file type and contents before opening an attachment.','添付ファイルを開く前に種類と内容を確認してください。'],
   privacy:['公钥与隐私','Public key and privacy','公開鍵とプライバシー'],
-  local:['加密不会向收信人证明你的身份。本页在本机处理正文、附件、密文和钥匙，清空页面不会删除已经下载或复制的内容。','Encryption alone does not identify you to the recipient. Text, files and keys stay on your device. Clearing this page does not remove downloads or clipboard copies.','暗号化だけでは本人確認はできません。本文、添付ファイル、暗号文、鍵は端末内で処理します。このページをクリアしても保存済みのファイルやコピーは残ります。'],
+  local:['正文、附件和钥匙都在本机处理。清空页面后，下载和复制的内容仍会保留。','Text, files and keys stay on your device. Downloads and clipboard copies remain after clearing the page.','本文、添付ファイル、暗号文、鍵は端末内で処理します。このページをクリアしても保存済みのファイルやコピーは残ります。'],
   verifyKey:['首次使用前，请通过独立可信渠道核对风信子的 OpenPGP 主密钥指纹。','Before first use, compare the OpenPGP primary key fingerprint with 风信子 over an independent trusted channel.','初めて使う前に、別の信頼できる経路で风信子の OpenPGP 主鍵の指紋を照合してください。'],
   copied:['已复制','Copied','コピーしました'],
   select:['已选中，请手动复制','Selected. Copy manually.','選択しました。手動でコピーしてください。'],
@@ -240,7 +240,7 @@ const locale = $('locale')
 let lang, envelope, opened
 let sendID = 0, replyID = 0
 const t = word => words[word][lang]
-const formatTime = time => new Date(time*1000).toLocaleString(document.documentElement.lang)
+const formatTime = time => eoLocalTime(time*1000)
 function label(id,word,state='') {
   const node = $(id)
   if (word) node.dataset.i = word

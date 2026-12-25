@@ -69,11 +69,6 @@ output {display:block; font-size:14px; overflow-wrap:anywhere; margin-top:16px}
 .claim code {font-size:13px; display:block; margin:5px 0 8px}
 .claim .row {margin:9px 0 0; justify-content:space-between}
 .claim p {margin-top:6px; font-size:13px}
-.review {border-top:1px solid var(--rule); margin-top:14px; padding-top:4px}
-.review .row {justify-content:flex-start; gap:8px}
-.review button {font-size:13px; border:1px solid var(--rule); border-radius:5px; padding:7px 12px}
-.review button[aria-pressed=true] {color:var(--wine); border-color:currentColor; font-weight:600}
-.review p:empty {display:none}
 footer {font-size:13px; color:var(--muted)}
 footer p {margin:13px 0}
 code {font:13px/1.6 Consolas,Menlo,monospace; overflow-wrap:anywhere; color:var(--ink)}
@@ -86,7 +81,7 @@ html:lang(en) h1 {letter-spacing:0}
 @media(max-width:860px) {
   .picture {position:absolute; top:47px; height:215px; background-position:48% 26%; mask-image:linear-gradient(90deg,#000 0%,#000d 29%,transparent 69%),linear-gradient(180deg,transparent,#000 25%,#000a 62%,transparent); mask-composite:intersect}
   main {width:min(90%,570px); margin:auto; padding-top:13px}
-  .settings select,nav button,.link,.review button {min-height:44px}
+  .settings select,nav button,.link {min-height:44px}
   .heading {margin:40px 0 20px; text-align:right}
   .pen {justify-content:flex-end; font-size:26px}
   h1 {font-size:34px}

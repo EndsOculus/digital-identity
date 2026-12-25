@@ -37,3 +37,18 @@ function loadPGP(){
   });
   return pgpLoad;
 }
+
+function eoLocalTime(epochMillis,precision=19){
+  const date=new Date(epochMillis);
+  if(!Number.isFinite(date.getTime()))return '';
+  let minutes=0;
+  try{
+    if(Intl.DateTimeFormat().resolvedOptions().timeZone){
+      const offset=-date.getTimezoneOffset();
+      if(Number.isInteger(offset)&&Math.abs(offset)<=840)minutes=offset;
+    }
+  }catch{}
+  const abs=Math.abs(minutes);
+  const zone=minutes?(minutes>0?'+':'-')+Math.floor(abs/60)+(abs%60?':'+String(abs%60).padStart(2,'0'):''):'';
+  return new Date(date.getTime()+minutes*60000).toISOString().slice(0,precision).replace('T',' ')+' UTC'+zone;
+}
